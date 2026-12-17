@@ -1,0 +1,130 @@
+import Deeper
+import Cycle
+
+/-! Any avoiding packing of size 25 supplies a path to the obstruction
+    theorem. Order the actual representatives by projection. Rotate their
+    indices, retaining the representative attached to every projected point. -/
+-- Paper · “Successive spacings”, Table 1, the $count-label row.
+-- Assume every listed label is absent. This is the hypothesis miss.
+-- It ensures a positive minimum projected step. A solution would then
+-- rotate into a prefix which Deeper.lean proves cannot exist.
+namespace CyclicPacking.Projected
+set_option autoImplicit false
+set_option maxHeartbeats 1500000
+
+theorem proj_gap {x y : Nat} (hx : x < 1180) (hy : y < 1180) :
+    proj (gap 1180 x y) = (proj x + $q - proj y) % $q := by
+  unfold proj gap
+  omega
+
+/-- A packing avoiding every listed gap has distinct projected positions. -/
+theorem orderByProjection {B : List Nat} (can : Canonical 1180 B)
+    (ok : Avoids 1180 C59 B) (miss : ¬∃ d ∈ labels, Forced.hit B d) :
+    ∃ bs : List Nat, bs.Perm B ∧ (bs.map proj).Pairwise (· < ·) := by
+  let le (x y : Nat) : Bool := decide (proj x ≤ proj y)
+  have trans : ∀ x y z, le x y = true → le y z = true → le x z = true := by
+    simp only [le, decide_eq_true_eq]
+    exact fun _ _ _ => Nat.le_trans
+  have total : ∀ x y, (le x y || le y x) = true := by
+    simp only [le, Bool.or_eq_true, decide_eq_true_eq]
+    exact fun _ _ => Nat.le_total _ _
+  have perm := List.mergeSort_perm B le
+  refine ⟨_, perm, List.pairwise_map.mpr ?_⟩
+  have weak := List.sorted_mergeSort trans total B
+  have distinct := perm.symm.nodup can.1
+  apply List.Pairwise.imp_of_mem _ (weak.and distinct)
+  intro x y hx hy rel
+  have bx := perm.subset hx
+  have by' := perm.subset hy
+  -- Distinct shifts with equal projections would have projected
+  -- difference zero. minStep excludes exactly this possibility here.
+  have p := minStep can ok miss bx by' rel.2
+  rw [proj_gap (can.2 x bx) (can.2 y by')] at p
+  have h : proj x ≤ proj y := of_decide_eq_true rel.1
+  by_cases e : proj x = proj y
+  · rw [e] at p
+    omega
+  · exact Nat.lt_of_le_of_ne h e
+
+/-- A pivot on the projected circle gives actual representatives in cyclic
+    order. Every indexing operation is in bounds. -/
+theorem cover {B : List Nat} (len : B.length = 25) (can : Canonical 1180 B)
+    (pack : Packing 1180 C59 B) : ∃ d ∈ labels, Forced.hit B d := by
+  apply Classical.byContradiction
+  intro miss
+  have ok := (packing_iff_avoids (by decide) tile.1 can).mp pack
+  obtain ⟨bs, perm, sorted⟩ := orderByProjection can ok miss
+  have count : bs.length = 25 := perm.length_eq.trans len
+  have size : (bs.map proj).length = 25 := by rw [List.length_map, count]
+  have small : ∀ x ∈ bs.map proj, x < $q := by
+    intro x hx
+    obtain ⟨y, _, rfl⟩ := List.mem_map.mp hx
+    exact Nat.mod_lt _ (by decide)
+  obtain ⟨k, hk, upper, strict⟩ := Cycle.pivot _ size small sorted
+  have mem (j : Nat) (hj : j < 25) : bs[j]! ∈ B := by
+    have h : j < bs.length := by omega
+    rw [getElem!_pos bs j h]
+    exact perm.subset (List.getElem_mem h)
+  have atProj (j : Nat) (hj : j < 25) : (bs.map proj)[j]! = proj bs[j]! := by
+    rw [getElem!_pos (bs.map proj) j (by omega : j < (bs.map proj).length), List.getElem_map,
+      getElem!_pos bs j (by omega : j < bs.length)]
+  -- “A common origin for all prefix bounds” chooses a shift at the
+  -- maximizing index k. Keep the actual residues in r, including
+  -- through the wrap. Only their distances from a enter the bounds.
+  let a := bs[k]!
+  let r (i : Nat) := bs[(k+i)%25]!
+  let xs := (List.range 24).map (fun i => r (i+1))
+  have card : xs.length = 24 := by simp only [xs, List.length_map, List.length_range]
+  have ha : a < 1180 := can.2 _ (mem k hk)
+  have indexed (i : Nat) (hi : i < (a :: xs).length) : (a :: xs)[i] = r i := by
+    cases i with
+    | zero => simp [a, r, Nat.mod_eq_of_lt hk]
+    | succ i => simp only [List.getElem_cons_succ, xs, List.getElem_map, List.getElem_range]
+  have sub : a :: xs ⊆ B := by
+    intro x hx
+    obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hx
+    rw [indexed i hi]
+    exact mem _ (Nat.mod_lt _ (by decide))
+  -- This identity connects the two circles. It converts the bound
+  -- on projected coordinates into one on actual shift differences,
+  -- so the search can test disjointness on the original 1180 cells.
+  have coords (i : Nat) : proj (gap 1180 (r i) a) = Cycle.pos (bs.map proj) k i := by
+    have h : (k + i) % 25 < 25 := Nat.mod_lt _ (by decide)
+    rw [proj_gap (can.2 _ (mem _ h)) ha, Cycle.pos, atProj _ h, atProj _ hk]
+  have asc : (a :: xs).Pairwise
+      (fun x y => proj (gap 1180 x a) < proj (gap 1180 y a)) := by
+    apply List.pairwise_iff_getElem.mpr
+    intro i j hi hj lt
+    rw [indexed i hi, indexed j hj, coords, coords]
+    exact strict i j lt (by rw [List.length_cons, card] at hj; exact hj)
+  have nd : (a :: xs).Nodup := by
+    apply List.Pairwise.imp _ asc
+    rintro x y lt rfl
+    exact Nat.lt_irrefl _ lt
+  refine no_path ha ⟨nd, fun x hx => can.2 _ (sub hx)⟩
+    (fun x hx y hy => ok x (sub hx) y (sub hy)) ?_ (by omega)
+    (List.pairwise_map.mpr (List.pairwise_cons.mp asc).2) ?_
+  · rintro ⟨d,hd,x,hx,y,hy,ne,e⟩
+    exact miss ⟨d,hd,x,sub hx,y,sub hy,ne,e⟩
+  · intro i hi
+    have hi' : i+1 < 25 := by omega
+    have eq := indexed (i+1) (by rw [List.length_cons]; omega)
+    rw [List.getElem_cons_succ] at eq
+    rw [eq, coords, Nat.mul_comm (i+1) $q]
+    exact upper _ hi'
+
+-- The conclusion is a case split. A proof that every listed case
+-- is impossible would give the unrestricted upper bound.
+theorem reduction : (¬ExistsPacking 25) ↔ ∀ d ∈ labels, Forced.excludes d := by
+  constructor
+  · intro no _ _ B len can pack _
+    exact no ⟨B,len,can,pack⟩
+  · rintro all ⟨B,len,can,pack⟩
+    obtain ⟨d,hd,h⟩ := cover len can pack
+    exact all d hd B len can pack h
+
+#print axioms proj_gap
+#print axioms orderByProjection
+#print axioms cover
+#print axioms reduction
+end CyclicPacking.Projected

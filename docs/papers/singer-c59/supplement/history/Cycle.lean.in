@@ -1,0 +1,109 @@
+import Std
+
+-- Paper · “A common origin for all prefix bounds”, specialized to k = 25
+-- and circumference $q. The assumption of strict order is justified for
+-- these conditional gap covers by orderByProjection in Connect.lean.
+-- The unrestricted argument uses Rotation.lean and retains equal images.
+namespace Cycle
+
+/-- Distance from the pivot to the i-th point in cyclic order. -/
+def pos (ys : List Nat) (a i : Nat) : Nat :=
+  (ys[(a+i)%25]! + $q - ys[a]!) % $q
+
+theorem pos_lt (ys : List Nat) (a i : Nat) : pos ys a i < $q :=
+  Nat.mod_lt _ (by decide)
+
+theorem maximum (f : Nat → Int) (n : Nat) : ∃ a ≤ n, ∀ i ≤ n, f i ≤ f a := by
+  induction n with
+  | zero =>
+    refine ⟨0, by omega, ?_⟩
+    intro i hi
+    have := Nat.eq_zero_of_le_zero hi
+    subst i
+    omega
+  | succ n ih =>
+    obtain ⟨a, ha, peak⟩ := ih
+    by_cases h : f (n+1) ≤ f a
+    · refine ⟨a, by omega, ?_⟩
+      intro i hi
+      by_cases last : i = n + 1
+      · subst i; exact h
+      · exact peak i (by omega)
+    · refine ⟨n+1, by omega, ?_⟩
+      intro i hi
+      by_cases last : i = n + 1
+      · subst i; omega
+      · have := peak i (by omega)
+        omega
+
+-- There is at most one wrap since both indices are below 25. On a wrap
+-- the original coordinate precedes the pivot. Adding one circumference
+-- before subtraction gives the nonnegative distance used in the paper.
+theorem pos_eq (ys : List Nat)
+    (small : ∀ i : Nat, i < 25 → ys[i]! < $q)
+    (asc : ∀ i j : Nat, i < j → j < 25 → ys[i]! < ys[j]!)
+    (a i : Nat) (ha : a < 25) (hi : i < 25) :
+    pos ys a i =
+      if a+i < 25 then ys[a+i]! - ys[a]! else ys[a+i-25]! + $q - ys[a]! := by
+  unfold pos
+  have ba := small a ha
+  split
+  · rename_i h
+    rw [Nat.mod_eq_of_lt h]
+    have b := small (a+i) h
+    have le : ys[a]! ≤ ys[a+i]! := by
+      by_cases z : i = 0
+      · simp [z]
+      · exact Nat.le_of_lt (asc a (a+i) (by omega) h)
+    omega
+  · have eq : (a+i)%25 = a+i-25 := by omega
+    rw [eq]
+    have := asc (a+i-25) a (by omega) ha
+    omega
+
+/-- Start at a maximum of 25 times position minus $q times index.
+    A full turn changes this quantity by zero. -/
+theorem pivot (ys : List Nat) (len : ys.length = 25) (small : ∀ x ∈ ys, x < $q)
+    (sorted : ys.Pairwise (· < ·)) :
+    ∃ a : Nat, a < 25 ∧ (∀ i : Nat, i < 25 → pos ys a i ≤ $q * i / 25) ∧
+    (∀ i j : Nat, i < j → j < 25 → pos ys a i < pos ys a j) := by
+  have bound (i : Nat) (hi : i < 25) : ys[i]! < $q := by
+    have h : i < ys.length := by omega
+    rw [getElem!_pos ys i h]
+    exact small _ (List.getElem_mem h)
+  have asc (i j : Nat) (lt : i < j) (hj : j < 25) : ys[i]! < ys[j]! := by
+    have h : i < ys.length := by omega
+    have k : j < ys.length := by omega
+    rw [getElem!_pos ys i h, getElem!_pos ys j k]
+    exact List.pairwise_iff_getElem.mp sorted i j h k lt
+  -- Use signed scores because subtracting the ideal position may give
+  -- a negative value. The same maximizing index works for all deadlines.
+  -- In the wrapped branch the extra 25 positions and the extra turn
+  -- contribute equal terms to opposite sides of the comparison.
+  obtain ⟨a, ha, peak⟩ := maximum (fun i => 25 * (ys[i]! : Int) - $q * (i : Int)) 24
+  have eq := fun i hi => pos_eq ys bound asc a i (by omega) hi
+  refine ⟨a, by omega, ?_, ?_⟩
+  · intro i hi
+    rw [eq i hi]
+    split
+    · have := peak (a+i) (by omega)
+      omega
+    · have := peak (a+i-25) (by omega)
+      omega
+  · intro i j lt hj
+    rw [eq i (by omega), eq j hj]
+    have ba := bound a (by omega)
+    split <;> split
+    · have ord := asc (a+i) (a+j) (by omega) (by omega)
+      have le : ys[a]! ≤ ys[a+i]! := by
+        by_cases z : i = 0
+        · simp [z]
+        · exact Nat.le_of_lt (asc a (a+i) (by omega) (by omega))
+      omega
+    · have := bound (a+i) (by omega)
+      omega
+    · omega
+    · have := asc (a+i-25) (a+j-25) (by omega) (by omega)
+      omega
+
+end Cycle

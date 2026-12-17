@@ -1,0 +1,284 @@
+{
+  "asOf": "2026-12-17",
+  "papers": [
+    {
+      "id": "singer-c59",
+      "citeKey": "Homberg2026Singer59",
+      "title": "The maximum packing of the Singer tile C59 is 24",
+      "subtitle": "A proof with coincident projections and a classification of the extremal shift sets",
+      "author": "Aron Homberg",
+      "preprintDate": "2026-12-17",
+      "doi": null,
+      "originType": "Follow-up to a documented open case",
+      "question": "A pattern marks 20 of the 1,180 positions on a circle. Can 25 rotated copies fit without sharing a mark, or is 24 the most?",
+      "answer": "The Lean kernel verifies a maximum of 24 rotated copies of the 20-mark pattern on a circle with 1,180 positions.",
+      "sourceQuestion": "Can 59 classical Singer sets of 60 marks each cover all 3,540 nonzero positions modulo 3,541 exactly once?",
+      "primaryProblemSource": "Krcadinac2024",
+      "originNote": "Vedran Krčadinac listed the order-59 tiling as unresolved. The stronger question about fitting 25 copies appears on page 3 of the research note Disjunkte Singer-Differenzmengen, dated 16 December 2026.",
+      "scope": "This rules out a full classical tiling via the reduction in §2 and Tabak’s normalization theorem. The bound of 24 applies to normalized partial packings only.",
+      "references": [
+        {
+          "source": "Krcadinac2024",
+          "role": "Open case",
+          "description": "The table marks the order-59 tiling with a question mark. It gives no proposed maximum."
+        },
+        {
+          "source": "Custic2015",
+          "role": "Method",
+          "description": "Converts multiplication of difference sets to shifts in a smaller cyclic group. The numerical example uses order 17."
+        },
+        {
+          "source": "Tabak2018",
+          "role": "Full tiling",
+          "description": "In this cyclic group every block in a complete tiling must have sum zero."
+        },
+        {
+          "source": "Singer1938",
+          "role": "Construction",
+          "description": "Supplies the classical family of cyclic patterns."
+        }
+      ],
+      "files": {
+        "pdf": {
+          "path": "papers/singer-c59/Singer-C59-Preprint-9878b9d66e.pdf",
+          "sha256": "9878b9d66ef05d956f95e8cb46dd8bf8fe5c63f0e621915794250b39954f2c96"
+        },
+        "html": {
+          "path": "papers/singer-c59/Singer-C59-Preprint-be0ac02976.html",
+          "sha256": "be0ac02976adddc8c7549ce75f400c89aea97adb33be3c6ad32e8845499ca92b"
+        },
+        "zip": {
+          "path": "papers/singer-c59.zip",
+          "sha256": "5f4c7997a894243895ed6989e93fcf63632e63576e80cf1c510346e5ad80dab1"
+        },
+        "questionInPaper": "papers/singer-c59/Singer-C59-Preprint-9878b9d66e.pdf#page=2"
+      },
+      "resultLocator": "§1 for the maximum, §2 for the reduction, §§4–6 for the upper bound and verification",
+      "formulation": {
+        "author": null,
+        "title": "Disjunkte Singer-Differenzmengen",
+        "locator": "p. 3, Passen 25 Kopien in 1180 Plätze?",
+        "date": "2026-12-16",
+        "dateType": "research note",
+        "doi": null,
+        "url": null
+      }
+    },
+    {
+      "id": "ramsey-c4",
+      "citeKey": "Homberg2026FourCycle",
+      "title": "The minimum maximum degree of multicolor Ramsey co-critical graphs for the four-cycle",
+      "subtitle": "Disjoint Singer sets and a cube-root bound for every fixed number of colors",
+      "author": "Aron Homberg",
+      "preprintDate": "2026-12-17",
+      "doi": null,
+      "originType": "Explicit published question and graph application",
+      "question": "In a Singer pattern, each nonzero clockwise distance between marks occurs exactly once. For any chosen number of these patterns, three or more, are there infinitely many circle sizes where they fit without sharing a mark?",
+      "answer": "Theorem 2 answers both questions affirmatively. Theorem 1 establishes the matching degree bound Θᵣ(n¹ᐟ³) for every fixed number of colors r ≥ 2.",
+      "sourceQuestion": "For every fixed integer r ≥ 3, do infinitely many prime powers q admit r pairwise disjoint Singer difference sets modulo q² + q + 1?",
+      "primaryProblemSource": "Attwa2026",
+      "originNote": "Chen, Zhang and Zhang asked for one suitable prime power in March 2025. Attwa, Bishnoi, Fabian and Spiegel asked for infinitely many in December 2026.",
+      "scope": "The two-color case was already known.",
+      "references": [
+        {
+          "source": "Attwa2026",
+          "role": "Direct question",
+          "description": "Question 3 asks about disjoint patterns. The preceding paragraph explains the application to more than two colors. Theorem 1.5, p. 4, covers two colors."
+        },
+        {
+          "source": "Chen2025",
+          "role": "Earlier question",
+          "description": "Problem 7.5 asks for k disjoint Singer sets for some prime power, with k at least three."
+        },
+        {
+          "source": "Singer1938",
+          "role": "Construction",
+          "description": "Defines the underlying family of difference sets."
+        }
+      ],
+      "files": {
+        "pdf": {
+          "path": "papers/ramsey-c4/Ramsey-C4-Preprint-878a90320d.pdf",
+          "sha256": "878a90320d4b45ba8a1e4e412b03d66d7c14f21c09ab33fb2b39aadac0842c89"
+        },
+        "html": {
+          "path": "papers/ramsey-c4/Ramsey-C4-Preprint-eb3d3755d6.html",
+          "sha256": "eb3d3755d66cb8a9b8ed6ccf4dbdb8b625dbb18176dcf4dbc996fa2379d46827"
+        },
+        "zip": {
+          "path": "papers/ramsey-c4.zip",
+          "sha256": "d55f239784e3a9e39d5f13c6bdd258a8a99aa888e2bd338bd6e5a885a4798ed3"
+        },
+        "questionInPaper": "papers/ramsey-c4/Ramsey-C4-Preprint-878a90320d.pdf#page=3"
+      },
+      "graphQuestion": "A network can be colored without a single-color loop through four distinct vertices, but adding any missing link forces one even after recoloring. How few neighbors can its busiest vertex have?",
+      "resultLocator": "Theorem 2 in §§2–3 for the disjoint sets and Theorem 1 in §§1 and 4–6 for the degree bound"
+    },
+    {
+      "id": "binary-probes",
+      "citeKey": "Homberg2026BinaryProbes",
+      "title": "Minimum-cost binary identification with unknown polarity",
+      "subtitle": "Optimal probe pairs and the value of adaptation under adversarial errors",
+      "author": "Aron Homberg",
+      "preprintDate": "2026-12-17",
+      "doi": null,
+      "originType": "Generalization of a calibration problem",
+      "question": "A sensor may swap yes and no, and a few individual readings may also be wrong. What is the cheapest way to tell two possibilities apart if each test has its own price?",
+      "answer": "When every reading is right, the cheapest guarantee is a pair of tests under the same reversal. One has a known true answer and serves as a reference, and the other tells the two possibilities apart. If up to e readings can be wrong, the cheapest fixed list repeats this pair 2e + 1 times.",
+      "sourceQuestion": null,
+      "primaryProblemSource": null,
+      "originNote": "This question grew out of the calibration problem in Aron Homberg’s research draft Disjoint Singer difference sets (16 December 2026, §7, Conditional result 6). Historical priority for this exact optimization problem remains unconfirmed.",
+      "scope": "This holds for any number of test groups with separate reversals. For a single group, §§4–5 also give the exact cost when each test can depend on earlier replies.",
+      "references": [
+        {
+          "source": "Maharjan2022",
+          "role": "Related method",
+          "description": "Lemma 2 repeats a test until one answer wins and then updates the remaining error budget. It counts queries at equal cost."
+        },
+        {
+          "source": "Kenyon1990",
+          "role": "Fault model",
+          "description": "Allows a bounded total number of wrong test answers."
+        },
+        {
+          "source": "Hamming1950",
+          "role": "Distance criterion",
+          "description": "Explains how much separation is needed to correct errors in a fixed list."
+        }
+      ],
+      "files": {
+        "pdf": {
+          "path": "papers/binary-probes/Binary-Probes-Preprint-6f985e77ad.pdf",
+          "sha256": "6f985e77adbc629754bddb4d6d1beab896dc45138922a1f00ba3d594acdd76c9"
+        },
+        "html": {
+          "path": "papers/binary-probes/Binary-Probes-Preprint-20d6566ac1.html",
+          "sha256": "20d6566ac1152fcd24a8216a93bac50dee0fbf1b47b19c9b2dcc7f9611f848fb"
+        },
+        "zip": {
+          "path": "papers/binary-probes.zip",
+          "sha256": "b1106e3c8257b788678ac041524aa32ec97823a40cdc047ab406d71d9b4b6b9a"
+        },
+        "questionInPaper": "papers/binary-probes/Binary-Probes-Preprint-6f985e77ad.pdf#page=2"
+      },
+      "precursor": {
+        "author": "Aron Homberg",
+        "date": "2026-12-16",
+        "dateType": "research draft",
+        "title": "Disjoint Singer difference sets",
+        "locator": "§7, Verification of the shift convention, Conditional result 6",
+        "doi": null,
+        "url": null
+      },
+      "resultLocator": "§2 for a noiseless pair, §§3–4 for fixed lists and §§4–5 for an adaptive test in one block"
+    }
+  ],
+  "sources": {
+    "Krcadinac2024": {
+      "title": "Mosaics of projective planes",
+      "authors": ["Vedran Krčadinac"],
+      "date": "2024-09-19",
+      "dateType": "presentation",
+      "venue": "5th Croatian Combinatorial Days, Zagreb",
+      "locator": "Slide 32 of 33, PDF p. 43, row q = 59",
+      "doi": null,
+      "doiUrl": null,
+      "url": "https://www.grad.hr/crocodays/2024/pres_2024/Kr%C4%8Dadinac.pdf#page=43",
+      "doiStatus": "No DOI located for the presentation",
+      "abstractUrl": "https://www.grad.hr/crocodays/2024/BoA_2024.pdf#page=18"
+    },
+    "Custic2015": {
+      "title": "Tiling Groups with Difference Sets",
+      "authors": ["Ante Ćustić", "Vedran Krčadinac", "Yue Zhou"],
+      "date": "2015-06-22",
+      "dateType": "publication",
+      "venue": "The Electronic Journal of Combinatorics 22(2), P2.56",
+      "locator": "Theorem 13, p. 9, and the order-17 example, p. 10",
+      "doi": "10.37236/5157",
+      "doiUrl": "https://doi.org/10.37236/5157",
+      "url": "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i2p56"
+    },
+    "Tabak2018": {
+      "title": "Normalized difference set tiling conjecture",
+      "authors": ["Kristijan Tabak"],
+      "date": "2018",
+      "dateType": "journal year",
+      "venue": "Journal of Combinatorial Designs 26(10), 505–513",
+      "locator": "Normalization for odd group order and difference multiplicity one",
+      "doi": "10.1002/jcd.21606",
+      "doiUrl": "https://doi.org/10.1002/jcd.21606",
+      "url": "https://doi.org/10.1002/jcd.21606"
+    },
+    "Singer1938": {
+      "title": "A theorem in finite projective geometry and some applications to number theory",
+      "authors": ["James Singer"],
+      "date": "1938-05",
+      "dateType": "journal issue",
+      "venue": "Transactions of the American Mathematical Society 43(3), 377–385",
+      "locator": "Classical construction",
+      "doi": "10.1090/S0002-9947-1938-1501951-4",
+      "doiUrl": "https://doi.org/10.1090/S0002-9947-1938-1501951-4",
+      "url": "https://doi.org/10.1090/S0002-9947-1938-1501951-4"
+    },
+    "Chen2025": {
+      "title": "Star-quadrilateral Ramsey Number and Beyond",
+      "authors": ["Yaojun Chen", "Xuemei Zhang", "Yanbo Zhang"],
+      "date": "2025-03",
+      "dateType": "journal issue",
+      "venue": "Advances in Mathematics (China) 54(2), 292–314",
+      "locator": "Problem 7.5, p. 312",
+      "doi": "10.11845/sxjz.2024006a",
+      "doiUrl": "https://doi.org/10.11845/sxjz.2024006a",
+      "url": "https://ccj.pku.edu.cn/Article/DownLoad?id=679227200979013&type=ArticleFile#page=21",
+      "recordUrl": "https://ccj.pku.edu.cn/article/info?id=679227200979013"
+    },
+    "Attwa2026": {
+      "title": "Maximum degree of Ramsey co-critical graphs",
+      "authors": ["Yamaan Attwa", "Anurag Bishnoi", "David Fabian", "Christoph Spiegel"],
+      "date": "2026-12-14",
+      "dateType": "arXiv v1 submission",
+      "venue": "arXiv:2612.23273v1 [math.CO]",
+      "locator": "Question 3 and the paragraph immediately before it, p. 23",
+      "doi": "10.48550/arXiv.2612.23273",
+      "doiUrl": "https://doi.org/10.48550/arXiv.2612.23273",
+      "url": "https://arxiv.org/pdf/2612.23273v1#page=23",
+      "recordUrl": "https://arxiv.org/abs/2612.23273v1",
+      "pdfDate": "2026-12-16",
+      "doiStatus": "The arXiv record listed this DOI as pending on 17 December 2026."
+    },
+    "Hamming1950": {
+      "title": "Error Detecting and Error Correcting Codes",
+      "authors": ["Richard W. Hamming"],
+      "date": "1950-04",
+      "dateType": "journal issue",
+      "venue": "Bell System Technical Journal 29(2), 147–160",
+      "locator": "Separation of words in the presence of errors",
+      "doi": "10.1002/j.1538-7305.1950.tb00463.x",
+      "doiUrl": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
+      "url": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x"
+    },
+    "Kenyon1990": {
+      "title": "On Evaluating Boolean Functions with Unreliable Tests",
+      "authors": ["Claire Kenyon", "Andrew Chi-Chih Yao"],
+      "date": "1990-03",
+      "dateType": "journal issue",
+      "venue": "International Journal of Foundations of Computer Science 1(1), 1–10",
+      "locator": "Bounded total number of faulty tests",
+      "doi": "10.1142/S0129054190000023",
+      "doiUrl": "https://doi.org/10.1142/S0129054190000023",
+      "url": "https://doi.org/10.1142/S0129054190000023"
+    },
+    "Maharjan2022": {
+      "title": "Complexity of Fault Tolerant Query Complexity",
+      "authors": ["Ramita Maharjan", "Thomas Watson"],
+      "date": "2022-12-14",
+      "dateType": "publication",
+      "venue": "FSTTCS 2022, LIPIcs 250, 26:1–26:11",
+      "locator": "Section 2, Lemma 2 and Observation 3, pp. 26:2–26:3",
+      "doi": "10.4230/LIPIcs.FSTTCS.2022.26",
+      "doiUrl": "https://doi.org/10.4230/LIPIcs.FSTTCS.2022.26",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol250-fsttcs2022/LIPIcs.FSTTCS.2022.26/LIPIcs.FSTTCS.2022.26.pdf#page=2",
+      "recordUrl": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2022.26"
+    }
+  }
+}

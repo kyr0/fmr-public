@@ -1,0 +1,71 @@
+import Deeper
+-- Paper · “Successive spacings”, Table 1. Depth counts shifts after
+-- the initial shift a. Prefix uses the target-25 inequalities even
+-- for shorter lists. A surviving list need only pass its current tests.
+namespace CyclicPacking.Projected
+set_option autoImplicit false
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 8192
+
+/-- A legal prefix of the rotated search, with no extendibility requirement. -/
+def Prefix (a : Nat) (xs : List Nat) : Prop :=
+  Canonical 1180 (a :: xs) ∧ Packing 1180 C59 (a :: xs) ∧
+  (¬∃ d ∈ labels, Forced.hit (a :: xs) d) ∧
+  ((a :: xs).map (fun x => proj (gap 1180 x a))).Pairwise (· < ·) ∧
+  (∀ (i : Nat) (h : i < xs.length), proj (gap 1180 xs[i] a) ≤ (i+1)*$q/25)
+
+-- The generator supplies a tail of length $previous. Attach the origin
+-- before checking disjointness, the absence of the listed labels, the
+-- strict order and the deadlines. None of these rely on the recorded
+-- counts of prefixes at intermediate levels.
+def witness : List Nat := $tail
+
+theorem survives : Prefix 0 witness := by
+  obtain ⟨_,_,_,_,can,pack⟩ :=
+    (check_iff 1180 20 $depth C59 (0 :: witness)).mp (by decide +kernel)
+  refine ⟨can,pack,?_,?_,?_⟩
+  · have good : (0 :: witness).all (fun x => (0 :: witness).all
+        (fun y => decide (gap 1180 x y ∉ labels))) = true := by decide +kernel
+    rintro ⟨d,hd,x,hx,y,hy,_,rfl⟩
+    exact (of_decide_eq_true (List.all_eq_true.mp (List.all_eq_true.mp good x hx) y hy)) hd
+  · decide +kernel
+  · have good : (List.range witness.length).all (fun i =>
+        decide (proj (gap 1180 witness[i]! 0) ≤ (i+1)*$q/25)) = true := by decide +kernel
+    intro i hi
+    have bd := of_decide_eq_true (List.all_eq_true.mp good i (List.mem_range.mpr hi))
+    rw [getElem!_pos witness i hi] at bd
+    exact bd
+
+theorem shorter {a : Nat} {xs : List Nat} (h : Prefix a xs) (n : Nat) :
+    Prefix a (xs.take n) := by
+  obtain ⟨can,pack,miss,asc,bound⟩ := h
+  have sub := (List.take_sublist n xs).cons₂ a
+  have incl := sub.subset
+  refine ⟨⟨sub.nodup can.1,fun x hx => can.2 x (incl hx)⟩,
+    (fun x hx y hy => pack x (incl hx) y (incl hy)),?_,
+    asc.sublist (sub.map _),?_⟩
+  · rintro ⟨d,hd,x,hx,y,hy,ne,e⟩
+    exact miss ⟨d,hd,x,incl hx,y,incl hy,ne,e⟩
+  · intro i hi
+    rw [List.getElem_take]
+    exact bound i (by rw [List.length_take] at hi; omega)
+
+-- no_path rules out every tail of length at least $depth. Taking
+-- initial segments of the checked witness realizes every smaller depth.
+-- The two directions establish that the cutoff is exact.
+theorem firstEmpty (n : Nat) :
+    (∃ (a : Nat) (xs : List Nat), xs.length = n ∧ Prefix a xs) ↔ n < $depth := by
+  constructor
+  · rintro ⟨a,xs,rfl,can,pack,miss,asc,bound⟩
+    apply Nat.lt_of_not_ge
+    intro h
+    have ok := (packing_iff_avoids (by decide) tile.1 can).mp pack
+    exact no_path (can.2 a (by simp)) can ok miss h
+      (List.pairwise_cons.mp (by simpa only [List.map_cons] using asc)).2 bound
+  · intro h
+    refine ⟨0,witness.take n,?_,shorter survives n⟩
+    have len : witness.length = $previous := rfl
+    rw [List.length_take]
+    omega
+
+end CyclicPacking.Projected

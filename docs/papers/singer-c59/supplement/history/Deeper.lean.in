@@ -1,0 +1,182 @@
+import Window
+-- Paper · “Successive spacings”, Table 1. The proof follows an arbitrary
+-- hypothetical continuation through the Boolean search in Window.lean.
+-- It suffices that every legal next shift remains available.
+namespace CyclicPacking.Projected
+open Forced
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 8192
+
+-- Apply the checked lookup to x−y. Disjointness rules out a forbidden
+-- difference. The missing-label assumption rules out a hit in either
+-- direction, leaving membership of the offset in the base mask.
+theorem memBase {B : List Nat} (can : Canonical 1180 B) (ok : Avoids 1180 C59 B)
+    (miss : ¬∃ d ∈ labels, Forced.hit B d) {x y : Nat} (hx : x ∈ B) (hy : y ∈ B)
+    (ne : x ≠ y) : base.testBit (gap 1180 x y) = true := by
+  have bx := can.2 x hx
+  have by' := can.2 y hy
+  have cert := (Bool.and_eq_true _ _ |>.mp (List.all_eq_true.mp lookup (gap 1180 x y)
+      (List.mem_range.mpr (Nat.mod_lt _ (by decide))))).1
+  have good := (allowed_iff _).mpr (ok x hx y hy ne)
+  simp only [Bool.or_eq_true, decide_eq_true_eq, good, Bool.not_true, Bool.false_eq_true, or_false] at cert
+  rcases cert with ((p|p)|p)
+  · exact p
+  · exact False.elim (miss ⟨_,p,x,hx,y,hy,ne,rfl⟩)
+  · exact False.elim (miss ⟨_,p,y,hy,x,hx,ne.symm,by unfold gap; omega⟩)
+
+theorem table {d : Nat} (lt : d < 1180) (h : base.testBit d = true) :
+    $lower ≤ proj d ∧ ($upper < proj d ∨ (affordable (proj d)).testBit d = true) := by
+  have cert := (Bool.and_eq_true _ _ |>.mp (List.all_eq_true.mp lookup d
+    (List.mem_range.mpr lt))).2
+  simpa only [h, Bool.not_true, Bool.false_or, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] using cert
+
+theorem minStep {B : List Nat} (can : Canonical 1180 B) (ok : Avoids 1180 C59 B)
+    (miss : ¬∃ d ∈ labels, Forced.hit B d) {x y : Nat} (hx : x ∈ B) (hy : y ∈ B)
+    (ne : x ≠ y) : $lower ≤ proj (gap 1180 x y) :=
+  (table (Nat.mod_lt _ (by decide)) (memBase can ok miss hx hy ne)).1
+
+-- When the origin moves from x to y, a future shift z moves from bit
+-- z−x to bit z−y. The two branches select the contribution from the
+-- right or left shift depending on whether the offsets wrap at 1180.
+theorem update {x y z m : Nat} (hx : x < 1180) (hy : y < 1180) (hz : z < 1180)
+    (h : m.testBit (gap 1180 z x) = true) (next : base.testBit (gap 1180 z y) = true) :
+    (advance m (gap 1180 y x)).testBit (gap 1180 z y) = true := by
+  rw [advance,Nat.testBit_and, next,Nat.testBit_or,Nat.testBit_shiftRight,Nat.testBit_shiftLeft]
+  simp only [Bool.true_and, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+  by_cases k : gap 1180 y x + gap 1180 z y < 1180
+  · left
+    rw [← h]
+    congr 1
+    unfold gap at *
+    omega
+  · right
+    refine ⟨by omega,?_⟩
+    rw [← h]
+    congr 1
+    unfold gap at *
+    omega
+
+-- Ordering relative to the pivot a prevents another projected wrap.
+-- The new projected position is therefore an ordinary sum of distances.
+theorem addProj {x y a : Nat} (hx : x < 1180) (hy : y < 1180) (ha : a < 1180)
+    (ord : proj (gap 1180 x a) ≤ proj (gap 1180 y a)) :
+    proj (gap 1180 y a) = proj (gap 1180 x a) + proj (gap 1180 y x) := by
+  unfold proj gap at *
+  omega
+
+/-- If the guesses exhaust a bit mask, each initially set bit passed f.
+    A wrong guess can at most cause a failed computation. -/
+theorem visited {fuel m : Nat} {f : Nat → Bool} (pass : visit fuel m f = true)
+    {d : Nat} (live : m.testBit d = true) : f d = true := by
+  have nz : m ≠ 0 := by
+    intro h
+    simp [h] at live
+  induction fuel generalizing m with
+  | zero => simp [visit, nz] at pass
+  | succ k ih =>
+    simp only [visit, Bool.or_eq_true, beq_iff_eq, nz, false_or, Bool.and_eq_true] at pass
+    by_cases h : guess m = d
+    · exact h ▸ pass.1
+    · have kept : (m ^^^ 2^guess m).testBit d = true := by
+        simp [Nat.testBit_xor, Nat.testBit_two_pow, h, live]
+      exact ih pass.2 kept (fun e => by simp [e] at kept)
+
+theorem enlarge {i j d : Nat} (le : i ≤ j) (cap : j ≤ $upper)
+    (bit : (affordable i).testBit d = true) : (affordable j).testBit d = true := by
+  induction j with
+  | zero => simpa [Nat.eq_zero_of_le_zero le] using bit
+  | succ j ih =>
+    by_cases e : i = j+1
+    · exact e ▸ bit
+    · have eq := beq_iff_eq.mp (List.all_eq_true.mp growth j (List.mem_range.mpr cap))
+      have h := ih (by omega) (by omega)
+      have p := congrArg (fun m : Nat => m.testBit d) eq
+      simpa only [Nat.testBit_and, h, Bool.true_and] using p
+
+-- In the induction n further steps suffice to contradict exhaustion.
+-- The current shift x has index $depth−n. low accounts for the minimum
+-- cost of those earlier steps. bounded limits every later position.
+-- live keeps every proposed continuation relative to x in mask m.
+-- The base case contradicts the definition of closed immediately.
+theorem walk {B : List Nat} (can : Canonical 1180 B) (ok : Avoids 1180 C59 B)
+    (miss : ¬∃ d ∈ labels, Forced.hit B d) {a : Nat} (ha : a < 1180)
+    (n : Nat) (hn : n ≤ $depth) (m x : Nat) (xs : List Nat) (len : n ≤ xs.length)
+    (incl : ∀ t ∈ x :: xs, t ∈ B) (nd : (x :: xs).Nodup)
+    (asc : ((x :: xs).map (fun y => proj (gap 1180 y a))).Pairwise (· < ·))
+    (low : ($depth-n)*$lower ≤ proj (gap 1180 x a))
+    (bounded : ∀ (i : Nat) (h : i < xs.length),
+      proj (gap 1180 xs[i] a) ≤ ($depth-n+i+1)*$q/25)
+    (live : ∀ t ∈ xs, m.testBit (gap 1180 t x) = true)
+    (cl : closed n (proj (gap 1180 x a)) m = true) : False := by
+  induction n generalizing m x xs with
+  | zero => simp [closed] at cl
+  | succ n ih =>
+    cases xs with
+    | nil => simp at len
+    | cons y ys =>
+      have mbx := incl x (by simp)
+      have mby := incl y (by simp)
+      have hx := can.2 x mbx
+      have hy := can.2 y mby
+      obtain ⟨fresh,tail⟩ := List.nodup_cons.mp nd
+      have ne : y ≠ x := fun e => fresh (by simp [e])
+      rw [List.map_cons] at asc
+      obtain ⟨gt,rest⟩ := List.pairwise_cons.mp asc
+      have lt : proj (gap 1180 x a) < proj (gap 1180 y a) :=
+        gt _ (List.mem_map_of_mem (by simp : y ∈ y :: ys))
+      have add := addProj hx hy ha (by omega)
+      have up := bounded 0 (by simp)
+      rw [List.getElem_cons_zero] at up
+      have bt := memBase can ok miss mby mbx ne
+      have info := table (d := gap 1180 y x) (Nat.mod_lt _ (by decide)) bt
+      -- room shows that the proposed step fits. cap verifies that even
+      -- the remaining budget is covered by the finite table. By enlarge,
+      -- the bit present at its own cost remains set at that budget.
+      have room : proj (gap 1180 y x) ≤ ($depth-n)*$q/25 - proj (gap 1180 x a) := by omega
+      have cap : ($depth-n)*$q/25 - proj (gap 1180 x a) ≤ $upper := by omega
+      have fits := enlarge room cap (info.2.resolve_left (by omega))
+      rw [closed] at cl
+      have branch := visited cl (d := gap 1180 y x)
+        (by rw [Nat.testBit_and,live y (by simp),fits]; rfl)
+      rw [← add] at branch
+      refine ih (by omega) _ y ys (by simpa using len) (fun t ht => incl t
+        (List.mem_cons_of_mem _ ht)) tail rest (by omega) ?_ ?_ branch
+      · intro i hi
+        have h := bounded (i+1) (by simpa using hi)
+        rw [List.getElem_cons_succ] at h
+        omega
+      · intro z hz
+        have mz := incl z (by simp [hz])
+        have nz : z ≠ y := fun e => (List.nodup_cons.mp tail).1 (e ▸ hz)
+        exact update hx hy (can.2 z mz) (live z (by simp [hz])) (memBase can ok miss mz mby nz)
+
+-- At the pivot all remaining shifts are compatible with the starting
+-- tile, so base supplies the initial live mask. The generated finite
+-- proof checks exhaustion for this specific $count-label instance.
+theorem no_path {a : Nat} {xs : List Nat} (ha : a < 1180)
+    (can : Canonical 1180 (a :: xs)) (ok : Avoids 1180 C59 (a :: xs))
+    (miss : ¬∃ d ∈ labels, Forced.hit (a :: xs) d) (len : $depth ≤ xs.length)
+    (ascending : (xs.map (fun x => proj (gap 1180 x a))).Pairwise (· < ·))
+    (bounded : ∀ (i : Nat) (h : i < xs.length), proj (gap 1180 xs[i] a) ≤ (i+1)*$q/25) :
+    False := by
+  have zero : proj (gap 1180 a a) = 0 := by unfold proj gap; omega
+  have good : ∀ t ∈ xs, base.testBit (gap 1180 t a) = true := by
+    intro t ht
+    exact memBase can ok miss (List.mem_cons_of_mem _ ht) (by simp)
+      (fun e => (List.nodup_cons.mp can.1).1 (e ▸ ht))
+  refine walk can ok miss ha $depth (by decide) base a xs (by omega)
+    (fun _ h => h) can.1 ?_ (by omega) (by simpa using bounded) good (by rw [zero]; exact finite)
+  rw [List.map_cons,List.pairwise_cons,zero]
+  refine ⟨?_,ascending⟩
+  intro t ht
+  obtain ⟨x,hx,rfl⟩ := List.mem_map.mp ht
+  have := (table (d := gap 1180 x a) (Nat.mod_lt _ (by decide)) (good x hx)).1
+  change 0 < proj (gap 1180 x a)
+  omega
+
+theorem roster : labels.length = $count ∧ labels.Nodup ∧ labels.all allowed = true ∧
+    labels.all (fun d => decide (0 < d ∧ d ≤ 590)) = true := by decide +kernel
+
+#print axioms roster
+#print axioms no_path
+end CyclicPacking.Projected

@@ -1,0 +1,21 @@
+{
+  "modulus": 1180,
+  "marks": [0, 52, 141, 247, 301, 323, 351, 384, 434, 485, 643, 670, 730, 839, 861, 896, 932, 1048, 1072, 1154],
+  "probes": [
+    {"shift": 0, "cell": 0, "inverse": 1, "forward": 1, "price": 1},
+    {"shift": 0, "cell": 1, "inverse": 0, "forward": 0, "price": 2},
+    {"shift": 1, "cell": 0, "inverse": 0, "forward": 0, "price": 2},
+    {"shift": 1, "cell": 1, "inverse": 0, "forward": 1, "price": 3},
+    {"shift": 2, "cell": 0, "inverse": 0, "forward": 0, "price": 3}
+  ],
+  "attaining_pairs": {
+    "shared": {"agreement": [0, 0], "disagreement": [1, 1], "price": 4},
+    "per_cell": {"agreement": [0, 1], "disagreement": [1, 1], "price": 5}
+  },
+  "budgets": [
+    {"errors": 0, "shared_static": 4, "cell_static": 5, "shared_adaptive": 4},
+    {"errors": 1, "shared_static": 12, "cell_static": 15, "shared_adaptive": 10},
+    {"errors": 2, "shared_static": 20, "cell_static": 25, "shared_adaptive": 16},
+    {"errors": 3, "shared_static": 28, "cell_static": 35, "shared_adaptive": 22}
+  ]
+}

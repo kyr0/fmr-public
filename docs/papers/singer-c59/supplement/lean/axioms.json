@@ -1,0 +1,236 @@
+{
+  "CyclicPacking.WindowSearch.allow": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.bit_of_mem": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.blocked_spec": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.budget_mem": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.computed": [
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.conditional": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.depth23": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.depth24": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.finite": [
+    "Lean.ofReduceBool",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.genuine": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.indexed": [
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.leafMask_spec": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.maximal": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.maximumIf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.no25": [
+    "Classical.choice",
+    "Lean.ofReduceBool",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.noSkip": [
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.no_extension": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.normalize": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.obstruction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.oneStep": [
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.optimum": [
+    "Classical.choice",
+    "Lean.ofReduceBool",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.order": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.positiveControl": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.proj_gap": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.recover": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.reduction": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.row_mem": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.scale": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.take_prefix": [
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.translated": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.upperIf": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.visited": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.WindowSearch.walk": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.baseline": [
+    "propext"
+  ],
+  "CyclicPacking.bounds_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.cancel": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.check_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.checked": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.clean": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.collision": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.controls": [
+    "propext"
+  ],
+  "CyclicPacking.decision": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.formula": [],
+  "CyclicPacking.fresh_iff": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.gap_add": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.lower": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.mark_bit": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.nodup_iff_packing": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.packing_iff_avoids": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.range": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.size": [
+    "propext"
+  ],
+  "CyclicPacking.tile": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.translate_nodup": [
+    "Quot.sound",
+    "propext"
+  ],
+  "CyclicPacking.verified24": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Rotation.maximum": [
+    "Quot.sound",
+    "propext"
+  ],
+  "Rotation.perm": [
+    "propext"
+  ],
+  "Rotation.pivot": [
+    "Quot.sound",
+    "propext"
+  ]
+}

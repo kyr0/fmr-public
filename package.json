@@ -1,0 +1,44 @@
+{
+  "name": "fmr-research",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static directory of FMR research papers by Aron Homberg.",
+  "license": "MIT",
+  "author": "Aron Homberg",
+  "packageManager": "bun@1.4.5",
+  "engines": {
+    "bun": ">=1.4.3"
+  },
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "docs": "bun run build",
+    "lint": "oxlint --deny-warnings src scripts tests && oxfmt --check src scripts tests",
+    "format": "oxfmt --write src scripts tests",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bun test tests",
+    "verify": "make verify",
+    "check": "make verify",
+    "serve": "bun scripts/serve.ts",
+    "papers": "python3 scripts/papers.py",
+    "coverage": "bun test --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=output/coverage tests && bun scripts/check-coverage.ts",
+    "e2e": "bun scripts/check-release.ts && bun scripts/check-browser.ts"
+  },
+  "dependencies": {
+    "defuss-dom-router": "0.1.1",
+    "defuss-morph": "0.3.1",
+    "defuss-query": "0.2.1",
+    "defuss-search": "0.5.0",
+    "defuss-lexicalsearch": "0.4.0",
+    "defuss-shadcn": "0.10.2"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "defuss-vectorsearch": "0.4.0",
+    "happy-dom": "21.0.4",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "playwright": "1.66.0",
+    "typescript": "5.9.3"
+  }
+}

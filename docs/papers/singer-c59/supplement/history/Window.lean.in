@@ -1,0 +1,75 @@
+import Forced
+-- Paper · “Successive spacings”, Table 1. This generated instance
+-- assumes all $count listed labels are absent. A bit at d represents
+-- an offset from the latest shift, measured modulo 1180. The budget
+-- instead uses distances on the projected circle of circumference $q.
+namespace CyclicPacking.Projected
+open Forced
+set_option autoImplicit false
+set_option maxHeartbeats 150000000
+set_option maxRecDepth 8192
+
+def labels : List Nat := $labels
+def proj (t : Nat) := ($a*t)%$q
+def base : Nat := $base
+
+/-- Block i contains all allowed offsets of projected size at most i.
+    Only the inclusions in lookup and growth are needed for soundness. -/
+def affordable (i : Nat) := ($catalogue >>> (1180*i)) % (2^1180)
+
+/-- Try the least set bit via a packed table indexed by (m XOR (m−1)) mod 1187.
+    No correctness property of the indexing trick is assumed. -/
+def guess (m : Nat) := ($index >>> (11*((m ^^^ (m-1)) % 1187))) % 2048
+
+-- Only an empty mask can succeed with zero fuel. Each step checks its
+-- chosen branch before toggling the corresponding bit. See visited
+-- in Deeper.lean for why success accounts for every original bit.
+def visit : Nat → Nat → (Nat → Bool) → Bool
+  | 0, m, _ => m == 0
+  | fuel+1, m, f =>
+    m == 0 || (f (guess m) && visit fuel (m ^^^ (2^guess m)) f)
+
+-- Moving the latest shift by d replaces a future offset e by e−d.
+-- Rotate the live mask to this new origin, then intersect with base
+-- to impose compatibility with the newly chosen shift.
+def advance (m d : Nat) : Nat :=
+  base &&& ((m >>> d) ||| (m <<< (1180-d)))
+
+-- At the root w = 0 and $depth more shifts would reach the first
+-- empty level. In the recursive case n+1 remain, so the next index
+-- is $depth−n. Subtract the current coordinate w from its deadline.
+-- Filter this choice only. Later choices inherit the full updated mask.
+-- Reaching depth zero means a path survived, so closed returns false.
+def closed : Nat → Nat → Nat → Bool
+  | 0, _, _ => false
+  | n+1, w, m =>
+    visit 1180 (m &&& affordable (($depth-n)*$q/25-w)) fun d =>
+      closed n (w + proj d) (advance m d)
+
+theorem visit_imp {fuel m : Nat} {f g : Nat → Bool}
+    (pass : visit fuel m f = true) (h : ∀ d, f d = true → g d = true) :
+    visit fuel m g = true := by
+  induction fuel generalizing m with
+  | zero => exact pass
+  | succ k ih =>
+    simp only [visit, Bool.or_eq_true, Bool.and_eq_true] at pass ⊢
+    exact pass.imp_right fun p => ⟨h _ p.1, ih p.2⟩
+
+-- generate.py supplies the concrete proof of finite. For large branches
+-- visit_imp lets the kernel check coverage of the proposed child list
+-- and verify the corresponding child proofs separately.
+$proof
+
+-- growth checks nesting of successive masks. lookup checks that each
+-- legal offset avoiding both orientations of the excluded labels occurs
+-- in base, and that each base offset in the table range appears by its
+-- own projected cost. These checks connect the literals to the tile.
+theorem growth : (List.range $upper).all (fun i =>
+    (affordable i &&& affordable (i+1)) == affordable i) = true := by decide +kernel
+
+theorem lookup : (List.range 1180).all (fun d =>
+    (base.testBit d || decide (d ∈ labels) || decide (1180-d ∈ labels) || !allowed d) &&
+    (!(base.testBit d) || (decide ($lower ≤ proj d) &&
+      (decide ($upper < proj d) || (affordable (proj d)).testBit d)))) = true := by decide +kernel
+
+end CyclicPacking.Projected
