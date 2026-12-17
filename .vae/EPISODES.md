@@ -48,3 +48,5 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-17T14:02:52Z s=85d60d5e FAIL coverage
 2026-12-17T14:04:21Z s=85d60d5e DONE fp=b9c4af8f5756 cov=87.3% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+58)
 2026-12-17T14:04:21Z s=85d60d5e FINDING scripts/art.ts|ramsey, probes learn=test: tests/figures.test.ts checks the packing, the color sets and the strategy that the cards draw
+2026-12-17T14:06:09Z s=85d60d5e DONE fp=38c26daba645 cov=87.3% paths=scripts/build.ts,tests/static.test.ts
+2026-12-17T14:06:22Z s=85d60d5e DONE fp=21d67fdd2f52 cov=87.3% paths=ARCH.md,scripts/build.ts,tests/static.test.ts

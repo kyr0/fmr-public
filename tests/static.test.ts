@@ -66,7 +66,7 @@ test("all rendered paths are portable and resolve, including inline icons", () =
     expect(existsSync("docs/" + match[1])).toBe(true);
   }
   expect(html).not.toContain("defuss.org");
-  expect(existsSync("docs/CNAME")).toBe(false);
+  expect(readFileSync("docs/CNAME", "utf8")).toBe("fmr.aron-homberg.de\n");
   expect(existsSync("docs/.nojekyll")).toBe(true);
 });
 

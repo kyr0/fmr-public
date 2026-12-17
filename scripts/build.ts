@@ -206,6 +206,7 @@ const html = `<!doctype html>
 `;
 
 out(".nojekyll", "");
+out("CNAME", "fmr.aron-homberg.de\n");
 out("index.html", html);
 out("style.css", componentStyles() + "\n" + read("src/style.css"));
 out("directory.js", main + "\n");
