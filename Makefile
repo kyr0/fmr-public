@@ -18,7 +18,7 @@ ALIVE = [ -f $(PID) ] && kill -0 "$$(cat $(PID))" 2>/dev/null
 URL   = sed -n "s/.* server.started pid=$$(cat $(PID)) url=//p" $(LOG).stdout | tail -n 1
 
 .NOTPARALLEL:
-.PHONY: build docs typecheck check papers serve format drift help setup start stop restart status log metrics bench test coverage lint e2e verify
+.PHONY: build preview docs typecheck check papers serve format drift help setup start stop restart status log metrics bench test coverage lint e2e verify
 .DEFAULT_GOAL := help
 
 help: ## list the verbs with their usage (default goal)
@@ -69,6 +69,9 @@ metrics: build ## Print the published file count and the size of the directory p
 	@echo "files $$(find docs -type f | wc -l | tr -d ' ')  papers $$(ls docs/papers/*.zip | wc -l | tr -d ' ')"
 	@for f in index.html style.css directory.js; do \
 	printf '%-13s %7d bytes %7d gzip\n' $$f $$(wc -c <docs/$$f) $$(gzip -c docs/$$f | wc -c); done
+
+preview: build ## Render assets/preview.jpg, the image that link previews show
+	$(BUN) scripts/preview.ts
 
 bench: build ## Measure index creation and search latency on the real catalog
 	$(BUN) scripts/bench.ts

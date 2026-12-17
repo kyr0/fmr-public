@@ -37,7 +37,7 @@ test("initial document contains the complete directory without running JS", () =
 });
 
 test("all rendered paths are portable and resolve, including inline icons", () => {
-  for (const element of doc.querySelectorAll("[href],[src]")) {
+  for (const element of doc.querySelectorAll("[href]:not([rel=canonical]),[src]")) {
     const ref = element.getAttribute("href") || element.getAttribute("src")!;
     if (ref.startsWith("#")) {
       expect(doc.getElementById(ref.slice(1))).not.toBeNull();
@@ -112,6 +112,27 @@ test("metadata, combined BibTeX and machine-readable index match the cards", () 
     expect(citations).toContain(readFileSync("docs/" + items[i].citation, "utf8").trim());
     expect(readFileSync("docs/llms.txt", "utf8")).toContain(p.title);
   }
+});
+
+test("search results and link previews describe the site at its public address", () => {
+  const meta = (key: string) =>
+    doc.querySelector(`meta[name="${key}"],meta[property="${key}"]`)?.getAttribute("content") ?? "";
+  const site = `https://${readFileSync("docs/CNAME", "utf8").trim()}/`;
+  expect(doc.querySelector("link[rel=canonical]")!.getAttribute("href")).toBe(site);
+  expect(meta("og:url")).toBe(site);
+  // Search engines cut longer descriptions.
+  expect(meta("description").length).toBeLessThanOrEqual(160);
+  expect(meta("og:description")).toBe(meta("description"));
+  for (const label of Object.values(domains))
+    expect(meta("keywords")).toContain(label.toLowerCase());
+  expect(meta("og:title")).not.toBe("");
+  expect(meta("twitter:card")).toBe("summary_large_image");
+  expect(meta("og:image")).toStartWith(site);
+  const image = readFileSync("docs/" + meta("og:image").slice(site.length));
+  // The frame header of a baseline JPEG holds its height and width.
+  const frame = image.indexOf(Buffer.from([0xff, 0xc0]));
+  expect(image.readUInt16BE(frame + 5)).toBe(Number(meta("og:image:height")));
+  expect(image.readUInt16BE(frame + 7)).toBe(Number(meta("og:image:width")));
 });
 
 test("average badges and About use the same timed cohort", () => {

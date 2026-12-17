@@ -51,3 +51,6 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-17T14:06:09Z s=85d60d5e DONE fp=38c26daba645 cov=87.3% paths=scripts/build.ts,tests/static.test.ts
 2026-12-17T14:06:22Z s=85d60d5e DONE fp=21d67fdd2f52 cov=87.3% paths=ARCH.md,scripts/build.ts,tests/static.test.ts
 2026-12-17T14:14:16Z s=85d60d5e DONE fp=fa6228100a23 cov=87.3% paths=docs/index.html,docs/style.css,scripts/build.ts,src/style.css(+1)
+2026-12-17T14:19:14Z s=85d60d5e DONE fp=304fcdab5124 cov=87.3% paths=ARCH.md,Makefile,docs/index.html,scripts/build.ts(+2)
+2026-12-17T14:19:14Z s=85d60d5e FINDING scripts/build.ts|head learn=test: tests/static.test.ts checks the description, the addresses and the size of the preview image
+2026-12-17T14:21:53Z s=85d60d5e DONE fp=fb791a5c0ee8 cov=87.3% paths=ARCH.md,Makefile,docs/index.html,scripts/build.ts(+2)

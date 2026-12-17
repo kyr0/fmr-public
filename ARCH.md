@@ -53,3 +53,5 @@ The Geist, Geist Mono and Fraunces fonts are bundled with their licenses. They a
 [The CI workflow](.github/workflows/verify.yml) runs `make verify`, then `make drift`, which fails when a fresh build differs from the committed `docs/`. The Bun version is pinned because the bundler output is part of that comparison. Short dates come from a fixed month list because Bun's locale data differs between macOS and Linux.
 
 GitHub Pages serves `docs/` from the `main` branch at `fmr.aron-homberg.de`. [The generator](scripts/build.ts) writes `docs/CNAME`, so the domain is part of the build that `make drift` compares.
+
+The page head describes the site for search engines and link previews. `make preview` renders the [preview image](assets/preview.jpg) in Chromium. The image is committed because text rendering differs between platforms, which would break `make drift`.

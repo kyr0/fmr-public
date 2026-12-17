@@ -87,12 +87,41 @@ function card(p: (typeof catalog)[number]) {
 }
 
 const paperLicense = "https://creativecommons.org/licenses/by/4.0/";
+const host = "fmr.aron-homberg.de";
+const site = `https://${host}/`;
+const framework = "Formal Metaframework for Reasoning (FMR)";
 const summary =
-  "Two preprints by Aron Homberg address documented open problems. A third develops an optimization result from the Singer research. Read the papers and download the verification packages.";
+  "Research preprints by Aron Homberg, developed with the Formal Metaframework for Reasoning (FMR), with proofs and code to verify the results.";
+const keywords = [
+  "Aron Homberg",
+  framework,
+  "research preprints",
+  ...new Set(catalog.map((p) => p.label.toLowerCase())),
+  "open problems",
+  "formal verification",
+  "Lean proofs",
+  "AI-assisted research",
+].join(", ");
+// Crawlers of chats and social networks need absolute addresses. `make preview` renders the image.
+const preview = {
+  "og:type": "website",
+  "og:site_name": framework,
+  "og:title": "Public Papers by Aron Homberg",
+  "og:description": summary,
+  "og:url": site,
+  "og:locale": "en_US",
+  "og:image": site + "assets/preview.jpg",
+  "og:image:type": "image/jpeg",
+  "og:image:width": "1200",
+  "og:image:height": "630",
+  "og:image:alt":
+    "Public Papers. Research preprints by Aron Homberg with proofs and verification code.",
+};
 const jsonLD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   name: "FMR Public Papers",
+  url: site,
   description: summary,
   mainEntity: {
     "@type": "ItemList",
@@ -122,10 +151,16 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Public Papers · FMR</title>
+  <title>Public Papers | ${framework}</title>
   <meta name="description" content="${esc(summary)}">
+  <meta name="keywords" content="${esc(keywords)}">
   <meta name="theme-color" content="#fafbfc">
   <meta name="author" content="Aron Homberg">
+  <link rel="canonical" href="${site}">
+  ${Object.entries(preview)
+    .map(([property, content]) => `<meta property="${property}" content="${esc(content)}">`)
+    .join("\n  ")}
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="alternate" type="application/json" title="Paper catalog" href="papers.json">
   <link rel="alternate" type="application/json" title="Problem origins" href="problem-origins.json">
@@ -207,7 +242,7 @@ const html = `<!doctype html>
 `;
 
 out(".nojekyll", "");
-out("CNAME", "fmr.aron-homberg.de\n");
+out("CNAME", host + "\n");
 out("index.html", html);
 out("style.css", componentStyles() + "\n" + read("src/style.css"));
 out("directory.js", main + "\n");
