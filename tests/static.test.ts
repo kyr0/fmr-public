@@ -75,6 +75,7 @@ test("paper, PDF and ZIP are three independent links to matching artifacts", () 
     const el = doc.querySelector("#paper-" + paper.slug)!;
     if (!isDomain(paper.domain)) throw new Error("Unknown domain");
     expect(el.querySelector(".subject")?.textContent).toBe(domains[paper.domain]);
+    expect(el.querySelector(".ribbon")?.textContent).toBe("Preprint");
     expect(el.querySelector("time")?.getAttribute("datetime")).toBe(paper.date);
     const links = el.querySelectorAll(".title-link, .actions a[href]");
     expect(links).toHaveLength(3);

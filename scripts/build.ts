@@ -70,6 +70,7 @@ function card(p: (typeof catalog)[number]) {
   const title = esc(p.title);
   const displayTitle = title.replace(/\b[a-zA-Z]+-[a-zA-Z]+\b/g, '<span class="term">$&</span>');
   return `<li class="card paper" data-domain="${p.domain}" data-author="${esc(p.author)}" data-keywords="${esc(p.keywords)}" id="paper-${p.slug}">
+    <span class="ribbon">Preprint</span>
     <div class="card-media texture" aria-hidden="true"><img src="assets/${p.slug}.svg" width="400" height="160" alt=""></div>
     <div class="card-body">
       <div class="meta"><span class="subject">${icon("Exclamation")}${esc(p.label)}</span><time datetime="${p.date}">${shortDate(p.date)}</time>${paperStats(p)}</div>

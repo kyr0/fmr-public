@@ -638,6 +638,24 @@ h1 {
 [data-theme="dark"] .card-media {
   filter: brightness(0.85);
 }
+.ribbon {
+  position: absolute;
+  z-index: 2;
+  top: 1.4rem;
+  left: -2.05rem;
+  width: 8rem;
+  padding-block: 0.4rem;
+  transform: rotate(-45deg);
+  background: var(--hue);
+  color: var(--paper);
+  font: 500 0.65rem/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  outline: 1px solid color-mix(in srgb, var(--paper) 42%, transparent);
+  outline-offset: -3px;
+  pointer-events: none;
+}
 .card-body {
   flex: 1;
   padding: 1.27rem var(--pad) 1.08rem;
@@ -1670,6 +1688,7 @@ html:not(.js) dialog.dialog:target {
   .js-only,
   .spectrum,
   .motion,
+  .ribbon,
   .card-media,
   .texture:after,
   .actions,
