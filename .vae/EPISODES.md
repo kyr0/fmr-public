@@ -24,11 +24,6 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T07:19:50Z s=85d60d5e FINDING src/style.css|.explain-body .link learn=none: the underline is restated with a comment; axe reports 0 violations
 2026-12-18T07:19:50Z s=85d60d5e FINDING src/style.css|.explain-art img learn=none: the image now fills the panel with object-fit contain; checked on screenshots at 390 and 1280 px
 2026-12-18T07:19:50Z s=85d60d5e FINDING src/main.ts|explain click handler learn=none: the handler checks tag names like the rest of the script; the directory test covers it
-2026-12-18T07:31:23Z s=85d60d5e DONE fp=f1092cf53668 cov=83.8% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+22)
-2026-12-18T07:39:47Z s=85d60d5e DONE fp=681d9ef85be8 cov=83.7% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+25)
-2026-12-18T07:39:47Z s=85d60d5e FINDING src/main.ts|dialog close handler learn=test: the close now waits for the opening navigation; tests/directory.test.ts opens and closes About and then searches, and check-browser.ts walks deep links, Back an
-2026-12-18T07:51:05Z s=85d60d5e FAIL lint
-2026-12-18T07:52:57Z s=85d60d5e DONE fp=34acdf017921 cov=83.4% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+28)
 2026-12-18T07:52:57Z s=85d60d5e FINDING src/main.ts|showDialog learn=none: showStep now runs after showModal; a screenshot of ?paper=ramsey-c4&step=8 shows the step at the top of the column
 2026-12-18T07:52:57Z s=85d60d5e FINDING src/about.html|table-container learn=none: the container is a named, focusable region; axe reports 0 violations for About, the metrics and the last step at 390 and 1280 px in both themes
 2026-12-18T07:52:57Z s=85d60d5e FINDING src/style.css|.about-layout .paper-toc learn=none: display grid is restated with a comment; checked on screenshots at 1440 and 390 px
@@ -106,3 +101,8 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T15:36:13Z s=85d60d5e FINDING scripts/build.ts|card title learn=test: check-browser.ts drags across the title, asserts a selection without navigation, then opens the paper with a click on the title
 2026-12-18T15:40:41Z s=85d60d5e DONE fp=f5eb0bd22378 cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
 2026-12-18T15:41:55Z s=85d60d5e DONE fp=bcfea52f0622 cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
+2026-12-18T15:43:40Z s=85d60d5e DONE fp=139562c24473 cov=87.0% paths=docs/index.html,src/about.html
+2026-12-18T15:44:33Z s=85d60d5e DONE fp=f4f9920f4ebc cov=87.0% paths=docs/index.html,src/about.html
+2026-12-18T15:45:22Z s=85d60d5e DONE fp=ff81336ffee9 cov=87.0% paths=docs/index.html,src/about.html
+2026-12-18T15:46:02Z s=85d60d5e DONE fp=f90aafda43e9 cov=87.0% paths=docs/index.html,src/about.html
+2026-12-18T15:46:02Z s=85d60d5e FINDING src/main.ts|dialog close handler learn=test: the close now waits for the opening navigation; tests/directory.test.ts opens and closes About and then searches, and check-browser.ts walks deep links, Back an
