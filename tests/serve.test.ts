@@ -44,7 +44,7 @@ test("a taken default port moves on to the next free one and reports the endpoin
     const started = new TextDecoder().decode(value).match(/ pid=(\d+) url=(\S+)/)!;
     expect(Number(started[1])).toBe(child.pid);
     expect(new URL(started[2]).port).not.toBe("8080");
-    expect(await (await fetch(started[2])).text()).toContain("<h1>Public Papers</h1>");
+    expect(await (await fetch(started[2])).text()).toContain("<h1>Public Preprints</h1>");
   } finally {
     child.kill();
     await blocker?.stop(true);

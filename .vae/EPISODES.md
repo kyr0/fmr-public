@@ -27,7 +27,6 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T07:52:57Z s=85d60d5e FINDING src/main.ts|showDialog learn=none: showStep now runs after showModal; a screenshot of ?paper=ramsey-c4&step=8 shows the step at the top of the column
 2026-12-18T07:52:57Z s=85d60d5e FINDING src/about.html|table-container learn=none: the container is a named, focusable region; axe reports 0 violations for About, the metrics and the last step at 390 and 1280 px in both themes
 2026-12-18T07:52:57Z s=85d60d5e FINDING src/style.css|.about-layout .paper-toc learn=none: display grid is restated with a comment; checked on screenshots at 1440 and 390 px
-2026-12-18T08:09:59Z s=85d60d5e DONE fp=4097aba97c41 cov=83.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+30)
 2026-12-18T08:09:59Z s=85d60d5e FINDING src/style.css|.masthead nav .more learn=none: below 520 px the About entry shows its first word and keeps its full name as aria-label; checked on a 360 px screenshot
 2026-12-18T08:09:59Z s=85d60d5e FINDING scripts/explain-art.ts|transfers labels learn=none: a label longer than 16 characters breaks at the space nearest its middle; checked on screenshots of both application figures
 2026-12-18T08:15:51Z s=85d60d5e FAIL lint,tests.unit,tests.e2e.1,coverage,publications.preserve-originals
@@ -106,3 +105,4 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T15:45:22Z s=85d60d5e DONE fp=ff81336ffee9 cov=87.0% paths=docs/index.html,src/about.html
 2026-12-18T15:46:02Z s=85d60d5e DONE fp=f90aafda43e9 cov=87.0% paths=docs/index.html,src/about.html
 2026-12-18T15:46:02Z s=85d60d5e FINDING src/main.ts|dialog close handler learn=test: the close now waits for the opening navigation; tests/directory.test.ts opens and closes About and then searches, and check-browser.ts walks deep links, Back an
+2026-12-18T15:56:12Z s=85d60d5e DONE fp=b67432a99f97 cov=87.0% paths=README.md,docs/index.html,docs/style.css,scripts/build.ts(+4)

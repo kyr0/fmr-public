@@ -285,7 +285,7 @@ const keywords = [
 const preview = {
   "og:type": "website",
   "og:site_name": framework,
-  "og:title": "Public Papers by Aron Homberg",
+  "og:title": "Public Preprints by Aron Homberg",
   "og:description": summary,
   "og:url": site,
   "og:locale": "en_US",
@@ -294,12 +294,12 @@ const preview = {
   "og:image:width": "1200",
   "og:image:height": "630",
   "og:image:alt":
-    "Public Papers. Research preprints by Aron Homberg with proofs and verification code.",
+    "Public Preprints. Research preprints by Aron Homberg with proofs and verification code.",
 };
 const jsonLD = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  name: "FMR Public Papers",
+  name: "FMR Public Preprints",
   url: site,
   description: summary,
   mainEntity: {
@@ -331,7 +331,7 @@ const html = `<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Public Papers | ${framework}</title>
+  <title>Public Preprints | ${framework}</title>
   <meta name="description" content="${esc(summary)}">
   <meta name="keywords" content="${esc(keywords)}">
   <meta name="theme-color" content="#fafbfc">
@@ -374,7 +374,7 @@ const html = `<!doctype html>
       ${goldenLayers()}
       <div class="wrap intro">
         <p class="eyebrow">Results of the Formal Metaframework for Reasoning (FMR)</p>
-        <h1>Public Papers</h1>
+        <h1>Public Preprints</h1>
         <form id="finder" role="search" class="js-only">
           ${icon("Search")}
           <input class="input" type="search" id="query" name="q" placeholder="Search papers" aria-label="Search papers" aria-controls="catalog" autocomplete="off" spellcheck="false" maxlength="${queryLimit}" enterkeyhint="search">
@@ -504,7 +504,7 @@ out(
 out("citations.bib", catalog.map((p) => read("docs/" + p.citation).trim()).join("\n\n") + "\n");
 out(
   "llms.txt",
-  "# FMR Public Papers\n\n" +
+  "# FMR Public Preprints\n\n" +
     catalog
       .map(
         (p) =>

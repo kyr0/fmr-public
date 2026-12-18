@@ -210,7 +210,7 @@ try {
     await page.locator('.site-nav a[href="#papers"]').click();
     await page.waitForURL((url) => !url.searchParams.has("about"));
     await page.locator("#papers").waitFor({ state: "visible" });
-    assert.equal(await page.textContent(".intro h1"), "Public Papers");
+    assert.equal(await page.textContent(".intro h1"), "Public Preprints");
     assert(await page.locator("#finder").isVisible());
     assert(await view.isHidden());
     for (const { slug } of papers) {

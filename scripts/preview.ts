@@ -30,7 +30,7 @@ footer { position: relative; margin-top: auto; font: 400 21px/1 Mono; color: #2b
 <img class="wave" src="assets/spectrum.svg" alt="">
 <div class="brand"><img src="assets/cognitevo-logo.svg" width="70" height="55" alt="">Cognitevo</div>
 <p class="eyebrow">Results of the Formal Metaframework for Reasoning (FMR)</p>
-<h1>Public Papers</h1>
+<h1>Public Preprints</h1>
 <p class="subtitle">Research preprints with proofs and verification code</p>
 <footer>Aron Homberg</footer>
 </body></html>`;

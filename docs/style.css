@@ -418,6 +418,12 @@ nav a:hover {
   );
   filter: brightness(1.5) saturate(0.9);
 }
+/* Beside the search the title "Public Preprints" reaches the middle of the hero, so the drawing moves right of it. */
+@media (min-width: 1100px) {
+  .golden {
+    left: calc(50% + 3rem);
+  }
+}
 @media (max-width: 1000px) {
   .golden {
     height: 150%;

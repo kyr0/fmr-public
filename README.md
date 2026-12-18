@@ -1,15 +1,15 @@
 <p align="center">
-  <a href="https://cognitevo.aron-homberg.de"><img src="assets/readme-header.jpg" alt="Cognitevo. Results of the Formal Metaframework for Reasoning (FMR): Public Papers, research preprints with proofs and verification code" width="100%"></a>
+  <a href="https://cognitevo.aron-homberg.de"><img src="assets/readme-header.jpg" alt="Cognitevo. Results of the Formal Metaframework for Reasoning (FMR): Public Preprints, research preprints with proofs and verification code" width="100%"></a>
 </p>
 
 # Cognitevo
-## Formal Metaframework for Reasoning (FMR) - Public Papers
+## Formal Metaframework for Reasoning (FMR) - Public Preprints
 
 This repository contains only the public research results of the Formal Metaframework for Reasoning (FMR) by Aron Homberg. FMR itself is proprietary and is not part of this repository.
 
 Read the papers online at [cognitevo.aron-homberg.de](https://cognitevo.aron-homberg.de).
 
-## Public Papers 
+## Public Preprints 
 
 The following papers are preprints:
 
