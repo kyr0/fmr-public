@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" role="img" aria-labelledby="binary-probes-3-title binary-probes-3-description" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="binary-probes-3-title">3. Read a known dot</title><desc id="binary-probes-3-description">A table of four cases: sensor wired correctly or reversed, wheel forward or backward. The reference and direction answers match in both forward cases and differ in both backward cases.</desc>
+<g id="step-3"><rect width="560" height="300" fill="#ffffff"/>
+<text x="196" y="34" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">Wheel forward</text>
+<text x="410" y="34" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">Wheel backward</text>
+<text x="24" y="90" font-size="13" fill="#13213a" text-anchor="start" font-weight="600">Sensor wired</text>
+<text x="24" y="108" font-size="13" fill="#13213a" text-anchor="start" font-weight="600">correctly</text>
+<rect x="110" y="50" width="200" height="90" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8"/>
+<text x="126" y="78" font-size="13" fill="#13213a" text-anchor="start" font-weight="400">reference: yes</text>
+<text x="126" y="100" font-size="13" fill="#13213a" text-anchor="start" font-weight="400">direction: yes</text>
+<text x="126" y="126" font-size="14" fill="#0f766e" text-anchor="start" font-weight="700">match</text>
+<rect x="324" y="50" width="200" height="90" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8"/>
+<text x="340" y="78" font-size="13" fill="#13213a" text-anchor="start" font-weight="400">reference: yes</text>
+<text x="340" y="100" font-size="13" fill="#13213a" text-anchor="start" font-weight="400">direction: no</text>
+<text x="340" y="126" font-size="14" fill="#c2410c" text-anchor="start" font-weight="700">differ</text>
+<text x="24" y="194" font-size="13" fill="#13213a" text-anchor="start" font-weight="600">Sensor wired</text>
+<text x="24" y="212" font-size="13" fill="#13213a" text-anchor="start" font-weight="600">reversed</text>
+<rect x="110" y="154" width="200" height="90" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8"/>
+<text x="126" y="182" font-size="13" fill="#13213a" text-anchor="start" font-weight="400">reference: no</text>
+<text x="126" y="204" font-size="13" fill="#13213a" text-anchor="start" font-weight="400">direction: no</text>
+<text x="126" y="230" font-size="14" fill="#0f766e" text-anchor="start" font-weight="700">match</text>
+<rect x="324" y="154" width="200" height="90" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8"/>
+<text x="340" y="182" font-size="13" fill="#13213a" text-anchor="start" font-weight="400">reference: no</text>
+<text x="340" y="204" font-size="13" fill="#13213a" text-anchor="start" font-weight="400">direction: yes</text>
+<text x="340" y="230" font-size="14" fill="#c2410c" text-anchor="start" font-weight="700">differ</text>
+<text x="280" y="284" font-size="13" fill="#13213a" text-anchor="middle" font-weight="600">Match means forward, differ means backward, however the sensor is wired.</text>
+</g></svg>

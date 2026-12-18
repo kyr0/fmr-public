@@ -9,9 +9,6 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = ROOT / "docs" / "papers"
-# The build writes these beside each extracted preprint. They describe the paper on the site and are not part of the
-# sealed archive, which stays byte for byte as published.
-SITE_FILES = {"prospect.md"}
 # macOS Finder writes this into any folder it shows. Git ignores it, so it never reaches the site.
 OS_FILES = {".DS_Store"}
 
@@ -40,7 +37,6 @@ def verify(paper, extract):
                 continue
             require(str(p) == name and name not in files, f"Ambiguous path: {name}")
             files[name] = bundle.read(info)
-    require(not SITE_FILES & files.keys(), f"Archive contains a site file: {slug}")
     lines = files["SHA256SUMS"].decode().splitlines()
     sums = dict(line.split("  ", 1)[::-1] for line in lines)
     expected = {name: sha(data) for name, data in files.items() if name != "SHA256SUMS"}
@@ -61,7 +57,7 @@ def verify(paper, extract):
     paths = list(target.rglob("*"))
     require(not any(p.is_symlink() for p in paths), f"Symlink under {slug}")
     actual = {p.relative_to(target).as_posix() for p in paths
-              if p.is_file() and p.name not in OS_FILES} - SITE_FILES
+              if p.is_file() and p.name not in OS_FILES}
     require(actual == files.keys(), f"Missing or extra files in {slug}: {actual ^ files.keys()}")
     for name, data in files.items():
         require((target / name).read_bytes() == data, f"Modified file: {slug}/{name}")

@@ -2,11 +2,12 @@ import { expect, test } from "bun:test";
 import { Window } from "happy-dom";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
-import explainers from "../src/explainers.json";
 import origins from "../src/origins.json";
 import catalog from "../src/papers.json";
 import { domains, isDomain } from "../src/catalog.ts";
 import { shortDate } from "../scripts/markup.ts";
+import { textOf } from "../scripts/math.ts";
+import { readProspect } from "../scripts/prospect.ts";
 
 const site = new Window({
   url: "https://example.test/fmr/index.html",
@@ -20,6 +21,8 @@ const site = new Window({
 const html = readFileSync("docs/index.html", "utf8");
 const doc = site.document;
 doc.write(html);
+// Each paper's guide, sealed in its archive, from which the site takes its card text and its explanation.
+const prospects = new Map(catalog.map((p) => [p.slug, readProspect(p.slug)]));
 const hash = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
 
 test("initial document contains the complete directory without running JS", () => {
@@ -27,14 +30,15 @@ test("initial document contains the complete directory without running JS", () =
   expect(new Set(ids).size).toBe(ids.length);
   expect(doc.querySelectorAll("li.paper")).toHaveLength(catalog.length);
   expect(doc.querySelectorAll(".filters button")).toHaveLength(Object.keys(domains).length + 1);
-  expect(doc.querySelectorAll("#about-dialog .about-body > h3").length).toBeGreaterThanOrEqual(9);
-  // The About text is served as written, with the papers and applications filled in where it marks them.
+  expect(doc.querySelectorAll("#about .about-body > h3").length).toBeGreaterThanOrEqual(9);
+  // The About text is served as written, with the metrics filled in where it marks them.
   for (const part of readFileSync("src/about.html", "utf8")
     .trim()
-    .split(/<!-- \w+ -->/))
+    .split(/<!-- [^>]+ -->/))
     expect(html).toContain(part.trim());
-  expect(doc.querySelector(".no-js")?.getAttribute("href")).toBe("#about-dialog");
-  expect(doc.querySelector(".dialog-title")?.textContent).toBe("About Cognitevo");
+  expect(doc.querySelector(".site-nav a[data-about]")?.getAttribute("href")).toBe(
+    "#about-page-vision",
+  );
 });
 
 test("all rendered paths are portable and resolve, including inline icons", () => {
@@ -58,6 +62,8 @@ test("all rendered paths are portable and resolve, including inline icons", () =
         "creativecommons.org",
         "x.com",
         "www.linkedin.com",
+        // The user asked to name defuss-vae in About, which links to its repository.
+        "github.com",
         "bsky.app",
         "wa.me",
         "t.me",
@@ -171,12 +177,12 @@ test("search results and link previews describe the site at its public address",
 test("average badges and About use the same timed cohort", () => {
   const publication = JSON.parse(readFileSync("docs/session.json", "utf8"));
   for (const slug of publication.paperSlugs) {
-    const button = doc.querySelector("#paper-" + slug + " button.average")!;
-    expect(button.textContent).toBe("~4h avg.");
-    expect(button.getAttribute("aria-label")).toContain("Average research time per paper");
-    expect(button.getAttribute("aria-controls")).toBe("about-dialog");
+    const badge = doc.querySelector("#paper-" + slug + " a.average")!;
+    expect(badge.textContent).toBe("~4h avg.");
+    expect(badge.getAttribute("aria-label")).toContain("Average research time per paper");
+    expect(badge.getAttribute("data-about")).toBe("numbers");
   }
-  const section = doc.querySelector("#about-dialog .research-session")!;
+  const section = doc.querySelector("#about-page-science .research-session")!;
   expect(section.querySelector(".session-date")?.textContent).toBe("METRICS");
   expect(section.querySelector("h3")?.textContent).toBe("Cognitevo in numbers");
   expect(Array.from(section.querySelectorAll(".session-facts dd"), (el) => el.textContent)).toEqual(
@@ -205,21 +211,146 @@ test("average badges and About use the same timed cohort", () => {
   );
 });
 
-test("each card asks its everyday question above the title and labels the result as the proven answer", () => {
+test("each card names its subfield above the title and labels the result as the proven answer", () => {
   for (const p of catalog) {
     const title = doc.querySelector("#paper-" + p.slug + " .card-title")!;
     const badge = title.previousElementSibling!;
     expect(badge.className).toBe("badge goal");
-    // The user asked for the title of the plain-language explanation here.
-    const question = explainers[p.slug as keyof typeof explainers].question;
-    expect(badge.textContent).toBe(question);
-    expect(doc.getElementById("explain-" + p.slug + "-title")?.textContent).toBe(question);
+    // The user asked for a short badge that names the subfield; the explanation keeps the question as its heading.
+    expect(badge.textContent).toBe(prospects.get(p.slug)!.subfield);
+    expect(badge.textContent!.length).toBeLessThanOrEqual(24);
+    expect(doc.getElementById("explain-" + p.slug + "-title")?.textContent).toBe(
+      prospects.get(p.slug)!.question,
+    );
     const result = doc.querySelector("#paper-" + p.slug + " .card-description")!;
     const heading = result.previousElementSibling!;
     expect(heading.matches("h3.solution")).toBe(true);
     expect(heading.textContent).toBe("Proven answer:");
     expect(heading.querySelector("use")!.getAttribute("href")).toBe("#i-CircleCheck");
-    expect(result.textContent).toBe(p.summary);
+    expect(result.textContent).toBe(textOf(prospects.get(p.slug)!.answer));
+  }
+});
+
+// The user set the order and wording of the ways to take part, asked for them as three cards under the search, each
+// with an icon, and for drawn icons instead of emojis on the calls to action.
+test("the hero cards offer research, championing and reviews in order, each with its icon and links", () => {
+  const items = Array.from(doc.querySelectorAll(".intro .involve .involve-card"));
+  expect(items.map((li) => li.querySelector("h2")!.textContent)).toEqual([
+    "Research with FMR",
+    "Champion a preprint",
+    "Review a paper",
+  ]);
+  expect(doc.querySelector("#finder ~ .involve")).not.toBeNull();
+  // Each card mails its own request, and its title is the link to its terms, which covers the card.
+  expect(items.map((li) => li.querySelector("h2 > a.involve-link")!.textContent)).toEqual(
+    items.map((li) => li.querySelector("h2")!.textContent),
+  );
+  // The row has no heading of its own and the cards no footer.
+  expect(doc.querySelectorAll(".involve h2")).toHaveLength(items.length);
+  expect(doc.querySelector(".involve-links")).toBeNull();
+  expect(
+    items.map((li) =>
+      decodeURIComponent(li.querySelector('a[href^="mailto:"]')!.getAttribute("href")!),
+    ),
+  ).toEqual(
+    items.map((li) =>
+      expect.stringContaining("subject=Cognitevo: " + li.querySelector("h2")!.textContent),
+    ),
+  );
+  expect(items.map((li) => li.querySelector("a[data-about]")!.getAttribute("data-about"))).toEqual([
+    "research",
+    "champions",
+    "feedback",
+  ]);
+  expect(items.map((li) => li.querySelector(".involve-icon use")!.getAttribute("href"))).toEqual([
+    "#i-Flask",
+    "#i-Medal",
+    "#i-PenPage",
+  ]);
+  const champion = items[1]!.textContent!.replace(/\s+/g, " ");
+  expect(champion).toContain("Become the second author. You can champion a preprint by");
+  expect(items[1]!.querySelector("p strong")!.textContent).toBe("Become the second author.");
+  expect(items[2]!.textContent).toContain(
+    "publish your review here and leave a mark with your name.",
+  );
+  for (const id of ["i-Flask", "i-Medal", "i-PenPage"])
+    expect(doc.getElementById(id)).not.toBeNull();
+  // The calls to action and their process dialogs show the same icons, and no emoji is left.
+  for (const [kind, name] of [
+    ["champion", "Medal"],
+    ["reviews", "PenPage"],
+  ]) {
+    const links = doc.querySelectorAll(`.wanted[data-wanted="${kind}"]`);
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link.querySelector("use")!.getAttribute("href")).toBe("#i-" + name);
+      const process = doc.getElementById(link.getAttribute("data-dialog")!)!;
+      expect(process.querySelector(".process-paper use")!.getAttribute("href")).toBe("#i-" + name);
+    }
+  }
+  expect(html).not.toMatch(/\p{Emoji_Presentation}/u);
+});
+
+// The user asked for the degree requirement in the process dialogs and About, and later to drop it from the hero.
+test("About states the degree that reviewers and champions need, the hero does not", () => {
+  expect(doc.querySelector(".involve")!.textContent).not.toContain("degree");
+  // The text of each terms section, up to the next heading.
+  for (const id of ["about-feedback", "about-champions"]) {
+    const parts: string[] = [];
+    let el = doc.getElementById(id)!.nextElementSibling;
+    while (el && !/^H[2-4]$/.test(el.tagName)) {
+      parts.push(el.textContent!);
+      el = el.nextElementSibling;
+    }
+    expect(parts.join(" ").replace(/\s+/g, " ")).toContain("bachelor's degree in mathematics");
+  }
+});
+
+// The user asked for the possible real-world applications under the proven answer, one sentence each.
+test("each card lists possible real-world applications under its proven answer, one sentence each", () => {
+  for (const p of catalog) {
+    const answer = doc.querySelector("#paper-" + p.slug + " .card-description")!;
+    const head = answer.nextElementSibling!;
+    expect(head.matches("h3.applications-head")).toBe(true);
+    expect(head.textContent).toBe("Possible real-world applications:");
+    // One sentence on the general use introduces the list.
+    const lead = head.nextElementSibling!;
+    expect(lead.matches("p.applications-lead")).toBe(true);
+    expect(lead.textContent).toBe(textOf(prospects.get(p.slug)!.applicationsLead));
+    expect(lead.textContent).toMatch(/^[^.!?]+:$/);
+    const items = Array.from(
+      lead.nextElementSibling!.querySelectorAll("li"),
+      (li) => li.textContent,
+    );
+    const listed = prospects.get(p.slug)!.applications;
+    expect(items).toEqual(listed.map((a) => `${a.field}: ${textOf(a.text)}`));
+    // One sentence: a single full stop, at the end.
+    for (const a of listed) expect(a.text.replace(/\d[.,]\d/g, "")).toMatch(/^[^.!?]+\.$/);
+  }
+});
+
+// The user asked for a "Context:" section under each card's title that explains the basic terms, from the guide.
+test("each card explains its title's terms under a Context heading, between the title and the problem", () => {
+  for (const p of catalog) {
+    const title = doc.querySelector("#paper-" + p.slug + " .card-title")!;
+    const link = title.nextElementSibling!;
+    const head = link.nextElementSibling!;
+    expect(head.matches("h3.context-head")).toBe(true);
+    expect(head.textContent).toBe("Context:");
+    expect(head.nextElementSibling!.matches("p.card-context")).toBe(true);
+    expect(head.nextElementSibling!.textContent).toBe(textOf(prospects.get(p.slug)!.context));
+    expect(head.nextElementSibling!.nextElementSibling!.matches(".problem")).toBe(true);
+  }
+});
+
+// The user asked to remove em dashes and similar typographic symbols from the site's own text. The sealed papers keep
+// theirs.
+test("the site's own text uses plain dashes, quotes and apostrophes", () => {
+  for (const file of ["docs/index.html", "docs/404.html", "docs/llms.txt", "docs/papers.json"])
+    expect(readFileSync(file, "utf8")).not.toMatch(/[\u2013\u2014\u2018\u2019\u201c\u201d\u2026]/);
+  for (const p of catalog) {
+    const guide = readFileSync(`docs/papers/${p.slug}/prospect.md`, "utf8");
+    expect(guide).not.toMatch(/[\u2013\u2014\u2018\u2019\u201c\u201d\u2026]/);
   }
 });
 
@@ -284,7 +415,9 @@ test("source panels distinguish the two documented cases from the independent op
   for (const [i, p] of catalog.entries()) {
     const origin = origins.papers.find((o) => o.id === p.slug)!;
     const panel = doc.querySelector("#paper-" + p.slug + " .problem")!;
-    expect(panel.querySelector("p")!.textContent).toBe(p.problem);
+    expect(panel.querySelector("p")!.textContent).toBe(
+      textOf(prospects.get(p.slug)!.problem.statement),
+    );
     const heading = panel.querySelector("h3")!.textContent;
     expect(heading).toBe(
       p.slug === "binary-probes" ? "Problem statement:" : "Open problem statement:",
@@ -343,24 +476,38 @@ test("the hosted mirror has exactly the same bytes as GitHub Pages", () => {
   for (const file of files) expect(hash("docs/" + file)).toBe(hash("dist/" + file));
 });
 
-test("each paper has a plain-language explanation that names other papers by title", () => {
-  const titles = new Map(catalog.map((p) => [p.slug, p.title]));
+test("each paper's explanation shows the steps and drawings of its prospect on the site's own panel", () => {
   for (const paper of catalog) {
+    const prospect = prospects.get(paper.slug)!;
     const modal = doc.getElementById("explain-" + paper.slug)!;
     expect(modal.tagName).toBe("DIALOG");
-    expect(modal.querySelector(".dialog-title")?.textContent).toMatch(/\?$/);
+    expect(modal.querySelector(".dialog-title")?.textContent).toBe(prospect.question);
     expect(modal.querySelector(".dialog-titles .badge")?.textContent).toBe("In everyday language");
     // Vertical steps on the left, one figure per step on the right, the first step current.
     const steps = modal.querySelectorAll(".steps[data-orientation=vertical] > .step");
     const figures = modal.querySelectorAll(".explain-figure");
-    expect(steps.length).toBeGreaterThanOrEqual(5);
+    expect(steps).toHaveLength(prospect.steps.length);
     expect(figures).toHaveLength(steps.length);
     expect(steps[0]!.getAttribute("aria-current")).toBe("step");
-    for (const [i, figure] of Array.from(figures).entries()) {
-      expect(figure.querySelector("img")?.getAttribute("src")).toBe(
-        `assets/explain/${paper.slug}-${i + 1}.svg`,
+    for (const [i, step] of prospect.steps.entries()) {
+      expect(steps[i]!.querySelector(".step-title")?.textContent).toBe(step.title);
+      expect(steps[i]!.querySelectorAll(".step-description p")).toHaveLength(
+        step.paragraphs.length,
       );
-      expect(figure.querySelector("figcaption")?.textContent?.trim()).toBeTruthy();
+      const img = figures[i]!.querySelector("img")!;
+      expect(img.getAttribute("src")).toBe(`assets/explain/${paper.slug}-${i + 1}.svg`);
+      expect(img.getAttribute("alt")).toBe(step.alt);
+      // The figure label is bold, the rest of the caption plain, with its values as math.
+      const caption = figures[i]!.querySelector("figcaption")!;
+      expect(caption.textContent).toBe(textOf(step.caption));
+      expect(caption.querySelector("strong")?.textContent).toBe(`Figure ${i + 1}.`);
+      expect(caption.querySelectorAll("strong")).toHaveLength(1);
+      if (/\$\d/.test(step.caption)) expect(caption.querySelector(".math")).not.toBeNull();
+      // The drawing is the archived one without its white background, so the panel's gradient shows through.
+      const drawing = readFileSync(`docs/papers/${paper.slug}/${step.figure}`, "utf8");
+      const shown = readFileSync("docs/" + img.getAttribute("src"), "utf8");
+      expect(drawing.replace(/<rect width="\d+" height="\d+" fill="#ffffff"\/>/, "")).toBe(shown);
+      expect(shown).not.toBe(drawing);
     }
     // The explanation repeats the card's buttons, with a share popover of its own.
     const card = doc.getElementById("paper-" + paper.slug)!;
@@ -370,67 +517,61 @@ test("each paper has a plain-language explanation that names other papers by tit
     const share = modal.querySelector(".actions button.share")!.getAttribute("popovertarget")!;
     expect(modal.querySelector("#" + share)?.matches(".share-popover")).toBe(true);
     expect(doc.querySelectorAll("#" + share)).toHaveLength(1);
-    const text = modal.textContent!;
-    // The user asked for references by paper name, not by position in the list.
-    expect(text).not.toMatch(
-      /\b(first|second|third|previous|earlier|before) (problem|investigation|paper)\b/i,
+  }
+});
+
+// The user asked for the About pages in the masthead after Papers, without Discoveries and Applications, which the
+// cards answer, and for the research metrics as the last section of Science.
+test("the masthead links to the papers and each About page, which follow in that order", () => {
+  const about = doc.getElementById("about")!;
+  expect(about.textContent).not.toContain("Cogitevo");
+  const links = Array.from(doc.querySelectorAll(".masthead .site-nav a"));
+  expect(links.map((a) => a.textContent)).toEqual([
+    "Papers",
+    "Vision",
+    "Get involved",
+    "Science",
+    "Motivation",
+  ]);
+  const pages = Array.from(about.querySelectorAll(".about-page"));
+  expect(pages.map((p) => p.getAttribute("data-about-page"))).toEqual(
+    links.slice(1).map((a) => a.getAttribute("data-about")),
+  );
+  for (const [i, page] of pages.entries()) {
+    expect(page.querySelector(".about-title")!.textContent).toBe(links[i + 1]!.textContent);
+    expect(page.querySelector(".about-subtitle")!.textContent).not.toBe("");
+    // The contents list exactly the page's own headings, in order, and each entry targets its heading on the page.
+    const headings = Array.from(
+      page.querySelectorAll(
+        ".about-body > h3[id], .about-body > h4[id], .about-body > .research-session",
+      ),
     );
-    expect(text).not.toContain("{paper:");
-    for (const link of modal.querySelectorAll("p a[data-dialog]")) {
-      const slug = link.getAttribute("data-dialog")!.replace("explain-", "");
-      expect(link.textContent).toBe(`“${titles.get(slug)}”`);
-      expect(link.getAttribute("href")).toBe("#explain-" + slug);
-    }
+    const entries = Array.from(page.querySelectorAll(".about-contents a"));
+    expect(entries.map((a) => a.getAttribute("href"))).toEqual(headings.map((h) => "#" + h.id));
+    expect(entries.map((a) => a.textContent!.replace(/^[\d.]+/, ""))).toEqual(
+      headings.map((h) => (h.matches("section") ? h.querySelector("h3")! : h).textContent),
+    );
+    // Each page links to its neighbours.
+    const prev = page.querySelector('.about-pager a[rel="prev"]')?.getAttribute("data-about");
+    const next = page.querySelector('.about-pager a[rel="next"]')?.getAttribute("data-about");
+    expect(prev).toBe(pages[i - 1]?.getAttribute("data-about-page"));
+    expect(next).toBe(pages[i + 1]?.getAttribute("data-about-page"));
   }
   expect(
-    doc.querySelectorAll('#explain-binary-probes p a[data-dialog="explain-singer-c59"]'),
-  ).toHaveLength(1);
-});
-
-test("About names the first three preprints, links each to its explanation and lists contents for every section", () => {
-  const about = doc.getElementById("about-dialog")!;
-  const text = about.textContent!;
-  expect(text).toContain("My first three published research preprints");
-  expect(text).not.toContain("Cogitevo");
-  // One sentence per paper, with links that open its explanation and the paper itself.
-  for (const paper of catalog) {
-    const head = about.querySelector(`#about-paper-${paper.slug}`)!;
-    expect(head.textContent).toContain(explainers[paper.slug as keyof typeof explainers].question);
-    const links = head.nextElementSibling!.nextElementSibling!.querySelectorAll("a");
-    expect(links[0]!.getAttribute("data-dialog")).toBe("explain-" + paper.slug);
-    expect(links[1]!.getAttribute("href")).toBe(`papers/${paper.slug}/${paper.html}`);
-  }
-  // Five direct applications in five different fields, each opening the last step of its paper's explanation. The
-  // network result is basic research and names none.
-  const items = about.querySelectorAll(".about-applications li");
-  expect(items).toHaveLength(5);
-  const fields = Array.from(items, (li) => li.querySelector("strong")!.textContent);
-  expect(new Set(fields).size).toBe(5);
-  for (const li of items) {
-    const link = li.querySelector("a[data-dialog]")!;
-    expect(link.getAttribute("data-dialog")).not.toBe("explain-ramsey-c4");
-    const steps = doc.querySelectorAll(`#${link.getAttribute("data-dialog")} .step`).length;
-    expect(link.getAttribute("data-dialog-step")).toBe(String(steps - 1));
-  }
-  // The contents are built from the headings, so every entry has a target in the dialog.
-  const entries = about.querySelectorAll(".paper-toc a[data-about-section]");
-  expect(entries.length).toBeGreaterThanOrEqual(10);
-  for (const a of entries) {
-    const id = a.getAttribute("href")!.slice(1);
-    expect(about.querySelector("#" + id)).not.toBeNull();
-    expect(id).toBe("about-" + a.getAttribute("data-about-section"));
-  }
-});
-
-test("the last step of every explanation is about real-life applications, each named by its field", () => {
-  const counts = { "singer-c59": 3, "ramsey-c4": 0, "binary-probes": 2 };
-  for (const paper of catalog) {
-    const steps = doc.querySelectorAll(`#explain-${paper.slug} .step`);
-    const last = steps[steps.length - 1]!;
-    expect(last.querySelector(".step-title")?.textContent).toBe("Real-life applications");
-    expect(last.querySelectorAll("li strong")).toHaveLength(
-      counts[paper.slug as keyof typeof counts],
-    );
+    about.querySelector("#about-discoveries, #about-applications, [id^='about-use-']"),
+  ).toBeNull();
+  // The metrics close the Science page.
+  const science = doc.getElementById("about-page-science")!;
+  const blocks = Array.from(science.querySelector(".about-body")!.children).filter(
+    (el) => !el.matches(".about-pager"),
+  );
+  expect(blocks.at(-1)!.id).toBe("about-numbers");
+  // Every About link names a page or a section that exists, and its address targets it without the script.
+  for (const a of doc.querySelectorAll("a[data-about]")) {
+    const name = a.getAttribute("data-about")!;
+    const target = doc.getElementById("about-" + name) ?? doc.getElementById("about-page-" + name);
+    expect(target?.closest("#about")).not.toBeNull();
+    expect(doc.querySelector(a.getAttribute("href")!)?.closest("#about")).not.toBeNull();
   }
 });
 
@@ -460,42 +601,27 @@ test("the hero layers the golden section, the flower and its spiral about one po
   }
 });
 
-// The prospect repeats the card, its explanation and its sources as Markdown with machine-readable frontmatter.
-test("each paper's prospect carries its card, explanation and sources", () => {
+// The prospect is the paper's sealed guide: its frontmatter agrees with the catalog, and its links resolve.
+test("each paper's prospect is part of its sealed archive and agrees with the catalog", () => {
   for (const paper of catalog) {
     const folder = "docs/papers/" + paper.slug;
+    const sums = readFileSync(folder + "/SHA256SUMS", "utf8");
+    expect(sums).toContain(`${hash(folder + "/prospect.md")}  prospect.md`);
     const parts = readFileSync(folder + "/prospect.md", "utf8").match(
-      /^---\n([\s\S]*?)\n---\n\n([\s\S]*)$/,
+      /^---\n([\s\S]*?)\n---\n([\s\S]*)$/,
     );
-    expect(parts).not.toBeNull();
-    const [, yaml, body] = parts!;
-    const front = Bun.YAML.parse(yaml!) as Record<string, any>;
-    const origin = origins.papers.find((o) => o.id === paper.slug)!;
-    const explainer = explainers[paper.slug as keyof typeof explainers];
-    expect(front.schema).toBe("fmr-paper-prospect/1");
-    expect([front.slug, front.title, front.author, front.date]).toEqual([
+    const front = Bun.YAML.parse(parts![1]!) as Record<string, any>;
+    expect(front.schema).toBe("fmr-paper-prospect/2");
+    expect([front.slug, front.title, front.author, front.date, front.revision]).toEqual([
       paper.slug,
       paper.title,
       paper.author,
       paper.date,
+      paper.revisions.length,
     ]);
-    expect(front.question).toBe(explainer.question);
-    expect(front.problem.statement).toBe(paper.problem);
-    expect(front.answer).toBe(paper.summary);
     expect(front.looking_for).toEqual(paper.lookingFor);
-    expect(front.revisions.map((r: { note: string }) => r.note)).toEqual(
-      paper.revisions.map((r) => r.note),
-    );
-    expect(front.references.map((r: { id: string }) => r.id)).toEqual(
-      origin.references.map((r) => r.source),
-    );
-    for (const step of explainer.steps) {
-      expect(body).toContain(`. ${step.title}\n`);
-      expect(body).toContain(`*${step.caption}*`);
-    }
-    for (const ref of front.references) expect(body).toContain(`[${ref.title}](${ref.url})`);
-    // Links in the body are relative to the paper's folder, so they resolve on the site and in the repository.
-    for (const [, target] of body!.matchAll(/\]\(([^)\s]+)\)/g))
+    // Links in the guide are relative to the paper's folder, so they resolve on the site and in the repository.
+    for (const [, target] of parts![2]!.matchAll(/\]\(([^)\s]+)\)/g))
       if (!target!.startsWith("https://") && !target!.startsWith("mailto:"))
         expect(existsSync(folder + "/" + target!.split("#")[0])).toBe(true);
   }
@@ -515,10 +641,8 @@ test("each card's calls to action open the process for its paper", () => {
         modal.querySelector('a[href^="mailto:"]')!.getAttribute("href")!,
       );
       expect(mail).toEndWith(": " + paper.title);
-      const section = modal
-        .querySelector('a[data-dialog="about-dialog"]')!
-        .getAttribute("data-section");
-      expect(doc.getElementById("about-" + section)?.closest("#about-dialog")).not.toBeNull();
+      const section = modal.querySelector("a[data-about]")!.getAttribute("data-about");
+      expect(doc.getElementById("about-" + section)?.closest(".about-page")).not.toBeNull();
     }
   }
 });

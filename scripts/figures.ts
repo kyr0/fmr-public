@@ -149,7 +149,7 @@ export function collisions(shift: number) {
   return packing.tile.map((mark) => (shift + mark) % packing.size).filter((c) => occupied.has(c));
 }
 
-// A two-colour network for the Ramsey explanation: six points with every connection except 0–3. A search finds a
+// A two-colour network for the Ramsey explanation: six points with every connection except 0-3. A search finds a
 // colouring without a one-colour loop of four, and finds none once the last connection is added.
 export type Edge = [number, number];
 export function completeGraph(size: number, missing: Edge[] = []): Edge[] {

@@ -1,4 +1,5 @@
 import metadata from "../src/origins.json";
+import { withMath } from "./math.ts";
 import { dialog, esc, icon, shortDate } from "./markup.ts";
 
 type Origin = (typeof metadata.papers)[number];
@@ -107,7 +108,7 @@ export function problemPanel(slug: string, question: string) {
   const { credit, when } = attribution(o);
   return `<div class="problem">
     <div class="problem-head"><h3>${icon(o.primaryProblemSource ? "Question" : "Zap")}${title}</h3>${when}</div>
-    <p>${esc(question)}</p>
+    <p>${withMath(question)}</p>
     <div class="problem-bottom">
       <div class="origin-credit">${credit}</div>
       <button type="button" class="sources-link js-only" data-dialog="sources-${slug}" aria-haspopup="dialog"

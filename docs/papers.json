@@ -3,8 +3,7 @@
     "slug": "singer-c59",
     "domain": "combinatorics",
     "title": "The maximum packing of the Singer tile C59 is 24",
-    "summary": "A full cover is impossible. The problem reduces to fitting 59 rotated copies of a pattern of 20 marks on a smaller circle of 1,180 positions, and the Lean kernel verifies that at most 24 fit.",
-    "keywords": "Singer C59 C 59 cyclic packing shifts translates disjoint difference sets circular symmetry optimization 24 enumeration Z3 8260 optimal packings nine classes full tiling How many times can a pattern fit on a circle? Classical Singer patterns mark 60 of 3,541 positions on a circle so that every clockwise distance between marks occurs exactly once. Can 59 of them cover every position except zero without overlapping? Vedran Krčadinac Mosaics of projective planes  Ante Ćustić Vedran Krčadinac Yue Zhou Tiling Groups with Difference Sets 10.37236/5157 Kristijan Tabak Normalized difference set tiling conjecture 10.1002/jcd.21606 James Singer A theorem in finite projective geometry and some applications to number theory 10.1090/S0002-9947-1938-1501951-4",
+    "keywords": "Singer C59 C 59 cyclic packing shifts translates disjoint difference sets circular symmetry optimization 24 enumeration Z3 8260 optimal packings nine classes full tiling How many copies of a 20-dot pattern fit around a ring without overlapping? Difference sets A Singer difference set is a set of marks on a ring of positions in which every distance between two marks occurs exactly once. James Singer constructed such sets in 1938. The Singer tile C59 condenses the set of order 59, with 60 marks on a ring of 3,541 positions, into 20 marks on a ring of 1,180. A packing places turned copies of the tile on that ring so that no position is used twice. Wireless networks Real-time computing Production scheduling Can 59 classical Singer blocks of order 59 cover the 3,540 nonzero positions exactly once? Vedran Krčadinac Mosaics of projective planes  Ante Ćustić Vedran Krčadinac Yue Zhou Tiling Groups with Difference Sets 10.37236/5157 Kristijan Tabak Normalized difference set tiling conjecture 10.1002/jcd.21606 James Singer A theorem in finite projective geometry and some applications to number theory 10.1090/S0002-9947-1938-1501951-4",
     "date": "2026-12-18",
     "author": "Aron Homberg",
     "revisions": [
@@ -26,9 +25,8 @@
     ],
     "html": "papers/singer-c59/paper.html",
     "pdf": "papers/singer-c59/paper.pdf",
-    "sha256": "ed9d8595d87fc2f406bb56e338fc8d0535e3bf6162d5c865b6f85d667f81ac1e",
+    "sha256": "c1f14fe191f44512dc28d058f4dd7dba99825f3f8860dcfd5a33d7fc171215ca",
     "sessionId": "2026-12-16",
-    "problem": "Classical Singer patterns mark 60 of 3,541 positions on a circle so that every clockwise distance between marks occurs exactly once. Can 59 of them cover every position except zero without overlapping?",
     "citation": "papers/singer-c59/supplement/citation.bib",
     "moved": {
       "Singer-C59-Preprint-be0ac02976.html": "paper.html",
@@ -38,19 +36,37 @@
       "champion",
       "reviews"
     ],
-    "goal": "How many times can a pattern fit on a circle?",
+    "goal": "How many copies of a 20-dot pattern fit around a ring without overlapping?",
+    "problem": "Can 59 classical Singer blocks of order 59 cover the 3,540 nonzero positions exactly once?",
+    "context": "A Singer difference set is a set of marks on a ring of positions in which every distance between two marks occurs exactly once. James Singer constructed such sets in 1938. The Singer tile C59 condenses the set of order 59, with 60 marks on a ring of 3,541 positions, into 20 marks on a ring of 1,180. A packing places turned copies of the tile on that ring so that no position is used twice.",
+    "subfield": "Difference sets",
+    "applicationsLead": "Algorithms for collision-free access patterns, where several users repeat one fixed pattern in a shared cycle and must never claim the same slot:",
+    "applications": [
+      {
+        "field": "Wireless networks",
+        "text": "At most 24 sensors that each transmit in this pattern can share one radio channel of 1,180 time slots without a single collision."
+      },
+      {
+        "field": "Real-time computing",
+        "text": "At most 24 periodic tasks that need a processor in this pattern can share one processor without ever competing for it."
+      },
+      {
+        "field": "Production scheduling",
+        "text": "At most 24 machines that need a shared tool in this pattern can use it without ever waiting for each other."
+      }
+    ],
+    "summary": "Exactly 24 copies fit. They cover 480 of the 1,180 positions and leave 700 free, yet no 25th copy fits, however the others are arranged. This rules out a perfect cover, which would need 59 copies.",
     "problemType": "Follow-up to a documented open case",
     "label": "Combinatorics",
     "zip": "papers/singer-c59.zip",
     "supplement": "papers/singer-c59/supplement/README.md",
-    "prospect": "papers/singer-c59/prospect.md"
+    "prospectPath": "papers/singer-c59/prospect.md"
   },
   {
     "slug": "ramsey-c4",
     "domain": "graph-theory",
     "title": "The minimum maximum degree of multicolor Ramsey co-critical graphs for the four-cycle",
-    "summary": "Any fixed number of Singer patterns fits without overlap at infinitely many sizes. One pattern per color then yields co-critical graphs whose maximum degree grows as slowly as possible, like the cube root of the vertex count.",
-    "keywords": "Ramsey C4 four cycle cycles coloring colour multicolour graph theory extremal combinatorics discrete mathematics disjoint Singer difference sets asymptotic bound How efficiently can a network grow? For each fixed number of Singer patterns, three or more, are there infinitely many circle sizes where they fit without overlapping? Yamaan Attwa Anurag Bishnoi David Fabian Christoph Spiegel Maximum degree of Ramsey co-critical graphs 10.48550/arXiv.2612.23273 Yaojun Chen Xuemei Zhang Yanbo Zhang Star-quadrilateral Ramsey Number and Beyond 10.11845/sxjz.2024006a James Singer A theorem in finite projective geometry and some applications to number theory 10.1090/S0002-9947-1938-1501951-4 Ante Ćustić Vedran Krčadinac Yue Zhou Tiling Groups with Difference Sets 10.37236/5157 Zoltán Füredi On the Number of Edges of Quadrilateral-Free Graphs 10.1006/jctb.1996.0052 Zoltán Füredi Quadrilateral-free graphs with maximum number of edges ",
+    "keywords": "Ramsey C4 four cycle cycles coloring colour multicolour graph theory extremal combinatorics discrete mathematics disjoint Singer difference sets asymptotic bound In a network with no room for one more link, how few links can the busiest point have? Ramsey theory A graph is a network of points joined by links. The degree of a point counts its links, so the maximum degree belongs to the busiest point. A four-cycle is a closed loop through four points. Ramsey theory studies which patterns must appear in one color when the links are colored. A graph is co-critical if its links can be colored with no four-cycle in one color, but adding any missing link makes that impossible. Multicolor means any fixed number of colors. Error-correcting codes Radio rendezvous Can we find three disjoint Singer patterns at infinitely many orders, and do the same for any fixed larger number of patterns? Yamaan Attwa Anurag Bishnoi David Fabian Christoph Spiegel Maximum degree of Ramsey co-critical graphs 10.48550/arXiv.2612.23273 Yaojun Chen Xuemei Zhang Yanbo Zhang Star-quadrilateral Ramsey Number and Beyond 10.11845/sxjz.2024006a James Singer A theorem in finite projective geometry and some applications to number theory 10.1090/S0002-9947-1938-1501951-4 Ante Ćustić Vedran Krčadinac Yue Zhou Tiling Groups with Difference Sets 10.37236/5157 Zoltán Füredi On the Number of Edges of Quadrilateral-Free Graphs 10.1006/jctb.1996.0052 Zoltán Füredi Quadrilateral-free graphs with maximum number of edges ",
     "date": "2026-12-18",
     "author": "Aron Homberg",
     "revisions": [
@@ -72,9 +88,8 @@
     ],
     "html": "papers/ramsey-c4/paper.html",
     "pdf": "papers/ramsey-c4/paper.pdf",
-    "sha256": "3eaa1f72f14fc2a9f4e011ca83f310dfd32ec19c2f32aa21a930ad726080fa6c",
+    "sha256": "c7b117d3ac2a73e4ccd5988d8361cf8a616a692e6b2721d33b9b6259a3cfc332",
     "sessionId": "2026-12-16",
-    "problem": "For each fixed number of Singer patterns, three or more, are there infinitely many circle sizes where they fit without overlapping?",
     "citation": "papers/ramsey-c4/citation.bib",
     "moved": {
       "Ramsey-C4-Preprint-eb3d3755d6.html": "paper.html",
@@ -84,19 +99,33 @@
       "champion",
       "reviews"
     ],
-    "goal": "How efficiently can a network grow?",
+    "goal": "In a network with no room for one more link, how few links can the busiest point have?",
+    "problem": "Can we find three disjoint Singer patterns at infinitely many orders, and do the same for any fixed larger number of patterns?",
+    "context": "A graph is a network of points joined by links. The degree of a point counts its links, so the maximum degree belongs to the busiest point. A four-cycle is a closed loop through four points. Ramsey theory studies which patterns must appear in one color when the links are colored. A graph is co-critical if its links can be colored with no four-cycle in one color, but adding any missing link makes that impossible. Multicolor means any fixed number of colors.",
+    "subfield": "Ramsey theory",
+    "applicationsLead": "Designs built from circular patterns, for codes that must avoid short loops and for schedules that meet at every time offset:",
+    "applications": [
+      {
+        "field": "Error-correcting codes",
+        "text": "Each color of the paper's building blocks is a network without loops of four, built from a circular pattern, which is the structure behind finite-geometry LDPC codes, a family of codes whose decoders work best without such short loops."
+      },
+      {
+        "field": "Radio rendezvous",
+        "text": "If each of three channels is used in the six slots of one of the non-overlapping circular patterns of a 31-slot cycle, two radios that start at different times meet exactly once per cycle on every channel."
+      }
+    ],
+    "summary": "In a full network, the busiest point needs about the cube root of the number of points as links, and full networks exist where it has not many more. For a million points the cube root is 100. This holds for any fixed number of colors from two upward. The proof also constructs any fixed number of disjoint Singer patterns at infinitely many sizes, which answers an open question of Attwa and coauthors.",
     "problemType": "Explicit published question and graph application",
     "label": "Graph theory",
     "zip": "papers/ramsey-c4.zip",
     "supplement": "papers/ramsey-c4/supplement/README.md",
-    "prospect": "papers/ramsey-c4/prospect.md"
+    "prospectPath": "papers/ramsey-c4/prospect.md"
   },
   {
     "slug": "binary-probes",
     "domain": "information-theory",
     "title": "Minimum-cost binary identification with unknown polarity",
-    "summary": "Choosing each test after the earlier answers can lower the cost of a guaranteed decision when answers may be wrong, in one example from 12 to 10 units with one wrong answer. The paper proves the lowest possible cost when any swap of yes and no affects all tests alike.",
-    "keywords": "binary probes probe pairs polarity adversarial errors adaptive adaptation nonadaptive decision theory coding cost signal sensor optimization noisy noise optimal testing algorithms Z3 What is the cheapest way to discover the truth? We want to find out which of two known situations is true, for example which way a pattern on a circle turns. Every yes-or-no test has a price, yes and no may be swapped without our knowing, and a few answers may be wrong. Can choosing each test after seeing the earlier answers make a guaranteed correct decision cheaper than a list of tests fixed in advance? Ramita Maharjan Thomas Watson Complexity of Fault Tolerant Query Complexity 10.4230/LIPIcs.FSTTCS.2022.26 Claire Kenyon Andrew Chi-Chih Yao On Evaluating Boolean Functions with Unreliable Tests 10.1142/S0129054190000023 Richard W. Hamming Error Detecting and Error Correcting Codes 10.1002/j.1538-7305.1950.tb00463.x Yuval Dagan Yuval Filmus Daniel Kane Shay Moran The Entropy of Lies: Playing Twenty Questions with a Liar 10.4230/LIPIcs.ITCS.2021.1 Andreas Lenz Rawad Bitar Antonia Wachter-Zeh Eitan Yaakobi Function-Correcting Codes 10.1109/TIT.2023.3279768",
+    "keywords": "binary probes probe pairs polarity adversarial errors adaptive adaptation nonadaptive decision theory coding cost signal sensor optimization noisy noise optimal testing algorithms Z3 How cheaply can we tell which way a wheel turned if the sensor may lie? Search with errors Binary identification means telling two possible states apart with yes-or-no tests, here the two directions in which a wheel can turn. Every test has a price, and minimum cost means the cheapest plan in the worst case. Unknown polarity means that the sensor's yes and no may be swapped. The paper also allows a bounded number of wrong answers. Motion control Digital communications What is the minimum worst-case cost of telling two known response rules apart when tests have prices, labels can be reversed and a bounded number of answers may be wrong? Ramita Maharjan Thomas Watson Complexity of Fault Tolerant Query Complexity 10.4230/LIPIcs.FSTTCS.2022.26 Claire Kenyon Andrew Chi-Chih Yao On Evaluating Boolean Functions with Unreliable Tests 10.1142/S0129054190000023 Richard W. Hamming Error Detecting and Error Correcting Codes 10.1002/j.1538-7305.1950.tb00463.x Yuval Dagan Yuval Filmus Daniel Kane Shay Moran The Entropy of Lies: Playing Twenty Questions with a Liar 10.4230/LIPIcs.ITCS.2021.1 Andreas Lenz Rawad Bitar Antonia Wachter-Zeh Eitan Yaakobi Function-Correcting Codes 10.1109/TIT.2023.3279768",
     "date": "2026-12-18",
     "author": "Aron Homberg",
     "revisions": [
@@ -118,9 +147,8 @@
     ],
     "html": "papers/binary-probes/paper.html",
     "pdf": "papers/binary-probes/paper.pdf",
-    "sha256": "a64403f215db985aa0b27443ce9f638514d6e29e87d406b3351f46fdfd343cca",
+    "sha256": "452df762ff00fc5f2112f47b02f14591fbb0c998379577b9b840c0f2266bface",
     "sessionId": "2026-12-16",
-    "problem": "We want to find out which of two known situations is true, for example which way a pattern on a circle turns. Every yes-or-no test has a price, yes and no may be swapped without our knowing, and a few answers may be wrong. Can choosing each test after seeing the earlier answers make a guaranteed correct decision cheaper than a list of tests fixed in advance?",
     "citation": "papers/binary-probes/citation.bib",
     "moved": {
       "Binary-Probes-Preprint-20d6566ac1.html": "paper.html",
@@ -130,11 +158,26 @@
       "champion",
       "reviews"
     ],
-    "goal": "What is the cheapest way to discover the truth?",
+    "goal": "How cheaply can we tell which way a wheel turned if the sensor may lie?",
+    "problem": "What is the minimum worst-case cost of telling two known response rules apart when tests have prices, labels can be reversed and a bounded number of answers may be wrong?",
+    "context": "Binary identification means telling two possible states apart with yes-or-no tests, here the two directions in which a wheel can turn. Every test has a price, and minimum cost means the cheapest plan in the worst case. Unknown polarity means that the sensor's yes and no may be swapped. The paper also allows a bounded number of wrong answers.",
+    "subfield": "Search with errors",
+    "applicationsLead": "Fault-tolerant testing, which tells two known situations apart at the lowest cost when all answers may be inverted and some may be wrong:",
+    "applications": [
+      {
+        "field": "Motion control",
+        "text": "A test bench can prove which way a motor turns an encoder disc within 10 units of test time, even if the sensor's signal is inverted and one reading glitches."
+      },
+      {
+        "field": "Digital communications",
+        "text": "If a receiver may see every bit inverted and one bit may flip, the cheapest fixed way to tell two known messages apart sends a reference symbol and a distinguishing one, three times each."
+      }
+    ],
+    "summary": "A plan fixed in advance needs 12 units of cost. Choosing each test after seeing the earlier answers needs only 10 in the worst case. Both always find the direction, even when one answer is wrong.",
     "problemType": "Generalization of a calibration problem",
     "label": "Information theory",
     "zip": "papers/binary-probes.zip",
     "supplement": "papers/binary-probes/supplement/README.md",
-    "prospect": "papers/binary-probes/prospect.md"
+    "prospectPath": "papers/binary-probes/prospect.md"
   }
 ]

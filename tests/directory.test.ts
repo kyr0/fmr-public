@@ -106,11 +106,56 @@ test("The TypeScript entry binds theme, view, dialog and keyboard controls", asy
   document.querySelector("button[data-mode=grid]")!.dispatchEvent(new browser.MouseEvent("click"));
   expect(localStorage.getItem("fmr.research.theme")).toBe("light");
   expect(localStorage.getItem("fmr.research.view")).toBe("grid");
-  document.querySelector("button#about")!.dispatchEvent(new browser.MouseEvent("click"));
-  const dialog = document.querySelector("dialog")!;
-  expect(dialog.open).toBe(true);
-  dialog.dispatchEvent(new browser.MouseEvent("click"));
-  expect(dialog.open).toBe(false);
+  // About is a routed view of the page: one page at a time below the hero, the papers and the search hidden, the
+  // filters kept in the address, the masthead marking the page.
+  const view = document.getElementById("about")!;
+  const papers = document.getElementById("papers")!;
+  const finder = document.getElementById("finder")!;
+  expect(view.hasAttribute("hidden")).toBe(true);
+  const settle = async (done: () => boolean) => {
+    for (let i = 0; i < 50 && !done(); i++) await new Promise((r) => setTimeout(r, 10));
+    expect(done()).toBe(true);
+  };
+  const click = (selector: string) =>
+    document
+      .querySelector(selector)!
+      .dispatchEvent(new browser.MouseEvent("click", { bubbles: true, cancelable: true }));
+  const marked = () => document.querySelector(".site-nav [aria-current]")?.textContent;
+  expect(marked()).toBe("Papers");
+  click('.site-nav a[data-about="vision"]');
+  await settle(() => !view.hasAttribute("hidden"));
+  expect(browser.location.search).toBe("?q=singer&domain=graph-theory&about=vision");
+  expect(papers.hasAttribute("hidden")).toBe(true);
+  expect(finder.hasAttribute("hidden")).toBe(true);
+  expect(document.querySelector(".stage")!.hasAttribute("hidden")).toBe(false);
+  expect(view.querySelectorAll(".about-page")).toHaveLength(1);
+  expect(marked()).toBe("Vision");
+  expect(document.title).toBe("Vision | Cognitevo");
+  expect(document.querySelector("a.skip")?.getAttribute("href")).toBe("#about");
+  click('.site-nav a[data-about="motivation"]');
+  await settle(() => view.querySelector("#about-morality") !== null);
+  expect(view.querySelectorAll(".about-page")).toHaveLength(1);
+  expect(document.activeElement?.textContent).toBe("Motivation");
+  expect(marked()).toBe("Motivation");
+  // A section name opens the page that holds it, and the metrics badge the end of Science.
+  click('a[data-about="champions"]');
+  await settle(() => view.querySelector("#about-champions") !== null);
+  expect(marked()).toBe("Get involved");
+  expect(browser.location.search).toContain("about=champions");
+  click(".paper a.average");
+  await settle(() => view.querySelector("#session-title") !== null);
+  expect(view.querySelector("#session-title")?.textContent).toBe("Cognitevo in numbers");
+  expect(marked()).toBe("Science");
+  browser.history.back();
+  await settle(() => view.querySelector("#about-champions") !== null);
+  browser.history.back();
+  await settle(() => view.querySelector("#about-morality") !== null);
+  click('.site-nav a[href="#papers"]');
+  await settle(() => view.hasAttribute("hidden"));
+  expect(papers.hasAttribute("hidden")).toBe(false);
+  expect(finder.hasAttribute("hidden")).toBe(false);
+  expect(marked()).toBe("Papers");
+  expect(browser.location.search).toBe("?q=singer&domain=graph-theory");
   document.dispatchEvent(new browser.KeyboardEvent("keydown", { key: "/" }));
   const field = document.querySelector("input")!;
   expect(document.activeElement?.id).toBe("query");
@@ -124,20 +169,6 @@ test("The TypeScript entry binds theme, view, dialog and keyboard controls", asy
   document.querySelector("[data-group=all]")!.dispatchEvent(new browser.MouseEvent("click"));
   await browser.happyDOM.waitUntilComplete();
   expect(document.querySelectorAll(".paper")).toHaveLength(3);
-  const stats = document.querySelector("#paper-singer-c59 [data-metrics] .icon")!;
-  stats.dispatchEvent(new browser.MouseEvent("click", { bubbles: true }));
-  expect(dialog.open).toBe(true);
-  expect(dialog.dataset.view).toBe("metrics");
-  expect(dialog.querySelector("h2")?.textContent).toBe("Research metrics");
-  expect(dialog.querySelector("#session-title")?.textContent).toBe("Cognitevo in numbers");
-  dialog.close();
-  document.querySelector("button#about")!.dispatchEvent(new browser.MouseEvent("click"));
-  expect(dialog.open).toBe(true);
-  expect(dialog.dataset.view).toBe("about");
-  expect(dialog.querySelector("h2")?.textContent).toBe("About Cognitevo");
-  expect(dialog.querySelector("#measurement")).toBeNull();
-  expect(dialog.scrollTop).toBe(0);
-  dialog.close();
   for (const [query, slug] of [
     ["Tabak", "singer-c59"],
     ["Krcadinac", "singer-c59 ramsey-c4"],

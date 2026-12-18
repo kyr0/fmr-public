@@ -25,7 +25,7 @@ export function dialog(
   cls = "",
   { badge = "", domain = "" } = {},
 ) {
-  const titleId = id === "about-dialog" ? "about-title" : id + "-title";
+  const titleId = id + "-title";
   const title = `<h2 class="dialog-title" id="${titleId}">${esc(heading)}</h2>`;
   return `<dialog id="${id}" class="dialog ${cls}" aria-labelledby="${titleId}"${domain ? ` data-domain="${esc(domain)}"` : ""}>
     <article class="dialog-content">

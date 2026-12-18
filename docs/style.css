@@ -24,60 +24,6 @@
 @layer base{body{font-size:.875rem;line-height:1.5}:where(code,kbd,samp,pre){font-family:var(--font-mono)}}@layer components{.h1{letter-spacing:-.025em;text-wrap:balance;color:var(--foreground);scroll-margin-top:5rem;font-size:2.25rem;font-weight:800;line-height:1.15}.h2{letter-spacing:-.02em;text-wrap:balance;color:var(--foreground);border-block-end:1px solid var(--border);padding-block-end:.5rem;scroll-margin-top:5rem;font-size:1.875rem;font-weight:600;line-height:1.25;&:first-child{margin-block-start:0}}.h3{letter-spacing:-.01em;text-wrap:balance;color:var(--foreground);scroll-margin-top:5rem;font-size:1.5rem;font-weight:600;line-height:1.3}.h4{text-wrap:balance;color:var(--foreground);scroll-margin-top:5rem;font-size:1.25rem;font-weight:600;line-height:1.4}.p{text-wrap:pretty;color:var(--foreground);font-size:.875rem;line-height:1.75;&:not(:first-child){margin-block-start:1.5rem}}.lead{color:var(--muted-foreground);text-wrap:pretty;font-size:1.25rem;line-height:1.6}.large{color:var(--foreground);font-size:1.125rem;font-weight:600}.small{color:var(--foreground);font-size:.875rem;font-weight:500;line-height:1}.muted{color:var(--muted-foreground);font-size:.875rem}.link{color:var(--primary);text-decoration:var(--link-text-decoration,underline);text-underline-offset:var(--link-underline-offset,4px)}.blockquote{border-inline-start:2px solid var(--border);hanging-punctuation:first last;color:var(--foreground);margin-block-start:1.5rem;padding-inline-start:1.5rem;font-style:italic;& p{margin:0}}.inline-code{border-radius:var(--radius-sm);background:var(--muted);font-family:var(--font-mono);color:var(--foreground);padding:.2rem .3rem;font-size:.875em;font-weight:600;position:relative}:is(.h1,.h2,.h3,.h4,.lead,.large):is(:lang(zh),:lang(ja),:lang(ko)),:is(:lang(zh),:lang(ja),:lang(ko)) :is(.h1,.h2,.h3,.h4,.lead,.large){letter-spacing:0}:is(.h1,.h2,.h3,.h4,.lead):lang(ja),:lang(ja) :is(.h1,.h2,.h3,.h4,.lead){word-break:auto-phrase}:is(.p,.lead,.blockquote):is(:lang(zh),:lang(ja),:lang(ko)),:is(:lang(zh),:lang(ja),:lang(ko)) :is(.p,.lead,.blockquote){line-break:strict;text-autospace:normal;line-height:1.9}:is(.p,.blockquote):is(:lang(zh),:lang(ja)),:is(:lang(zh),:lang(ja)) :is(.p,.blockquote){text-align:justify;text-justify:inter-character;hanging-punctuation:allow-end;text-spacing-trim:normal}.blockquote:is(:lang(zh),:lang(ja),:lang(ko)),:is(:lang(zh),:lang(ja),:lang(ko)) .blockquote{font-style:normal}.text-vertical{writing-mode:vertical-rl;text-orientation:mixed}.text-upright{text-combine-upright:all}.text-emphasis{font-style:normal;text-emphasis:dot;text-emphasis-position:over}.text-emphasis:lang(ja){text-emphasis-style:sesame}.text-emphasis:lang(zh){text-emphasis-position:under}:is(.p,.lead,.blockquote,.h1,.h2,.h3,.h4) rt{color:var(--muted-foreground);letter-spacing:0;font-size:.5em}.typeset{--typeset-measure:68ch;--typeset-column-width:18rem;--typeset-column-gap:2.5em;--typeset-indent:1em;--typeset-leading:1.65;--typeset-tracking:0em;--typeset-gap:1.5em;--typeset-initial-lines:3;--typeset-initial-gap:.3em;--typeset-initial-font:var(--font-serif);--typeset-initial-color:var(--primary);max-inline-size:var(--typeset-measure);line-height:var(--typeset-leading);letter-spacing:var(--typeset-tracking);text-wrap:pretty;hanging-punctuation:first allow-end last;font-kerning:normal;orphans:2;widows:2;&>p,&>.typeset-keep>p{margin-block:0 1em}&>:is(figure,table,blockquote,pre,hr,.separator,.typeset-group,.chart,.diagram,.mockup-code,.table-container),&>.typeset-keep>:is(figure,table,blockquote,pre,hr,.separator,.typeset-group,.chart,.diagram,.mockup-code,.table-container){margin-block:var(--typeset-gap)}&>:is(figure,blockquote),&>.typeset-keep>:is(figure,blockquote){margin-inline:0}&>:is(h1,h2,h3,h4,.h1,.h2,.h3,.h4),&>.typeset-keep>:is(h1,h2,h3,h4,.h1,.h2,.h3,.h4){margin-block:var(--typeset-gap) .5em}&>:first-child,&>.typeset-keep:first-child>:first-child{margin-block-start:0}& :is(figure,blockquote,table,pre,.typeset-group){break-inside:avoid}& [data-break-inside=allow],& [data-break-inside=allow] :is(figure,blockquote,table,pre,.typeset-group,.mockup-code){break-inside:auto;box-decoration-break:clone}& :is(pre,.mockup-code):is([data-break-inside=allow],[data-break-inside=allow] *){overflow-x:visible}& figure[data-break-inside=allow]:not(.typeset-group){display:block;&>figcaption:last-child{break-before:avoid}&>figcaption:first-child{break-after:avoid}}& :is(h1,h2,h3,h4,.h1,.h2,.h3,.h4){break-after:avoid}&[data-orphans="3"]{orphans:3}&[data-orphans="4"]{orphans:4}&[data-widows="3"]{widows:3}&[data-widows="4"]{widows:4}& .typeset-span{column-span:all}&[data-columns]>.typeset-span+:not(.typeset-span),&[data-columns]>.typeset-span+.typeset-keep>:first-child{margin-block-start:0}&[data-columns]{column-gap:var(--typeset-column-gap);max-inline-size:none}&[data-columns="2"]{columns:2 var(--typeset-column-width)}&[data-columns="3"]{columns:3 var(--typeset-column-width)}&[data-rule]{column-rule:1px solid var(--border)}&[data-align=justify]{text-align:justify;text-align-last:start;hyphens:auto;hyphenate-limit-chars:6 3 2;& :where(figcaption,caption,.typeset-caption){text-align-last:auto}}&[data-leading=tight]{--typeset-leading:1.45;--typeset-tracking:-.01em}&[data-leading=loose]{--typeset-leading:1.9;--typeset-tracking:.01em}&[data-indent]>p,&[data-indent]>.typeset-keep>p{margin-block:0}&[data-indent]>p+p,&[data-indent]>.typeset-keep>p+p,&[data-indent]>p+.typeset-keep>p:first-child,&[data-indent]>p+.typeset-break+p{text-indent:var(--typeset-indent)}&[data-indent]>p :where(.badge,kbd,.paper-tag),&[data-indent]>.typeset-keep>p :where(.badge,kbd,.paper-tag){text-indent:0}&[data-initial]>p:first-of-type:first-letter{font-family:var(--typeset-initial-font);color:var(--typeset-initial-color);margin-inline-end:var(--typeset-initial-gap);font-weight:600}&[data-initial=drop]>p:first-of-type:first-letter{-webkit-initial-letter:var(--typeset-initial-lines);initial-letter:var(--typeset-initial-lines)}&[data-initial=raised]>p:first-of-type:first-letter{-webkit-initial-letter:var(--typeset-initial-lines) 1;initial-letter:var(--typeset-initial-lines) 1}&[data-lead=smallcaps]>p:first-of-type:first-line{letter-spacing:.04em;font-variant-caps:all-small-caps}&:is([data-lead=caps],[data-initial][data-lead=smallcaps])>p:first-of-type:first-line{text-transform:uppercase;letter-spacing:.06em;font-variant-caps:normal}&[data-ligatures=classic]{font-variant-ligatures:common-ligatures discretionary-ligatures historical-ligatures contextual;font-variant-numeric:oldstyle-nums proportional-nums}}:where(.typeset[data-align=justify]) :where(h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4),:where(.typeset[data-align=justify]) :where(pre){text-align:start;text-align-last:auto;hyphens:manual}@supports not ((initial-letter:3) or (-webkit-initial-letter:3)){.typeset[data-initial]>p:first-of-type:first-letter{float:inline-start;font-size:calc(var(--typeset-initial-lines) * var(--typeset-leading) * 1em * .82);padding-block-start:.08em;line-height:.8}}.typeset-numbered{--typeset-figure-label:"Figure ";--typeset-table-label:"Table ";counter-reset:typeset-figure typeset-table}.typeset-caption{color:var(--muted-foreground);text-align:start;text-align-last:auto;text-wrap:pretty;caption-side:top;margin-block-start:.6em;font-size:.875em;line-height:1.5;&[data-align=justify]{text-align:justify;text-align-last:start;hyphens:auto}&[data-align=center]{text-align:center;text-wrap:balance}table>&{margin-block:0 .6em}}.typeset-numbered :is(figcaption.typeset-caption):before{counter-increment:typeset-figure;content:var(--typeset-figure-label) counter(typeset-figure) ". ";color:var(--foreground);font-weight:600}.typeset-numbered :is(caption.typeset-caption,figure:has(>table)>figcaption.typeset-caption,figure:has(>.table-container)>figcaption.typeset-caption):before{counter-increment:typeset-table;content:var(--typeset-table-label) counter(typeset-table) ". "}.typeset-group{--typeset-group-min:12rem;--typeset-group-gap:1.25rem;grid-template-columns:repeat(auto-fit, minmax(min(100%, var(--typeset-group-min)), 1fr));gap:var(--typeset-group-gap);border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);counter-reset:typeset-sub;margin-inline:0;padding:1rem;display:grid;&>figure{grid-row:span 2;grid-template-rows:subgrid;align-content:start;row-gap:.4em;min-inline-size:0;margin:0;display:grid}&>figcaption{grid-column:1/-1;margin-block-start:.25em}& img,& video{border-radius:var(--radius-md);block-size:auto;inline-size:100%;display:block}&[data-align=middle]>figure>:first-child{align-self:center}&[data-variant=cards]{background:0 0;border:0;padding:0;&>figure{border:1px solid var(--border);border-radius:var(--radius-lg);background:var(--card);padding:.875rem}}&[data-divided]{background:var(--border);gap:1px;padding:0;overflow:hidden;&>figure{background:var(--card);padding:1rem}&>figcaption{background:var(--card);margin:0;padding:.75rem 1rem 1rem}}}.typeset-subcaption{color:var(--muted-foreground);margin:0;font-size:.8125em;line-height:1.45;&:before{counter-increment:typeset-sub;content:"(" counter(typeset-sub, lower-alpha) ") ";color:var(--foreground);font-weight:600}}.typeset-break{display:none}@media screen{[data-show-breaks] .typeset-break{color:var(--muted-foreground);font:500 .6875rem/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;align-items:center;gap:.75em;margin-block:1em;display:flex;&:before{content:"Page break"}&[data-break=column]:before{content:"Column break"}&[data-break=left]:before{content:"Page break - left page"}&[data-break=right]:before{content:"Page break - right page"}&:after{content:"";border-block-start:1px dashed;flex:1}}}@media print{.typeset-break{visibility:hidden;break-before:page;border:0;block-size:0;margin:0;padding:0;display:block;&[data-break=column]{break-before:column}&[data-break=left]{break-before:left}&[data-break=right]{break-before:right}}.typeset[data-rule]:has(>.typeset-span){column-rule-style:none}}.typeset-keep{break-inside:avoid}@media (prefers-contrast:more){.h1,.h2,.h3,.h4{letter-spacing:0}.typeset{--typeset-initial-color:var(--foreground)}.blockquote{border-inline-start-width:3px}.inline-code{outline:1px solid var(--border)}.muted,[data-show-breaks] .typeset-break{color:var(--foreground)}.link{text-decoration-line:underline}}@media (forced-colors:active){.blockquote{border-inline-start-color:canvastext}.typeset{--typeset-initial-color:CanvasText}.typeset[data-rule]{column-rule-color:CanvasText}.inline-code{color:canvastext;background:canvas;outline:1px solid canvastext}.link{color:linktext;text-decoration-line:underline}}}
 /* defuss-shadcn / steps */
 @layer components{.steps{--_accent:var(--primary);--_accent-fg:var(--primary-foreground);gap:.5rem;margin:0;padding:0;list-style:none;display:flex}.step{text-align:center;flex-direction:column;flex:1;align-items:center;gap:.5rem;display:flex;position:relative;&:not(:last-child):after{content:"";background-color:var(--border);height:2px;position:absolute;top:1rem;left:calc(50% + 1.25rem);right:calc(1.25rem - 50%)}&[data-status=complete]:after{background-color:var(--_accent)}&[data-status=error]:after{background-color:var(--destructive)}}.step-indicator{border:2px solid var(--border);width:2rem;height:2rem;color:var(--muted-foreground);background-color:var(--background);z-index:1;border-radius:9999px;justify-content:center;align-items:center;font-size:.75rem;font-weight:500;display:flex;position:relative;.step[data-status=current] &{border-color:var(--_accent);color:var(--_accent)}.step[data-status=complete] &{border-color:var(--_accent);background-color:var(--_accent);color:var(--_accent-fg)}.step[data-status=error] &{border-color:var(--destructive);background-color:var(--destructive);color:var(--destructive-foreground)}& svg{pointer-events:none;width:.875rem;height:.875rem}& .step-icon{place-items:center;font-size:1.5em;line-height:1;display:grid}& .step-icon svg{width:1.2em;height:1.2em}}.steps .step .step-indicator[data-variant=plain]{background-color:#0000;border-color:#0000;font-size:1.25rem}.steps .step:is([data-status=complete],[data-status=current]) .step-indicator[data-variant=plain]{color:var(--_accent)}.steps .step[data-status=error] .step-indicator[data-variant=plain]{color:var(--destructive)}:is(.steps,.step)[data-variant=neutral]{--_accent:var(--foreground);--_accent-fg:var(--background)}:is(.steps,.step)[data-variant=primary]{--_accent:var(--primary);--_accent-fg:var(--primary-foreground)}:is(.steps,.step)[data-variant=secondary]{--_accent:var(--chart-2);--_accent-fg:#fff}:is(.steps,.step)[data-variant=accent]{--_accent:var(--chart-4);--_accent-fg:#fff}:is(.steps,.step)[data-variant=info]{--_accent:#0ea5e9;--_accent-fg:#fff}:is(.steps,.step)[data-variant=success]{--_accent:#16a34a;--_accent-fg:#fff}:is(.steps,.step)[data-variant=warning]{--_accent:#f59e0b;--_accent-fg:#1c1917}:is(.steps,.step):is([data-variant=destructive],[data-variant=error]){--_accent:var(--destructive);--_accent-fg:var(--destructive-foreground)}.step-content{flex-direction:column;gap:.125rem;display:flex}.step-title{color:var(--foreground);margin:0;font-size:.8125rem;font-weight:500}.step-description{color:var(--muted-foreground);margin:0;font-size:.75rem}.step[data-clickable] .step-indicator{cursor:pointer;&:hover{opacity:.85}}.steps[data-size=xs]{& .step:not(:last-child):after{top:.625rem;left:calc(50% + .875rem);right:calc(.875rem - 50%)}& .step-indicator{width:1.25rem;height:1.25rem;font-size:.625rem}& .step-indicator svg{width:.625rem;height:.625rem}& .step-title{font-size:.6875rem}& .step-description{font-size:.625rem}&[data-orientation=vertical] .step:not(:last-child):after{height:calc(100% - 1.5rem);top:1.5rem;left:.5625rem}}.steps[data-size=sm]{& .step:not(:last-child):after{top:.75rem;left:calc(50% + 1rem);right:calc(1rem - 50%)}& .step-indicator{width:1.5rem;height:1.5rem;font-size:.6875rem}& .step-indicator svg{width:.75rem;height:.75rem}& .step-title{font-size:.75rem}& .step-description{font-size:.6875rem}&[data-orientation=vertical] .step:not(:last-child):after{height:calc(100% - 1.75rem);top:1.75rem;left:.6875rem}}.steps[data-size=md]{& .step:not(:last-child):after{top:1rem;left:calc(50% + 1.25rem);right:calc(1.25rem - 50%)}& .step-indicator{width:2rem;height:2rem;font-size:.75rem}& .step-indicator svg{width:.875rem;height:.875rem}& .step-title{font-size:.8125rem}& .step-description{font-size:.75rem}&[data-orientation=vertical] .step:not(:last-child):after{height:calc(100% - 2.25rem);top:2.25rem;left:.9375rem}}.steps[data-size=lg]{& .step:not(:last-child):after{top:1.25rem;left:calc(50% + 1.5rem);right:calc(1.5rem - 50%)}& .step-indicator{width:2.5rem;height:2.5rem;font-size:.875rem}& .step-indicator svg{width:1rem;height:1rem}& .step-title{font-size:.9375rem}& .step-description{font-size:.8125rem}&[data-orientation=vertical] .step:not(:last-child):after{height:calc(100% - 2.75rem);top:2.75rem;left:1.1875rem}}.steps[data-size=xl]{& .step:not(:last-child):after{top:1.5rem;left:calc(50% + 1.75rem);right:calc(1.75rem - 50%)}& .step-indicator{width:3rem;height:3rem;font-size:1rem}& .step-indicator svg{width:1.125rem;height:1.125rem}& .step-title{font-size:1.0625rem}& .step-description{font-size:.875rem}&[data-orientation=vertical] .step:not(:last-child):after{height:calc(100% - 3.25rem);top:3.25rem;left:1.4375rem}}.steps[data-orientation=vertical]{flex-direction:column;gap:0;& .step{text-align:left;flex-direction:row;align-items:flex-start;padding-bottom:1.5rem;&:not(:last-child):after{width:2px;height:calc(100% - 2.25rem);top:2.25rem;left:.9375rem;right:auto}}& .step-content{padding-top:.25rem}}@media (width<=47.99rem){.steps[data-orientation=responsive]{flex-direction:column;gap:0;& .step{text-align:left;flex-direction:row;align-items:flex-start;padding-bottom:1.5rem;&:not(:last-child):after{width:2px;height:calc(100% - 2.25rem);top:2.25rem;left:.9375rem;right:auto}}& .step-content{padding-top:.25rem}&[data-size=xs] .step:not(:last-child):after{height:calc(100% - 1.5rem);top:1.5rem;left:.5625rem}&[data-size=sm] .step:not(:last-child):after{height:calc(100% - 1.75rem);top:1.75rem;left:.6875rem}&[data-size=md] .step:not(:last-child):after{height:calc(100% - 2.25rem);top:2.25rem;left:.9375rem}&[data-size=lg] .step:not(:last-child):after{height:calc(100% - 2.75rem);top:2.75rem;left:1.1875rem}&[data-size=xl] .step:not(:last-child):after{height:calc(100% - 3.25rem);top:3.25rem;left:1.4375rem}}}@media (prefers-reduced-motion:reduce){.step-indicator,.step:not(:last-child):after{transition:none}}@media (prefers-contrast:more){.step-indicator{border-width:3px}.step:not(:last-child):after{height:3px}.steps[data-orientation=vertical] .step:not(:last-child):after{width:3px;height:calc(100% - 2.25rem)}}@media (forced-colors:active){.step-indicator{border-color:buttontext;.step[data-status=current] &{color:highlight;border-color:highlight}.step[data-status=complete] &{color:highlighttext;background:highlight;border-color:highlight}.step[data-status=error] &{color:marktext;background:mark;border-color:mark}}.step:not(:last-child):after{background:buttontext}.step[data-status=complete]:not(:last-child):after{background:highlight}.step[data-status=error]:not(:last-child):after{background:mark}}.steps:where([data-density=compact]){gap:.375rem;& .step{gap:.375rem}& .step-content{gap:.0625rem}}.steps:where([data-density=comfortable]){gap:.5rem;& .step{gap:.5rem}& .step-content{gap:.125rem}}.steps:where([data-density=spacious]){gap:.75rem;& .step{gap:.75rem}& .step-content{gap:.25rem}}}
-/* defuss-shadcn / paper: .paper-toc */
-@layer components {
-  .paper-toc {
-    display: grid;
-    gap: 0.75rem;
-    padding: 1.125rem 1.25rem 1.25rem;
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    background: var(--card);
-    color: var(--card-foreground);
-
-    & > h2 {
-      margin: 0;
-      color: var(--muted-foreground);
-      font: 600 0.75rem/1.2 var(--font-mono);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    & ol {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-    & > ol {
-      columns: 2 15rem;
-      column-gap: 2rem;
-    }
-    & li {
-      break-inside: avoid;
-      padding-block: 0.125rem;
-      font-size: 0.9375rem;
-      line-height: 1.45;
-    }
-    & li li {
-      padding-inline-start: 1.5rem;
-      font-size: 0.875rem;
-    }
-    & a {
-      display: flex;
-      gap: 0.5rem;
-      text-decoration: none;
-    }
-    & a:hover,
-    & a:focus-visible {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
-    }
-    & .paper-num {
-      flex: none;
-      min-inline-size: 1.75rem;
-      font-size: 0.8125rem;
-    }
-  }
-}
 @font-face {
   font-family: Geist;
   src: url("assets/geist.woff2") format("woff2");
@@ -151,6 +97,9 @@
   --radius-xl: 1rem;
   --shadow-xs: none;
   --page-width: min(86%, 76rem);
+  /* The margin beside the page column, so a row that scrolls sideways can run to the screen edges. It follows the
+     page width but is computed from the viewport: a percentage inside the column would resolve against the column. */
+  --bleed: calc((100vw - min(86vw, 76rem)) / 2);
   --gap: clamp(1rem, 1.65vw, 1.5rem);
   --rainbow: linear-gradient(90deg, #2972ff, #7c37ee 29%, #ed409d 56%, #ff7b32 80%, #ffc525);
   font-family: var(--font-sans);
@@ -276,11 +225,38 @@ nav,
   justify-content: space-between;
 }
 .masthead {
+  overflow-x: clip;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
 .masthead .bar {
   min-height: 4.4rem;
+  justify-content: flex-start;
+  gap: 0 2rem;
+}
+.site-nav {
+  margin-left: auto;
+}
+/* Below 860px the five links leave no room beside the brand, so they take a row of their own, which scrolls
+   sideways when even that is too narrow. The brand and the theme button share the first row. */
+@media (max-width: 860px) {
+  .masthead .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: 0.7rem;
+    padding-top: 1rem;
+  }
+  .site-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin: 0 calc(-1 * var(--bleed));
+    padding: 0.3rem var(--bleed) 1rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .masthead .separator {
+    display: none;
+  }
 }
 .brand {
   font-size: 1.875rem;
@@ -304,8 +280,7 @@ nav {
 nav button {
   letter-spacing: inherit;
 }
-nav a:hover,
-nav #about:hover {
+nav a:hover {
   color: var(--ink);
 }
 .selected {
@@ -524,89 +499,149 @@ nav #about:hover {
   min-height: clamp(18rem, 22.6vw, 22rem);
   padding-block: 2.5rem;
 }
-/* The invitation is a translucent card over the artwork beside the title. Without room beside the title it follows
-   the search. Its background is plain alpha: a backdrop blur would be recomputed on every frame of the hero motion. */
+/* Beside the title there is room for the search in its top right; narrower, the search follows the title. */
+@media (min-width: 861px) {
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2.5rem;
+    align-content: center;
+  }
+  .intro > .eyebrow {
+    grid-area: 1 / 1;
+  }
+  .intro > h1 {
+    grid-area: 2 / 1;
+  }
+  .intro > #finder {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+  }
+  .intro > .involve {
+    grid-area: 3 / 1 / 4 / 3;
+  }
+}
+/* The invitation is a row of three translucent cards under the title, one per way to take part. Each card is a link
+   through its title, whose cover spans the card; the email link lies above it. Their background is plain alpha: a
+   backdrop blur would be recomputed on every frame of the hero motion. Below 1100 pixels three columns leave the
+   titles no room beside the email links, so the cards stack. */
 .involve {
-  margin-top: 1.75rem;
-  width: min(100%, 30rem);
-  padding: 1.05rem 1.2rem 0.95rem;
-  border: 1px solid #ffffffc0;
-  border-radius: 1rem;
-  background: #ffffffb8;
-  box-shadow: 0 12px 32px -16px #2032664d;
-  color: var(--body);
-  font-size: 0.84375rem;
-  line-height: 1.45;
+  width: 100%;
+  margin-top: 0.4rem;
 }
-.involve h2 {
-  font: 400 0.75rem/1.4 var(--font-mono);
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: #40455b;
+/* Narrower, the search sits between the title and the cards and keeps room on both sides. */
+@media (max-width: 860px) {
+  .involve {
+    margin-top: 1.6rem;
+  }
 }
-.involve ul {
+.involve-cards {
   display: grid;
-  gap: 0.55rem;
-  margin: 0.7rem 0 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.involve strong {
-  color: var(--ink);
-  font-weight: 600;
+.involve-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  align-content: start;
+  gap: 0.55rem 0.75rem;
+  padding: 0.85rem 1rem 0.95rem;
+  border: 1px solid #ffffffc0;
+  border-radius: 0.9rem;
+  background: #ffffffb8;
+  box-shadow: 0 12px 32px -16px #2032664d;
+  color: var(--body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s,
+    translate 0.15s;
 }
-.involve-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.4rem 1rem;
-  margin-top: 0.85rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid #20326622;
+.involve-card:hover {
+  border-color: #fff;
+  box-shadow: 0 16px 34px -16px #20326673;
+  translate: 0 -1px;
+}
+.involve-card:has(.involve-link:focus-visible) {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.involve-card p {
+  grid-column: 1 / -1;
+}
+.involve-link {
+  color: inherit;
+  outline: none;
+}
+.involve-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.involve-mail {
+  position: relative;
+  z-index: 1;
+  color: var(--ink);
   font-weight: 560;
-}
-.involve-foot a {
-  color: var(--ink);
+  font-size: 0.875rem;
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
   text-underline-offset: 0.2em;
 }
-.involve-foot a:hover {
+.involve-mail:hover {
   text-decoration-color: currentColor;
 }
-[data-theme="dark"] .involve {
+.involve-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink);
+  font: 600 1.0625rem/1.25 var(--font-sans);
+  letter-spacing: -0.012em;
+}
+.involve-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.6rem;
+  color: var(--tile);
+  background: color-mix(in srgb, var(--tile) 13%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tile) 22%, transparent);
+}
+.involve-card:nth-child(1) {
+  --tile: var(--violet);
+}
+.involve-card:nth-child(2) {
+  --tile: var(--orange);
+}
+.involve-card:nth-child(3) {
+  --tile: var(--blue);
+}
+.involve-card strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+[data-theme="dark"] .involve-card {
   border-color: #ffffff1f;
   background: #10121cb8;
   box-shadow: 0 12px 32px -16px #000a;
 }
-[data-theme="dark"] .involve h2 {
-  color: var(--body);
-}
-[data-theme="dark"] .involve-foot {
-  border-top-color: #ffffff1f;
-}
-@media (min-width: 1000px) {
-  .intro {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 20.5rem;
-    grid-template-rows: 1fr auto auto auto 1fr;
-    column-gap: 3rem;
-    justify-items: start;
+@media (max-width: 1099px) {
+  .involve-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
   }
-  .intro > .eyebrow {
-    grid-area: 2 / 1;
-  }
-  .intro > h1 {
-    grid-area: 3 / 1;
-  }
-  .intro > #finder {
-    grid-area: 4 / 1;
-  }
-  .involve {
-    grid-area: 1 / 2 / -1;
-    align-self: center;
-    width: 100%;
-    margin: 0;
+  .involve-card {
+    padding: 0.8rem 0.95rem 0.85rem;
   }
 }
 .eyebrow {
@@ -890,31 +925,38 @@ h1 {
   letter-spacing: 0.06em;
 }
 /* What the paper is looking for, in the lower corners of the illustration. The badges are links above the card's own
-   link, so they open the terms in About instead of the explanation. */
-.wanted {
+   link, so they open their process instead of the explanation. The selector outranks the page's rule that links
+   inherit their color: inherited, the label took the dark theme's light ink, which the inverted panel turned dark on
+   dark. */
+.wanted-row {
   position: absolute;
   z-index: 3;
-  bottom: 0.7rem;
+  inset: auto 0.8rem 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.card-media .wanted {
+  pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
-  padding: 0.28rem 0.5rem 0.28rem 0.4rem;
-  border: 1px solid rgb(255 255 255 / 0.65);
-  border-radius: 0.375rem;
-  background: rgb(255 255 255 / 0.72);
+  gap: 0.45rem;
+  padding: 0.5rem 0.8rem 0.5rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 0.75);
+  border-radius: 0.55rem;
+  background: rgb(255 255 255 / 0.82);
+  box-shadow: 0 3px 10px -6px color-mix(in srgb, var(--spot) 70%, transparent);
   color: color-mix(in srgb, var(--spot) 50%, #10121c);
-  font: 500 0.6875rem/1 var(--font-sans);
-  letter-spacing: -0.005em;
+  font: 580 0.875rem/1 var(--font-sans);
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
-.wanted[data-wanted="champion"] {
-  left: 0.7rem;
-}
-.wanted[data-wanted="reviews"] {
-  right: 0.7rem;
-}
-.wanted .emoji {
-  font-size: 0.8125rem;
+.wanted .icon {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: color-mix(in srgb, var(--spot) 85%, #10121c);
 }
 .wanted {
   transition:
@@ -924,11 +966,12 @@ h1 {
     box-shadow 0.15s,
     translate 0.15s;
 }
+/* The hover lifts the button and keeps its white edge and dark label: a tinted edge or a lighter label blends into
+   the panel, so the button looks smaller. */
 .wanted:hover {
-  border-color: color-mix(in srgb, var(--spot) 45%, white);
-  background: color-mix(in srgb, var(--spot) 12%, white);
-  color: color-mix(in srgb, var(--spot) 80%, #10121c);
-  box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--spot) 60%, transparent);
+  border-color: #ffffff;
+  background: #ffffff;
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--spot) 75%, transparent);
   translate: 0 -1px;
 }
 .wanted:active {
@@ -938,8 +981,6 @@ h1 {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
-/* An illustration narrower than both labels keeps the emojis; the label stays the link's title and accessible name.
-   The illustration is the container, since in the list view it is a narrow column of a wide card. */
 /* The illustration is a container, which makes it a stacking context: it lies above the card's link, so its calls
    to action stay clickable, and a click elsewhere on it still opens the explanation through the card script. */
 .paper .card-media {
@@ -947,24 +988,8 @@ h1 {
   z-index: 3;
   cursor: pointer;
 }
-@container media (max-width: 19.5rem) {
-  .wanted {
-    padding: 0.3rem 0.4rem;
-  }
-  .wanted-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-[data-theme="dark"] .card-media .wanted .emoji {
-  filter: invert(1) hue-rotate(180deg);
-}
 /* In dark mode the light illustration panels turn dark: inverted lightness with the hues kept. The version note and
-   the calls to action turn dark with them; their emojis take the same filter again, which cancels it. */
+   the calls to action, icons included, turn dark with them. */
 [data-theme="dark"] :is(.card-media, .explain-art) {
   filter: invert(1) hue-rotate(180deg);
 }
@@ -1041,7 +1066,20 @@ time {
 }
 /* With the script, the card text sits above the card link so that it can be selected; a click on it still opens the
    explanation. Without the script, the link covers the title as it covers the rest of the card. */
-.js :is(.card-title, .card-main .meta, .card-main .goal, .problem, .solution, .card-description) {
+.js
+  :is(
+    .card-title,
+    .card-main .meta,
+    .card-main .goal,
+    .problem,
+    .solution,
+    .context-head,
+    .applications-head,
+    .applications-lead,
+    .card-description,
+    .card-context,
+    .card-applications
+  ) {
   cursor: pointer;
 }
 .js .card-title {
@@ -1066,7 +1104,8 @@ time {
   outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
-.card-description {
+.card-description,
+.card-context {
   font-size: 1rem;
   letter-spacing: -0.014em;
   line-height: 1.51;
@@ -1128,7 +1167,9 @@ button.average:hover {
   background: color-mix(in srgb, var(--spot) 8%, var(--paper));
 }
 .problem h3,
-.solution {
+.solution,
+.context-head,
+.applications-head {
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -1140,8 +1181,72 @@ button.average:hover {
 .solution {
   margin-bottom: 0.4rem;
 }
+/* The context explains the title's terms, between the title and the problem panel. */
+.context-head {
+  margin: 0.85rem 0 0.4rem;
+}
+.card-context {
+  padding-bottom: 0.9rem;
+}
+/* Values, variables and formulas from the guides, set in a math font with italic variables, as Wikipedia sets inline
+   math. A formula stays on one line. The math fonts' figures run a little smaller than the body text's. */
+.math {
+  font-family:
+    "STIX Two Math", "STIX Two Text", "Cambria Math", "Latin Modern Math", Cambria,
+    "Times New Roman", serif;
+  font-size: 1.08em;
+  white-space: nowrap;
+}
+/* An italic variable leans into the next word without a little room. */
+.math i {
+  padding-right: 0.06em;
+}
+.math sup,
+.math sub {
+  font-size: 0.7em;
+  line-height: 0;
+}
+.math .radicand {
+  padding-top: 0.08em;
+  border-top: 0.06em solid currentColor;
+}
+/* Possible applications follow the answer, one sentence each, led by the field of the activity. */
+.applications-head {
+  margin: 0 0 0.4rem;
+}
+.applications-lead {
+  margin: 0 0 0.45rem;
+  color: var(--body);
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: justify;
+  hyphens: auto;
+}
+.card-applications {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0 0 1.05rem 1.1rem;
+  color: var(--body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.card-applications strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+/* Card text is justified, with hyphenation so that narrow cards do not open wide gaps between words. */
+.card-context,
+.card-description,
+.card-applications li,
+.problem > p {
+  text-align: justify;
+  hyphens: auto;
+}
 .problem h3 .icon,
-.solution .icon {
+.solution .icon,
+.context-head .icon,
+.applications-head .icon {
   width: 1.1rem;
   height: 1.1rem;
 }
@@ -1270,7 +1375,9 @@ button.average:hover {
     display: none;
   }
   .problem h3,
-  .solution {
+  .solution,
+  .context-head,
+  .applications-head {
     font-size: 0.875rem;
   }
 }
@@ -1339,7 +1446,12 @@ button.average:hover {
 .card-main .goal,
 .problem,
 .solution,
-.card-description {
+.context-head,
+.applications-head,
+.applications-lead,
+.card-description,
+.card-context,
+.card-applications {
   position: relative;
   z-index: 3;
 }
@@ -1646,62 +1758,158 @@ dialog.dialog {
   font-weight: 620;
   color: var(--ink);
 }
-/* About Cognitevo: a wide dialog with the text in a reading column and the defuss-shadcn paper contents beside it. The
-   contents stick while the dialog scrolls; headings stop below the sticky title. The metrics view shows only the
-   numbers. */
-dialog.about-dialog {
-  width: calc(100vw - 2rem);
-  max-width: 72rem;
+/* About Cognitevo: a view of the page in place of the papers, below the hero, whose search it hides. Without routing
+   (no script, or the page opened from disk) the view shows while a link targets it or one of its parts, with every
+   page in turn; with routing the router shows one page at a time and the hidden attributes decide. */
+.about-view {
+  display: none;
+  padding-block: 2.6rem 4rem;
 }
-dialog.about-dialog[data-view="metrics"] {
-  max-width: 44rem;
+.about-view:target,
+.about-view:has(:target),
+.routed .about-view {
+  display: block;
 }
-.about-layout {
+main:has(> .about-view:target, > .about-view :target) > .directory {
+  display: none;
+}
+/* A page is its text with the contents of that page beside it, which stay in view while the text scrolls. Below
+   900 pixels the contents move above the text. */
+.about-page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 16rem;
+  grid-template-columns: minmax(0, 1fr) 17rem;
   column-gap: 3rem;
   align-items: start;
-  margin-top: 0.75rem;
 }
-/* The page's rule that lays out every nav as a flex row outranks the component's layered grid, so it is restated. */
-.about-layout .paper-toc {
-  display: grid;
-  align-content: start;
-  grid-column: 2;
-  grid-row: 1;
+.about-contents {
+  display: block;
   position: sticky;
-  top: 5.5rem;
-  max-height: calc(100dvh - 9rem);
+  top: 1.5rem;
+  max-height: calc(100dvh - 3rem);
   overflow-y: auto;
   overscroll-behavior: contain;
+  font-size: 1rem;
+  line-height: 1.4;
 }
-.about-layout .paper-toc > ol {
-  columns: auto;
+.about-contents-title {
+  margin-bottom: 0.6rem;
+  font: 400 0.8125rem/1.4 var(--font-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--soft);
 }
-.about-layout .paper-toc a {
+.about-contents ol {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0 0 0 0.85rem;
+  border-left: 1px solid var(--line);
+  list-style: none;
+}
+.about-contents a {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
   color: var(--body);
 }
-.about-layout .paper-toc a[aria-current] {
+.about-contents .level-4 a {
+  padding-left: 1rem;
+}
+.about-contents a:hover {
+  color: var(--ink);
+}
+.about-contents a[aria-current] {
   color: var(--ink);
   font-weight: 600;
 }
-.about-layout .paper-toc .paper-num {
-  font-family: var(--font-mono);
+.about-num {
+  flex: none;
+  min-width: 1.6rem;
+  font: 500 0.875rem/1.6 var(--font-mono);
   color: var(--blue);
 }
+/* With routing the hero shows the page's subtitle and title, so the article's own pair is hidden. */
+.routed .about-page :is(.about-subtitle, .about-title) {
+  display: none;
+}
+.about-subtitle {
+  font: 400 0.8125rem/1.5 var(--font-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+@media (max-width: 900px) {
+  .about-page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-contents {
+    position: static;
+    max-height: none;
+    order: -1;
+    margin-bottom: 2rem;
+  }
+}
+/* Without routing the pages follow each other. */
+.about-page + .about-page {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.about-page :is(h2, h3, h4)[tabindex] {
+  outline: none;
+}
+.about-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+.about-pager a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-weight: 560;
+  text-decoration: none;
+}
+.about-pager a:hover {
+  color: var(--blue);
+}
+.about-pager a[rel="next"] {
+  margin-left: auto;
+}
+.about-pager .icon {
+  width: 1rem;
+  height: 1rem;
+}
+/* Long reading: 17 pixels on phones growing to 18 on desktop, as for body text in Apple's and GOV.UK's guidelines.
+   The user asked for the text to run the full width up to the contents, which gives lines of up to about 95
+   characters at 1280 pixels, above the 45 to 75 of Bringhurst and Baymard; a taller line height keeps them easier
+   to follow. */
 .about-body {
-  --typeset-measure: 46rem;
-  grid-column: 1;
-  grid-row: 1;
-  font-size: 1.02rem;
+  --typeset-measure: none;
+  --typeset-leading: 1.72;
+  font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.125rem);
   color: var(--body);
 }
 .about-body > :is(p, ul, blockquote) {
   margin-block: 0 0.9em;
 }
-.about-body :is(h3, h4)[id],
+.about-page,
+.about-body :is(h2, h3, h4)[id],
 .about-body .research-session {
   scroll-margin-top: 6rem;
+}
+/* Each page opens with its title in the hero's serif; its sections and their parts follow one size down each. */
+.about-body > .about-title {
+  margin: 0 0 1.6rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  font: 460 clamp(2rem, 4.4vw, 2.75rem)/1.1 var(--font-serif);
+  letter-spacing: -0.03em;
+  color: var(--ink);
 }
 .about-body > h3 {
   margin: 2.4rem 0 0.8rem;
@@ -1710,20 +1918,25 @@ dialog.about-dialog[data-view="metrics"] {
   color: var(--ink);
   text-wrap: balance;
 }
-.about-body > h3:first-child {
-  margin-top: 0.3rem;
+.about-body > .about-title + h3 {
+  margin-top: 0;
 }
 .about-body > h4 {
-  margin: 1.7rem 0 0.5rem;
+  margin: 2.3rem 0 0.55rem;
   font: 600 1.08rem/1.35 var(--font-sans);
   letter-spacing: -0.01em;
   color: var(--ink);
 }
+/* A pull quote is italic behind a rule in the site's gradient, so it does not read as a heading. */
 .about-body .about-pull {
-  margin-block: 1.1em;
-  font: 460 1.24rem/1.35 var(--font-serif);
-  letter-spacing: -0.012em;
+  margin-block: 1.5em;
+  padding: 0.15em 0 0.15em 1.1rem;
+  border-left: 3px solid transparent;
+  border-image: linear-gradient(180deg, #2972ff, #7c37ee 45%, #ed409d) 1;
+  font: italic 440 1.3rem/1.4 var(--font-serif);
+  letter-spacing: -0.01em;
   color: var(--ink);
+  text-wrap: balance;
 }
 .about-body ul {
   padding-inline-start: 1.25rem;
@@ -1737,6 +1950,56 @@ dialog.about-dialog[data-view="metrics"] {
 .about-body .table-container {
   margin-block: 1.2em;
 }
+/* The table reads at the 16-pixel minimum for body text; the component sets 14, and 13 in narrow containers. */
+.about-body .table :is(.table-head, .table-cell) {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+/* On phones four columns leave about 60 pixels each, so every capability becomes a block of its own, and each cell
+   names its column. */
+@media (max-width: 700px) {
+  .about-body .table-container {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+  .about-body .table :is(tbody, tr, th, td) {
+    display: block;
+  }
+  .about-body .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .about-body .table tr {
+    margin-bottom: 0.75rem;
+    padding: 0.9rem 1rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--paper);
+  }
+  .about-body .table :is(th, td) {
+    padding: 0 0 0.45rem;
+    border: 0;
+    font-size: 1rem;
+    white-space: normal;
+  }
+  .about-body .table th[scope="row"] {
+    padding-bottom: 0.55rem;
+    font-size: 1rem;
+  }
+  .about-body .table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.1rem;
+    font: 400 0.7rem/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--soft);
+  }
+}
 .about-body .table-head {
   white-space: normal;
 }
@@ -1746,16 +2009,11 @@ dialog.about-dialog[data-view="metrics"] {
   text-align: start;
 }
 .about-body .about-note {
-  font-size: 0.88rem;
+  font-size: 1rem;
   font-style: italic;
 }
 .about-body .about-links {
   font-size: 0.92rem;
-}
-.about-body .about-signature {
-  margin-top: 2rem;
-  font: italic 460 1.15rem/1.3 var(--font-serif);
-  color: var(--ink);
 }
 .about-body .link {
   color: var(--blue);
@@ -1769,39 +2027,10 @@ dialog.about-dialog[data-view="metrics"] {
 .about-body .research-session {
   margin-top: 2.6rem;
 }
-.dialog[data-view="metrics"] .about-layout {
-  display: block;
-}
-.dialog[data-view="metrics"] :is(.paper-toc, .about-body > :not(.research-session)) {
-  display: none;
-}
-@media (max-width: 900px) {
-  .about-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .about-layout .paper-toc {
-    grid-column: 1;
-    grid-row: auto;
-    position: static;
-    max-height: none;
-    margin-bottom: 1.5rem;
-  }
-  .about-layout .paper-toc > ol {
-    columns: 2 13rem;
-  }
-  .about-body {
-    grid-row: auto;
-  }
-}
 .research-session {
   border-top: 1px solid var(--line);
   margin-top: 1.35rem;
   padding-top: 1.35rem;
-}
-.dialog[data-view="metrics"] .research-session {
-  border: none;
-  padding-top: 0;
-  margin-top: 0.75rem;
 }
 .session-date {
   font: 400 0.78rem/1.5 var(--font-mono);
@@ -1810,14 +2039,13 @@ dialog.about-dialog[data-view="metrics"] {
   letter-spacing: 0.03em;
 }
 .research-session h3 {
+  color: var(--ink);
   font: 460 1.65rem/1.16 var(--font-serif);
   margin: 0.68rem 0 0;
   letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .research-session p {
-  font-size: 1rem;
-  line-height: 1.5;
   margin-top: 0.52rem;
 }
 .session-facts {
@@ -1843,7 +2071,7 @@ dialog.about-dialog[data-view="metrics"] {
 }
 .session-facts dt {
   color: var(--body);
-  font-size: 0.875rem;
+  font-size: 1rem;
   line-height: 1.3;
 }
 
@@ -1896,6 +2124,12 @@ dialog.explain-dialog {
   max-width: 70rem;
   height: min(48rem, calc(100dvh - 2rem));
   overflow: hidden;
+}
+/* The explanation's question is a heading over the steps, smaller than a dialog's name, so the steps keep the room. */
+.explain-dialog .dialog-title {
+  font-size: clamp(1.3rem, 4.6vw, 1.65rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
 }
 .explain-dialog .dialog-content {
   height: 100%;
@@ -1958,7 +2192,7 @@ dialog.explain-dialog {
 .explain-body {
   --typeset-measure: none;
   margin-top: 0.6rem;
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--body);
 }
 .explain-body > :is(p, ul) {
@@ -2217,6 +2451,7 @@ html:not(.js) dialog.dialog:is(:target, :has(:target)) {
 @media (max-width: 1230px) {
   :root {
     --page-width: 91%;
+    --bleed: 4.5vw;
   }
   h1 {
     font-size: clamp(3.9rem, 6.65vw, 5.1rem);
@@ -2370,6 +2605,7 @@ html:not(.js) dialog.dialog:is(:target, :has(:target)) {
 @media (max-width: 700px) {
   :root {
     --page-width: min(91%, 34rem);
+    --bleed: calc((100vw - min(91vw, 34rem)) / 2);
   }
   .masthead .bar {
     min-height: 4rem;
@@ -2405,7 +2641,7 @@ html:not(.js) dialog.dialog:is(:target, :has(:target)) {
   }
   h1 {
     font-size: clamp(2.7rem, 11.9vw, 4.4rem);
-    margin: 0.8rem 0 1.05rem;
+    margin: 0.8rem 0 1.6rem;
   }
   #finder {
     width: min(100%, 28rem);
@@ -2536,12 +2772,6 @@ html:not(.js) dialog.dialog:is(:target, :has(:target)) {
     padding: 1.1rem;
   }
 }
-/* Beside the longer brand, the About entry keeps only its first word on phones; its name stays whole. */
-@media (max-width: 520px) {
-  .masthead nav .more {
-    display: none;
-  }
-}
 @media (max-width: 370px) {
   .masthead nav {
     gap: 0.85rem;
@@ -2647,7 +2877,7 @@ html:not(.js) dialog.dialog:is(:target, :has(:target)) {
   }
 }
 
-/* How to claim primary authorship or file a review: a short dialog with numbered steps, an email with a subject that
+/* How to champion a paper or file a review: a short dialog with numbered steps, an email with a subject that
    names the paper, and the full terms in About. */
 dialog.process-dialog {
   max-width: 34rem;
@@ -2659,8 +2889,15 @@ dialog.process-dialog {
   line-height: 1.55;
 }
 .process-paper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
   color: var(--ink);
   font-weight: 560;
+}
+.process-paper .icon {
+  margin-top: 0.15em;
+  color: color-mix(in srgb, var(--spot) 85%, var(--ink));
 }
 .process {
   display: grid;
@@ -2670,7 +2907,15 @@ dialog.process-dialog {
   list-style: none;
   counter-reset: process;
 }
+/* The line height of the step text, for the number beside it, whose own line height is 1. */
+@property --process-line {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
 .process li {
+  --process-line: 1lh;
+  font-size: 0.9375rem;
   position: relative;
   padding-left: 2.25rem;
   counter-increment: process;
@@ -2679,11 +2924,15 @@ dialog.process-dialog {
   content: counter(process);
   position: absolute;
   left: 0;
-  top: -0.05rem;
+  /* Centered on the capitals of the step's first line: the line box also holds room for descenders, so its middle
+     sits lower. */
+  top: calc((var(--process-line) - 1.6rem - 2px) / 2 - 0.09rem);
   display: grid;
   place-items: center;
   width: 1.6rem;
-  height: 1.6rem;
+  /* Mono digits sit half a pixel low in their line box. */
+  height: calc(1.6rem - 1px);
+  padding-bottom: 1px;
   border: 1px solid var(--hue, var(--line));
   border-radius: 50%;
   color: var(--hue, var(--ink));

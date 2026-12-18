@@ -1,6 +1,8 @@
 import { expect, test } from "bun:test";
 import {
+  aboutUrl,
   dialogUrl,
+  readAbout,
   readDialog,
   readFilters,
   filterUrl,
@@ -11,7 +13,8 @@ import {
   type Group,
 } from "../src/catalog.ts";
 import { createPaperSearch } from "../src/search.ts";
-import data from "../src/papers.json";
+// The built catalog, whose card text comes from the prospects.
+import data from "../docs/papers.json";
 
 const papers: Paper[] = data.map((p) => {
   if (!isDomain(p.domain)) throw new Error("Missing domain");
@@ -35,7 +38,8 @@ test("full titles, prefixes, scientific notation and common keywords", async () 
   expect(await ids("unknown polar")).toEqual(["binary-probes"]);
   expect(await ids("optimal pack")).toEqual(["singer-c59"]);
   expect(await ids("adaptive testing")).toEqual(["binary-probes"]);
-  expect(await ids("12 to 10")).toEqual(["binary-probes"]);
+  // The figures of the answer find the paper: 12 units for a fixed plan, 10 when each test follows the replies.
+  expect(await ids("12 units")).toEqual(["binary-probes"]);
   expect(await ids("Homberg Lean")).toHaveLength(papers.length);
 });
 
@@ -55,7 +59,7 @@ test("filters and query round-trip under any Pages base path", () => {
   expect(url.searchParams.get("lang")).toBe("en");
   expect(readFilters(url.search)).toEqual(state);
   expect(filterUrl(url.href, { group: "all", query: "" })).toBe(start);
-  expect(resultLabel(state, 1)).toBe("1 paper in Graph theory for “C₄ & C59?”");
+  expect(resultLabel(state, 1)).toBe('1 paper in Graph theory for "C₄ & C59?"');
 });
 
 test("unknown domains and unbounded queries are sanitized", () => {
@@ -72,9 +76,6 @@ test("deep links name one dialog and round-trip through the address", () => {
     { kind: "sources", slug: "binary-probes" },
     { kind: "claim", slug: "singer-c59" },
     { kind: "review", slug: "ramsey-c4" },
-    { kind: "about", section: "" },
-    { kind: "about", section: "metrics" },
-    { kind: "about", section: "goal" },
   ] as const;
   for (const link of links) {
     const href = dialogUrl(start, link);
@@ -83,8 +84,21 @@ test("deep links name one dialog and round-trip through the address", () => {
     expect(readFilters(new URL(href).search)).toEqual({ group: "combinatorics", query: "c59" });
     expect(dialogUrl(href, undefined)).toBe(start);
   }
-  expect(dialogUrl(start, { kind: "about", section: "" })).toEndWith("&about");
-  expect(readDialog("?about=%3Cb%3E")).toEqual({ kind: "about", section: "" });
+  // About is a view: a page or a section of one, with a dialog over it if the address also names one.
+  expect(aboutUrl(start, "")).toEndWith("&about");
+  for (const name of ["", "involved", "champions", "metrics"]) {
+    const href = aboutUrl(start + "&claim=singer-c59#papers", name);
+    expect(readAbout(new URL(href).search)).toBe(name);
+    expect(readDialog(new URL(href).search)).toBeUndefined();
+    expect(href).not.toContain("#");
+    expect(readFilters(new URL(href).search)).toEqual({ group: "combinatorics", query: "c59" });
+    const over = dialogUrl(href, { kind: "paper", slug: "singer-c59", step: 2 });
+    expect(readAbout(new URL(over).search)).toBe(name);
+    expect(dialogUrl(over, undefined)).toBe(href);
+  }
+  expect(aboutUrl(aboutUrl(start, "why"), undefined)).toBe(start);
+  expect(readAbout("?about=%3Cb%3E")).toBe("");
+  expect(readAbout("?q=x")).toBeUndefined();
   expect(dialogUrl(start, { kind: "paper", slug: "singer-c59", step: 1 })).not.toContain("step");
   expect(readDialog("?paper=../x")).toBeUndefined();
   expect(readDialog("?paper=singer-c59&step=0")).toEqual({

@@ -1,5 +1,14 @@
 import { df$ } from "defuss-query";
-import { dialogUrl, isDomain, paperDialogs, readDialog, type DialogLink } from "./catalog.ts";
+import { createAbout } from "./about.ts";
+import {
+  aboutUrl,
+  dialogUrl,
+  isDomain,
+  paperDialogs,
+  readAbout,
+  readDialog,
+  type DialogLink,
+} from "./catalog.ts";
 import { createDirectory } from "./directory.ts";
 import { createNavigation } from "./navigation.ts";
 
@@ -25,64 +34,12 @@ theme.on("click", () => {
   save("theme", root.dataset.theme!);
 });
 
-const about = df$<HTMLDialogElement>("#about-dialog")[0];
-function showDialog(modal: HTMLDialogElement, metrics = false, step = 0, section = "") {
-  if (modal === about) {
-    modal.dataset.view = metrics ? "metrics" : "about";
-    delete modal.dataset.section;
-    df$("#about-title").text(metrics ? "Research metrics" : "About Cognitevo");
-  }
+function showDialog(modal: HTMLDialogElement, step = 0) {
   modal.showModal();
   modal.scrollTop = 0;
-  if (modal === about) {
-    pinned = false;
-    trackSection();
-    if (section) showSection(section);
-  }
   // After showModal: a closed dialog has no layout, so the step could not scroll into view.
   if (modal.querySelector(".explain-steps")) showStep(modal, step);
 }
-// The About contents jump inside the dialog, which is the scrolling box, and name the section in the address.
-function showSection(section: string, smooth = false) {
-  const target = document.getElementById("about-" + section);
-  if (!target) return;
-  about.dataset.section = section;
-  target.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "instant" });
-  markSection(section);
-  pinned = true;
-}
-function markSection(section: string) {
-  about.querySelectorAll<HTMLElement>("[data-about-section]").forEach((link) => {
-    if (link.dataset.aboutSection === section) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  });
-}
-// VERIFIED: (scripts/check-browser.ts) the section whose heading has passed a line below the sticky title is current,
-// as the defuss-shadcn contents expect. It is measured on every scrolled frame: an IntersectionObserver reported a
-// smooth scroll only when the heading entered its band on the way, so it marked the preceding section. A contents
-// link keeps its section current until the reader scrolls again, because the last sections are too short to reach the
-// line.
-const sections = Array.from(about.querySelectorAll<HTMLElement>("[id^='about-']")).filter((el) =>
-  about.querySelector(`[data-about-section="${el.id.slice(6)}"]`),
-);
-let pinned = false;
-let frame = 0;
-function trackSection() {
-  frame = 0;
-  if (pinned) return;
-  // Near the end the line slides down to the bottom edge, so the last sections, too short to reach it, still become
-  // current in turn, and at the very end the last heading in view does.
-  const rest = about.scrollHeight - about.clientHeight - about.scrollTop;
-  const line = about.getBoundingClientRect().top + Math.max(140, about.clientHeight - rest);
-  const passed = sections.filter((el) => el.getBoundingClientRect().top <= line);
-  markSection((passed.at(-1) ?? sections[0])?.id.slice(6) ?? "");
-}
-about.addEventListener("scroll", () => (frame ||= requestAnimationFrame(trackSection)), {
-  passive: true,
-});
-// A scrollbar drag starts with pointerdown on the dialog; a contents click pins again after it.
-for (const type of ["wheel", "touchstart", "keydown", "pointerdown"])
-  about.addEventListener(type, () => (pinned = false), { passive: true });
 
 // Deep links: the address names the open dialog, as readDialog in catalog.ts reads it. Opening a dialog from the page
 // adds a history entry, so Back closes it; another step or dialog replaces that entry; closing restores the address
@@ -97,11 +54,6 @@ const covered = (modal: HTMLDialogElement) => under.some((layer) => layer.modal 
 // the entry that opening adds exists.
 let opening: Promise<unknown> = Promise.resolve();
 function linkFor(modal: HTMLDialogElement): DialogLink | undefined {
-  if (modal === about)
-    return {
-      kind: "about",
-      section: modal.dataset.view === "metrics" ? "metrics" : (modal.dataset.section ?? ""),
-    };
   const own = paperDialogs.find((kind) => modal.id.startsWith(kind + "-"));
   if (own) return { kind: own, slug: modal.id.slice(own.length + 1) };
   if (!modal.id.startsWith("explain-")) return undefined;
@@ -110,10 +62,7 @@ function linkFor(modal: HTMLDialogElement): DialogLink | undefined {
   return { kind: "paper", slug, step: steps.findIndex((s) => s.hasAttribute("aria-current")) + 1 };
 }
 function dialogFor(link: DialogLink) {
-  const id =
-    link.kind === "about"
-      ? "about-dialog"
-      : (link.kind === "paper" ? "explain-" : link.kind + "-") + link.slug;
+  const id = (link.kind === "paper" ? "explain-" : link.kind + "-") + link.slug;
   const modal = document.getElementById(id);
   return modal?.tagName === "DIALOG" ? (modal as HTMLDialogElement) : undefined;
 }
@@ -125,13 +74,7 @@ function remember(modal: HTMLDialogElement, push = false) {
   if (!replace) pushed = true;
   opening = pending = navigation.go(href, replace);
 }
-function openDialog(
-  modal: HTMLDialogElement,
-  metrics = false,
-  step = 0,
-  over = false,
-  section = "",
-) {
+function openDialog(modal: HTMLDialogElement, step = 0, over = false) {
   const previous = shown;
   // A link to the dialog right below returns to it instead of opening it twice.
   if (previous && modal !== previous && covered(modal)) {
@@ -142,13 +85,13 @@ function openDialog(
     under.push({ modal: previous, pushed });
     pushed = false;
     shown = modal;
-    showDialog(modal, metrics, step, section);
+    showDialog(modal, step);
     remember(modal, true);
     return;
   }
   shown = modal;
   if (previous?.open && previous !== modal && !covered(previous)) previous.close();
-  showDialog(modal, metrics, step, section);
+  showDialog(modal, step);
   remember(modal);
 }
 // Closing in any way (the close button, Escape or the backdrop) goes back over the entry that opening added, or
@@ -189,7 +132,6 @@ function syncDialog(search: string) {
     return;
   }
   const step = link.kind === "paper" ? link.step - 1 : 0;
-  const metrics = link.kind === "about" && link.section === "metrics";
   const previous = shown;
   if (previous !== modal || !modal.open) {
     // Forward to a dialog that was opened over another lays it over that one again; its entry follows the other's.
@@ -199,22 +141,9 @@ function syncDialog(search: string) {
     }
     shown = modal;
     if (previous?.open && previous !== modal && !covered(previous)) previous.close();
-    showDialog(modal, metrics, step);
+    showDialog(modal, step);
   } else if (link.kind === "paper") showStep(modal, step);
-  // A section jump only when the address names a new one, so returning to About keeps its scroll position.
-  if (link.kind === "about" && link.section && !metrics && about.dataset.section !== link.section)
-    showSection(link.section);
 }
-document.addEventListener("click", (event) => {
-  const link =
-    event.target instanceof Element
-      ? event.target.closest<HTMLAnchorElement>("a[data-about-section]")
-      : null;
-  if (!link) return;
-  event.preventDefault();
-  showSection(link.dataset.aboutSection!, true);
-  remember(about);
-});
 // An explanation shows one step at a time: its text in the list of steps and its figure beside the list. Earlier
 // steps count as complete, as in the defuss-shadcn steps.
 function showStep(modal: Element, index: number) {
@@ -257,7 +186,6 @@ document.addEventListener("click", (event) => {
   showStep(modal, index);
   remember(modal);
 });
-df$("#about").on("click", () => openDialog(about));
 // The document survives morphing, even when filters remove and restore a card. A card opens the plain-language
 // explanation of its paper, and a reference in one explanation opens another. A link that opens a dialog keeps its
 // address, so a modified click and a page without the script still reach the paper.
@@ -270,10 +198,8 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   openDialog(
     modal as HTMLDialogElement,
-    trigger.hasAttribute("data-metrics"),
     Number(trigger.dataset.dialogStep ?? 0),
     trigger.closest("dialog[open]") !== null,
-    trigger.dataset.section,
   );
 });
 // VERIFIED: (scripts/check-browser.ts in Chromium) a drag never selects the text of a link, so the card text is plain
@@ -349,7 +275,45 @@ try {
 }
 
 const { input, filters, prepare, updateClear } = createDirectory();
-const navigation = createNavigation(prepare, syncDialog);
+// From disk there is no routing; About then shows through its anchors, as without the script.
+const about = location.protocol === "file:" ? undefined : createAbout();
+const navigation = createNavigation(async (state, signal, search) => {
+  const view = await prepare(state, signal);
+  const page = about?.prepare(readAbout(search));
+  return {
+    async commit() {
+      await view.commit();
+      page?.commit();
+    },
+  };
+}, syncDialog);
+if (about) {
+  root.classList.add("routed");
+  // A link names an About page or section; its address opens it in a new tab too.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-about]"))
+    link.href = aboutUrl(new URL("./", location.href).href, link.dataset.about);
+  document.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link =
+      event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>("a[data-about]")
+        : null;
+    const papers =
+      event.target instanceof Element
+        ? event.target.closest<HTMLAnchorElement>('a[href="#papers"]')
+        : null;
+    if (link) {
+      event.preventDefault();
+      pending = navigation.go(aboutUrl(location.href, link.dataset.about), false);
+    } else if (papers && readAbout(location.search) !== undefined) {
+      // The directory link leaves About and then goes to the papers.
+      event.preventDefault();
+      pending = navigation
+        .go(aboutUrl(location.href, undefined), false)
+        .then(() => document.getElementById("papers")?.scrollIntoView());
+    }
+  });
+}
 let pending: Promise<unknown> = navigation.ready;
 function search(reset = false) {
   updateClear();
@@ -380,6 +344,7 @@ df$("#finder").on("submit", async (event) => {
 df$(document).on("keydown", (event) => {
   if (
     document.querySelector("dialog[open]") ||
+    (about && readAbout(location.search) !== undefined) ||
     event.isComposing ||
     event.altKey ||
     event.defaultPrevented

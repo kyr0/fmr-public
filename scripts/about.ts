@@ -1,48 +1,101 @@
 import { readFileSync } from "node:fs";
-import { aboutApplications, aboutPapers } from "./explainers.ts";
-import { dialog } from "./markup.ts";
+import { esc, icon } from "./markup.ts";
 import { sessionSection } from "./session.ts";
 
-type Paper = Parameters<typeof aboutPapers>[0][number];
+export interface AboutPage {
+  id: string;
+  title: string;
+  // The line above the title in the hero while the page shows.
+  subtitle: string;
+  html: string;
+  // The ids of the parts on the page, without the "about-" prefix: a link to one opens this page.
+  sections: string[];
+  // The page's headings in order, for its contents: sections at level 3, their parts at level 4.
+  headings: { id: string; title: string; level: 3 | 4 }[];
+}
 
-// VERIFIED: (tests/static.test.ts, scripts/check-browser.ts) the About dialog: the text of src/about.html with the papers and their applications filled in from the
-// explanations, the research metrics last, and the defuss-shadcn paper table of contents beside it. The contents are
-// built from the headings, so they cannot drift from the text.
-export function aboutDialog(papers: Paper[]) {
-  const body =
-    readFileSync("src/about.html", "utf8")
-      .trim()
-      .replace("<!-- papers -->", aboutPapers(papers))
-      .replace("<!-- applications -->", aboutApplications(papers)) +
-    "\n" +
-    sessionSection();
-  if (body.includes("<!--")) throw new Error("Unfilled placeholder in src/about.html");
-  const heads = Array.from(
-    body.matchAll(/<(h3|h4) id="about-([a-z0-9-]+)">(.*?)<\/\1>/g),
-    ([, level, id, html]) => ({
-      level,
-      id: id!,
-      title: html!.replace(/<[^>]+>/g, "").replace(/^\d+\.\s*/, ""),
-    }),
-  );
-  heads.push({ level: "h3", id: "numbers", title: "Cognitevo in numbers" });
-  let n = 0,
-    m = 0;
-  const items: string[] = [];
-  for (const [i, h] of heads.entries()) {
-    const sub = h.level === "h4";
-    const num = sub ? `${n}.${++m}` : String(((m = 0), ++n));
-    const link = `<a href="#about-${h.id}" data-about-section="${h.id}"><span class="paper-num">${num}</span><span>${h.title}</span></a>`;
-    const next = heads[i + 1];
-    const opens = !sub && next?.level === "h4";
-    const closes = sub && next?.level !== "h4";
-    items.push(`<li>${link}${opens ? "<ol>" : "</li>"}${closes ? "</ol></li>" : ""}`);
+// A heading with an about- id, or the metrics section, whose id sits on the section around its heading.
+const headingPattern =
+  /<h([34]) id="about-([a-z0-9-]+)">([^<]*)<\/h\1>|<section class="research-session" id="about-([a-z0-9-]+)"[^>]*>[\s\S]*?<h3[^>]*>([^<]*)<\/h3>/g;
+
+// The text of src/about.html, split into pages at the markers <!-- page: <id> | <title> | <subtitle> -->, with the
+// research metrics where it marks them.
+export function aboutPages(): AboutPage[] {
+  const source = readFileSync("src/about.html", "utf8")
+    .trim()
+    .replace("<!-- metrics -->", sessionSection());
+  const parts = source.split(/<!-- page: ([a-z]+) \| ([^|>]+?) \| ([^>]+?) -->/);
+  if (parts[0]!.trim()) throw new Error("Text before the first page marker in src/about.html");
+  const pages: AboutPage[] = [];
+  for (let k = 1; k < parts.length; k += 4) {
+    const html = parts[k + 3]!.trim();
+    if (html.includes("<!--")) throw new Error("Unfilled placeholder in src/about.html");
+    const sections = Array.from(html.matchAll(/ id="about-([a-z0-9-]+)"/g), (m) => m[1]!);
+    const headings = Array.from(html.matchAll(headingPattern), (m) =>
+      m[2]
+        ? { id: m[2], title: m[3]!.trim(), level: m[1] === "4" ? (4 as const) : (3 as const) }
+        : { id: m[4]!, title: m[5]!.trim(), level: 3 as const },
+    );
+    const [id, title, subtitle] = [parts[k]!, parts[k + 1]!.trim(), parts[k + 2]!.trim()];
+    pages.push({ id, title, subtitle, html, sections, headings });
   }
-  const toc = `<nav class="paper-toc" aria-labelledby="about-toc"><h2 id="about-toc">On this page</h2><ol>${items.join("")}</ol></nav>`;
-  return dialog(
-    "about-dialog",
-    "About Cognitevo",
-    `<div class="about-layout">${toc}<div class="about-body typeset" lang="en">${body}</div></div>`,
-    "about-dialog",
-  );
+  // A page's id may repeat the id of a section on it; across pages every name is unique.
+  const ids = new Set<string>();
+  for (const id of pages.flatMap((p) => [...new Set([p.id, ...p.sections])]))
+    if (ids.has(id)) throw new Error("Duplicate About page or section " + id);
+    else ids.add(id);
+  return pages;
+}
+
+const pageLink = (p: AboutPage, inner: string, extra = "") =>
+  `<a href="#about-page-${p.id}" data-about="${p.id}"${extra}>${inner}</a>`;
+
+// The masthead links to each page after Papers.
+export const aboutLinks = (pages: AboutPage[]) =>
+  pages.map((p) => pageLink(p, esc(p.title))).join("\n        ");
+
+// The contents beside a page list its headings, numbered n for a section and n.m for its parts.
+function contents(p: AboutPage) {
+  let section = 0;
+  let part = 0;
+  const entries = p.headings.map((h) => {
+    const num = h.level === 3 ? `${++section}` : `${section}.${++part}`;
+    if (h.level === 3) part = 0;
+    return `<li class="level-${h.level}"><a href="#about-${h.id}" data-about="${h.id}" data-section="${h.id}"><span class="about-num">${num}</span><span>${esc(h.title)}</span></a></li>`;
+  });
+  return `<nav class="about-contents" aria-label="On this page: ${esc(p.title)}"><p class="about-contents-title">On this page</p><ol>${entries.join("")}</ol></nav>`;
+}
+
+// VERIFIED: (tests/static.test.ts, scripts/check-browser.ts) About is a view of the directory's page, not a dialog or
+// a file of its own: the hero stays above it without the search, and every page is an article with its subtitle,
+// title and text, and the contents of that page beside it. With the script the router shows one page at a time, named
+// in the address as ?about=<page>, and the hero shows its title and subtitle; a link may name a section instead, which
+// opens its page. Without the script every page shows, and a link to a page or a section targets it, which shows the
+// view.
+export function aboutView(pages: AboutPage[]) {
+  const articles = pages.map((p, i) => {
+    const prev = pages[i - 1];
+    const next = pages[i + 1];
+    const pager = [
+      prev
+        ? pageLink(prev, `${icon("ArrowLeft")}<span>${esc(prev.title)}</span>`, ' rel="prev"')
+        : "",
+      next
+        ? pageLink(next, `<span>${esc(next.title)}</span>${icon("ArrowRight")}`, ' rel="next"')
+        : "",
+    ].join("");
+    // With routing the hero carries the page's title and subtitle, and the article's own pair is hidden.
+    return `<article class="about-page" id="about-page-${p.id}" data-about-page="${p.id}" aria-labelledby="about-title-${p.id}">
+      <div class="about-body typeset" lang="en">
+      <p class="about-subtitle">${esc(p.subtitle)}</p>
+      <h2 class="about-title" id="about-title-${p.id}">${esc(p.title)}</h2>
+      ${p.html}
+      <nav class="about-pager" aria-label="Previous and next page">${pager}</nav>
+      </div>
+      ${contents(p)}
+    </article>`;
+  });
+  return `<section class="wrap about-view" id="about" aria-label="About Cognitevo">
+      ${articles.join("\n      ")}
+    </section>`;
 }

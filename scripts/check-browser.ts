@@ -172,22 +172,54 @@ try {
     await page.click('[data-mode="grid"].btn');
   });
 
-  await step("About, metrics and source dialogs", async () => {
-    await page.click("#about");
-    assert.equal(await page.textContent("#about-title"), "About Cognitevo");
-    await page.click('#about-dialog button[aria-label="Close"]');
-    await page.waitForSelector("#about-dialog", { state: "hidden" });
-    for (const { slug } of papers) {
-      await page.click(`#paper-${slug} [data-metrics]`);
-      assert.equal(await page.textContent("#about-title"), "Research metrics");
-      assert(await page.locator("#about-dialog .session-facts").isVisible());
-      // The dialog fades in, and Playwright counts opacity 0 as visible.
-      await page.waitForFunction(
-        () => getComputedStyle(document.querySelector("#about-dialog")!).opacity === "1",
+  await step("About pages, metrics and source dialogs", async () => {
+    // About is a view of the page that the router renders one page at a time, without loading a document.
+    await page.evaluate(() => ((window as unknown as { kept: number }).kept = 1));
+    const view = page.locator("#about");
+    const tocNames = await page
+      .locator(".site-nav a[data-about]")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("data-about")!));
+    for (const name of tocNames) {
+      const link = page.locator(`.site-nav a[data-about="${name}"]`);
+      await link.click();
+      await page.waitForURL((url) => url.searchParams.get("about") === name);
+      await view.locator(`#about-page-${name}`).waitFor({ state: "visible" });
+      assert.equal(await view.locator(".about-page").count(), 1, "one page at a time");
+      assert.equal(await link.getAttribute("aria-current"), "page");
+      // The hero stays without the search and shows the page's title and subtitle.
+      assert(await page.locator("#papers").isHidden());
+      assert(await page.locator("#finder").isHidden());
+      assert.equal(await page.textContent(".intro h1"), await link.textContent());
+      assert.equal(
+        await page.textContent(".intro .eyebrow"),
+        await view.locator(".about-subtitle").textContent(),
       );
+      assert.equal(await page.evaluate(() => window.scrollY), 0, "a new page starts at the top");
+    }
+    await page.screenshot({ path: output + "/about.png" });
+    // Back and Forward walk the pages; the page itself was never reloaded.
+    await page.goBack();
+    await page.waitForURL((url) => url.searchParams.get("about") === tocNames.at(-2));
+    await view.locator(`#about-page-${tocNames.at(-2)}`).waitFor({ state: "visible" });
+    await page.goForward();
+    await view.locator(`#about-page-${tocNames.at(-1)}`).waitFor({ state: "visible" });
+    assert.equal(await page.evaluate(() => (window as unknown as { kept?: number }).kept), 1);
+    // Previous and Next follow the contents.
+    await view.locator('.about-pager a[rel="prev"]').click();
+    await view.locator(`#about-page-${tocNames.at(-2)}`).waitFor({ state: "visible" });
+    await page.locator('.site-nav a[href="#papers"]').click();
+    await page.waitForURL((url) => !url.searchParams.has("about"));
+    await page.locator("#papers").waitFor({ state: "visible" });
+    assert.equal(await page.textContent(".intro h1"), "Public Papers");
+    assert(await page.locator("#finder").isVisible());
+    assert(await view.isHidden());
+    for (const { slug } of papers) {
+      await page.click(`#paper-${slug} a.average`);
+      await page.waitForURL((url) => url.searchParams.get("about") === "numbers");
+      assert(await page.locator("#about .session-facts").isVisible());
       await page.screenshot({ path: output + "/metrics.png" });
-      await page.keyboard.press("Escape");
-      await page.waitForSelector("#about-dialog", { state: "hidden" });
+      await page.goBack();
+      await page.locator("#papers").waitFor({ state: "visible" });
       const sources = page.locator("#sources-" + slug);
       await page.click(`#paper-${slug} button.sources-link`);
       await sources.waitFor();
@@ -411,139 +443,103 @@ try {
     await page.locator(`#explain-${first!.slug}`).waitFor({ state: "visible" });
     await page.keyboard.press("Escape");
     await page.waitForURL((url) => !url.searchParams.has("paper"));
-    // The invitation in the hero opens About at its terms, with the address and the contents naming that section.
-    await page.locator(".involve a[data-section]").click();
-    await page.waitForURL((url) => url.searchParams.get("about") === "involved");
-    await page.locator("#about-dialog").waitFor({ state: "visible" });
-    const involved = await page.evaluate(() => ({
-      top:
-        document.getElementById("about-involved")!.getBoundingClientRect().top -
-        document.getElementById("about-dialog")!.getBoundingClientRect().top,
-      marked: document
-        .querySelector('#about-dialog [aria-current="location"]')
-        ?.getAttribute("data-about-section"),
-    }));
-    assert.ok(involved.top < 200, "the invitation opens About at its terms");
-    assert.equal(involved.marked, "involved");
-    await page.keyboard.press("Escape");
+    // The dialog fades out for 0.2 s, and the next steps take less.
+    await page.locator(`#explain-${first!.slug}`).waitFor({ state: "hidden" });
+    // A card in the hero opens its terms in About, with the address naming the section and the masthead the page.
+    await page.locator('.involve a[data-about="research"]').click();
+    await page.waitForURL((url) => url.searchParams.get("about") === "research");
+    await page.locator("#about-page-involved").waitFor({ state: "visible" });
+    assert.equal(
+      await page.locator(".site-nav [aria-current]").getAttribute("data-about"),
+      "involved",
+    );
+    await page.goBack();
     await page.waitForURL((url) => !url.searchParams.has("about"));
+    await page.locator("#papers").waitFor({ state: "visible" });
     // A call to action on a card's illustration opens its process, not the explanation. The process links to the full
-    // terms in About, which lie over it until they are closed.
+    // terms on the About page that holds them; Back returns to the process.
     await page.locator(`#paper-${first!.slug} .wanted[data-wanted=champion]`).click();
     const claim = page.locator(`#claim-${first!.slug}`);
     await claim.waitFor({ state: "visible" });
     await page.waitForURL((url) => url.searchParams.get("claim") === first!.slug);
     assert.equal(await page.locator(`#explain-${first!.slug}`).isVisible(), false);
-    await claim.locator('a[data-section="champions"]').click();
+    await claim.locator('a[data-about="champions"]').click();
     await page.waitForURL((url) => url.searchParams.get("about") === "champions");
-    await page.locator("#about-dialog").waitFor({ state: "visible" });
-    assert.equal(await claim.isVisible(), true, "the terms lie over the process");
-    await page.keyboard.press("Escape");
+    await page.locator("#about-page-involved").waitFor({ state: "visible" });
+    await claim.waitFor({ state: "hidden" });
+    const top = () =>
+      page.evaluate(
+        (id) => document.getElementById(id)!.getBoundingClientRect().top,
+        "about-champions",
+      );
+    assert.ok(Math.abs(await top()) < 200, "the terms link opens About at its section");
+    await page.goBack();
     await page.waitForURL((url) => url.searchParams.get("claim") === first!.slug);
+    await claim.waitFor({ state: "visible" });
     await page.keyboard.press("Escape");
     await page.waitForURL((url) => !url.searchParams.has("claim"));
-    // About, its sections, its metrics and the problem origins have addresses of their own.
+    // About pages, their sections, the metrics and the problem origins have addresses of their own; the earlier
+    // About dialog's addresses still lead to the same text.
     await page.goto(base + "?about=metrics");
-    await page.locator("#about-dialog[data-view=metrics]").waitFor({ state: "visible" });
-    await page.goto(base + "?about=applications");
-    const about = page.locator("#about-dialog");
-    await about.waitFor({ state: "visible" });
-    const offset = () =>
-      page.evaluate(
-        (id) =>
-          document.getElementById(id)!.getBoundingClientRect().top -
-          document.getElementById("about-dialog")!.getBoundingClientRect().top,
-        "about-applications",
+    await page.locator("#about .session-facts").waitFor({ state: "visible" });
+    await page.goto(base + "?about");
+    await page.locator("#about-page-vision").waitFor({ state: "visible" });
+    // A section in the middle of its page; the last one cannot rise further than the end of the page allows.
+    await page.goto(base + "?about=humanity");
+    await page.locator("#about-page-motivation").waitFor({ state: "visible" });
+    assert.ok(
+      Math.abs(
+        await page.evaluate(
+          () => document.getElementById("about-humanity")!.getBoundingClientRect().top,
+        ),
+      ) < 200,
+      "the deep link jumps to its section",
+    );
+    // The contents beside a page list its headings. An entry jumps to its section, names it in the address and is
+    // marked; scrolling from the top to the end marks every entry once, in order, and the last one at the end.
+    await page.goto(base + "?about=motivation");
+    const contents = page.locator("#about-page-motivation .about-contents");
+    await contents.waitFor({ state: "visible" });
+    const sections = await contents
+      .locator("a[data-section]")
+      .evaluateAll((links) => links.map((a) => a.getAttribute("data-section")!));
+    const marked = () =>
+      contents
+        .locator("[aria-current]")
+        .evaluateAll((links) => links.map((a) => a.getAttribute("data-section")));
+    for (const target of [sections[2]!, sections[0]!, sections.at(-1)!]) {
+      await contents.locator(`a[data-section="${target}"]`).click();
+      await page.waitForURL((url) => url.searchParams.get("about") === target);
+      // The last section is short, so the jump may end at the bottom of the page with its heading lower.
+      const [top, atEnd] = await page.evaluate(
+        (id) => [
+          document.getElementById(id)!.getBoundingClientRect().top,
+          innerHeight + scrollY >= document.documentElement.scrollHeight - 1,
+        ],
+        "about-" + target,
       );
-    assert.ok((await offset()) < 200, "the deep link jumps to its section");
-    // The contents jump inside the dialog, name the section in the address and mark the clicked entry, also after
-    // the reader has scrolled; a smooth jump once left the preceding entry marked.
+      assert.ok(Math.abs(top as number) < 200 || atEnd, `the contents jump to ${target}: ${top}`);
+      assert.deepEqual(await marked(), [target]);
+    }
     if ((await page.viewportSize())!.width > 900) {
-      const current = () =>
-        page.evaluate(() =>
-          document
-            .querySelector('#about-dialog [aria-current="location"]')
-            ?.getAttribute("data-about-section"),
-        );
-      for (const [scroll, target] of [
-        [500, "transfer"],
-        [-900, "applications"],
-        [0, "challenge"],
-        [0, "cognition"],
-      ] as const) {
-        await about.evaluate((el, d) => el.scrollBy(0, d), scroll);
-        await page.waitForTimeout(150);
-        await about.locator(`a[data-about-section="${target}"]`).click();
-        await page.waitForURL((url) => url.searchParams.get("about") === target);
-        // Wait until the smooth scroll has settled.
-        let last = -1;
-        for (let top = await about.evaluate((el) => el.scrollTop); top !== last;) {
-          last = top;
-          await page.waitForTimeout(150);
-          top = await about.evaluate((el) => el.scrollTop);
-        }
-        assert.equal(await current(), target, `the contents mark ${target}`);
-      }
-      // Scrolling from the top to the end marks every entry once, in order, and the last one at the end; the last
-      // sections are too short to reach the marking line on their own.
-      await about.evaluate((el) => el.scrollTo(0, 0));
-      const box = (await about.boundingBox())!;
-      await page.mouse.move(box.x + box.width / 3, box.y + box.height / 2);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.mouse.move(400, 500);
       const seen: string[] = [];
       for (let atEnd = false; !atEnd;) {
-        await page.mouse.wheel(0, 80);
+        await page.mouse.wheel(0, 60);
         await page.waitForTimeout(40);
-        const mark = (await current())!;
-        if (seen.at(-1) !== mark) seen.push(mark);
-        atEnd = await about.evaluate((el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 1);
+        const [mark] = await marked();
+        if (mark && seen.at(-1) !== mark) seen.push(mark);
+        atEnd = await page.evaluate(
+          () => innerHeight + scrollY >= document.documentElement.scrollHeight - 1,
+        );
       }
       await page.waitForTimeout(100);
-      if (seen.at(-1) !== (await current())) seen.push((await current())!);
-      const order = await about
-        .locator("a[data-about-section]")
-        .evaluateAll((links) => links.map((a) => a.getAttribute("data-about-section")));
-      assert.deepEqual(seen, order, "scrolling marks every contents entry in order");
+      const [last] = await marked();
+      if (last && seen.at(-1) !== last) seen.push(last);
+      assert.deepEqual(seen, sections, "scrolling marks every contents entry in order");
     }
-    // A reference to another paper opens that paper's explanation over this one; closing it returns here.
-    await page.goto(base + "?paper=binary-probes&step=1");
-    const binary = page.locator("#explain-binary-probes");
-    await binary.waitFor({ state: "visible" });
-    await binary.locator('p a[data-dialog="explain-singer-c59"]').click();
-    await page.waitForURL((url) => url.searchParams.get("paper") === "singer-c59");
-    await page.locator("#explain-singer-c59").waitFor({ state: "visible" });
-    const open = () =>
-      page.evaluate(() => [...document.querySelectorAll("dialog[open]")].map((d) => d.id).sort());
-    assert.deepEqual(await open(), ["explain-binary-probes", "explain-singer-c59"]);
-    await page.keyboard.press("Escape");
-    await page.waitForURL((url) => url.searchParams.get("paper") === "binary-probes");
-    await page.locator("#explain-singer-c59").waitFor({ state: "hidden" });
-    assert.deepEqual(await open(), ["explain-binary-probes"]);
-    await page.keyboard.press("Escape");
-    await page.waitForURL((url) => !url.searchParams.has("paper"));
-    await page.goto(base + "?about=applications");
-    await about.waitFor({ state: "visible" });
-    // An application opens the last step of its paper's explanation over About. Closing it, or Back, returns to
-    // About at the same place.
-    const application = about.locator(".about-applications a[data-dialog]").first();
-    for (const leave of ["Escape", "Back"]) {
-      await application.scrollIntoViewIfNeeded();
-      const before = page.url();
-      const at = await about.evaluate((el) => el.scrollTop);
-      await application.click();
-      await page.waitForURL((url) => url.searchParams.has("paper") && url.searchParams.has("step"));
-      await page.locator("dialog.explain-dialog[open]").waitFor({ state: "visible" });
-      assert(await about.evaluate((el: HTMLDialogElement) => el.open), "About stays open below");
-      if (leave === "Escape") await page.keyboard.press("Escape");
-      else await page.goBack();
-      await page.waitForURL(before);
-      await page.locator("dialog.explain-dialog[open]").waitFor({ state: "detached" });
-      assert(await about.isVisible());
-      // Focus returns to the link, which may nudge the scroll by a pixel or two; a jump would move far more.
-      const now = await about.evaluate((el) => el.scrollTop);
-      assert.ok(Math.abs(now - at) < 12, `About kept its place: ${at} → ${now}`);
-    }
-    await page.keyboard.press("Escape");
-    await page.waitForURL((url) => !url.searchParams.has("about"));
+    await page.goto(base);
     await page.goto(base + `?sources=${first!.slug}`);
     await page.locator(`#sources-${first!.slug}`).waitFor({ state: "visible" });
     await page.keyboard.press("Escape");
@@ -593,8 +589,26 @@ try {
     await tab.goto(base);
     assert.equal(await tab.locator("li.paper .title-link").count(), papers.length);
     assert(await tab.locator("#finder").isHidden());
-    await tab.getByRole("link", { name: "About Cognitevo" }).click();
-    assert(await tab.locator("#about-dialog").isVisible());
+    // Without the script every About page shows in turn, and the directory steps aside.
+    await tab.locator('.site-nav a[data-about="vision"]').click();
+    assert(await tab.locator("#about-page-vision").isVisible());
+    assert(await tab.locator("#about-numbers").isVisible());
+    assert(await tab.locator("#about-page-vision .about-title").isVisible());
+    assert(await tab.locator("#papers").isHidden());
+    await tab.locator('.site-nav a[data-about="motivation"]').click();
+    // The contents link scrolls, smoothly, to its page, which keeps a margin for the masthead above it. Without the
+    // script waitForFunction does not run, so the check reads the position until the scroll has settled.
+    const whyTop = () =>
+      tab.evaluate(
+        () => document.getElementById("about-page-motivation")!.getBoundingClientRect().top,
+      );
+    let top = await whyTop();
+    for (let last = NaN; top !== last; top = await whyTop()) {
+      last = top;
+      await tab.waitForTimeout(150);
+    }
+    assert.ok(top >= 0 && top < 160, `a contents link scrolls to its page: ${top}`);
+    await tab.goto(base);
     for (const { slug } of papers) {
       await tab.click(`#paper-${slug} a.sources-link`);
       assert(await tab.locator("#sources-" + slug).isVisible());

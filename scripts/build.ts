@@ -14,11 +14,11 @@ import papers from "../src/papers.json";
 import { bundle, componentStyles, notices } from "./bundle.ts";
 import { heroMotion, illustrations } from "./art.ts";
 import { session, averageBadge, formatTime } from "./session.ts";
-import { aboutDialog } from "./about.ts";
-import { explainFigures } from "./explain-art.ts";
-import { explainDialog, explanationQuestion } from "./explainers.ts";
+import { aboutLinks, aboutPages, aboutView } from "./about.ts";
+import { explainDialog } from "./explainers.ts";
 import { citations, originFor, problemPanel, referenceKeywords, sourceDialog } from "./origins.ts";
-import { prospect, prospectFile } from "./prospect.ts";
+import { plain, withMath } from "./math.ts";
+import { prospectFile, readProspect, stepFigures } from "./prospect.ts";
 import { esc, icon, mailto, shortDate } from "./markup.ts";
 import { wantedDialogs, wantedLinks } from "./wanted.ts";
 import origins from "../src/origins.json";
@@ -34,7 +34,9 @@ if (report.exitCode !== 0) throw new Error("Paper verification failed");
 mkdirSync("docs/assets", { recursive: true });
 cpSync("assets", "docs/assets", { recursive: true });
 const golden = illustrations();
-const figures = explainFigures();
+// Each paper's prospect, from its extracted archive, supplies the card's text and the illustrated explanation.
+const prospects = papers.map((p) => readProspect(p.slug));
+const figures = stepFigures(prospects);
 const [initial, main] = await Promise.all([bundle("src/theme-init.ts"), bundle("src/main.ts")]);
 
 const catalog = papers.map((p) => {
@@ -48,12 +50,30 @@ const catalog = papers.map((p) => {
     );
   if (!isDomain(p.domain) || !revisionsValid || !existsSync("docs/assets/" + p.slug + ".svg"))
     throw new Error("Invalid domain, revisions or missing art for " + p.slug);
-  // The badge above the title asks the question of the plain-language explanation.
-  const goal = explanationQuestion(p.slug);
+  // The badge above the title names the subfield; the explanation asks the guide's question.
+  const prospect = prospects.find((x) => x.slug === p.slug)!;
+  const goal = prospect.question;
   return {
     ...p,
     goal,
-    keywords: [p.keywords, goal, p.problem, referenceKeywords(originFor(p.slug))].join(" "),
+    problem: prospect.problem.statement,
+    context: prospect.context,
+    subfield: prospect.subfield,
+    applicationsLead: prospect.applicationsLead,
+    applications: prospect.applications,
+    summary: prospect.answer,
+    prospect,
+    keywords: [
+      p.keywords,
+      goal,
+      prospect.subfield,
+      prospect.context,
+      ...prospect.applications.map((a) => a.field),
+      prospect.problem.statement,
+      referenceKeywords(originFor(p.slug)),
+    ]
+      .map(plain)
+      .join(" "),
     problemType: originFor(p.slug).originType,
     label: domains[p.domain],
     html: root + "/" + p.html,
@@ -61,7 +81,7 @@ const catalog = papers.map((p) => {
     zip: root + ".zip",
     citation: root + "/" + p.citation,
     supplement: root + "/supplement/README.md",
-    prospect: root + "/" + prospectFile,
+    prospectPath: root + "/" + prospectFile,
   };
 });
 const brand = `<a href="./index.html" class="brand" aria-label="Cognitevo home"><img width="52" height="41" src="assets/cognitevo-logo.svg" alt="">Cognitevo</a>`;
@@ -79,8 +99,7 @@ function paperStats(p: (typeof catalog)[number]) {
   if (p.sessionId !== session.id) return "";
   const label = `Average research time per paper, ${formatTime(session.meanSeconds)}`;
   const value = `${icon("Clock")}${averageBadge(session.meanSeconds)} avg.`;
-  return `<button type="button" class="average js-only" data-dialog="about-dialog" data-metrics
- title="${label}" aria-label="${label}. View metrics" aria-haspopup="dialog" aria-controls="about-dialog">${value}</button><span class="average no-js" title="${label}">${value}</span>`;
+  return `<a class="average" href="#about-numbers" data-about="numbers" title="${label}" aria-label="${label}. View metrics">${value}</a>`;
 }
 
 // The defuss-shadcn share popover. The link opens the card in the directory, whose page carries the preview tags that
@@ -189,12 +208,17 @@ function card(p: (typeof catalog)[number]) {
     <div class="card-body">
       <div class="card-main">
       <div class="meta"><span class="subject">${icon("Exclamation")}${esc(p.label)}</span><span class="edition"><span class="revision">Rev. ${p.revisions.length}</span><time datetime="${p.date}">${shortDate(p.date)}</time></span>${paperStats(p)}</div>
-      <span class="badge goal">${esc(p.goal)}</span>
+      <span class="badge goal">${esc(p.subfield)}</span>
       <h2 class="card-title" id="title-${p.slug}">${displayTitle}</h2>
       <a class="title-link" href="${p.html}" aria-labelledby="title-${p.slug}" data-dialog="explain-${p.slug}"></a>
+      <h3 class="context-head">${icon("Info")}Context:</h3>
+      <p class="card-context">${withMath(p.context)}</p>
       ${problemPanel(p.slug, p.problem)}
       <h3 class="solution">${icon("CircleCheck")}Proven answer:</h3>
-      <p class="card-description">${esc(p.summary)}</p>
+      <p class="card-description">${withMath(p.summary)}</p>
+      <h3 class="applications-head">${icon("Lightbulb")}Possible real-world applications:</h3>
+      <p class="applications-lead">${withMath(p.applicationsLead)}</p>
+      <ul class="card-applications">${p.applications.map((a) => `<li><strong>${esc(a.field)}:</strong> ${withMath(a.text)}</li>`).join("")}</ul>
       </div>
       <div class="card-end">
       ${revisionHistory(p.revisions)}
@@ -205,16 +229,43 @@ function card(p: (typeof catalog)[number]) {
 }
 
 const paperLicense = "https://creativecommons.org/licenses/by/4.0/";
-// The hero card invites mathematicians to review, champion or propose research. About states the full terms.
-const involve = `<aside class="involve" aria-labelledby="involve-title">
-          <h2 id="involve-title">Get involved</h2>
-          <ul>
-            <li><strong>Review a paper.</strong> I welcome feedback from the math community and, if you wish, publish your review here.</li>
-            <li><strong>Champion a preprint.</strong> Verify it, write a professional review of two or more pages, and publish it as primary author with my written consent; I stay second author.</li>
-            <li><strong>Research with FMR.</strong> We work on a topic in your field using FMR. You will be the primary author.</li>
+// Three cards under the title invite mathematicians to propose research, champion a preprint or review a paper, in
+// the order the user set. Each card is a link to its terms in About, through its title, which covers the card; its
+// email link, whose subject names the request, lies above that cover in the top right corner.
+const involvement = [
+  {
+    icon: "Flask",
+    title: "Research with FMR",
+    text: "We work on a topic in your field using FMR. You will be the primary author, with me as second author.",
+    section: "research",
+  },
+  {
+    icon: "Medal",
+    title: "Champion a preprint",
+    text: "<strong>Become the second author.</strong> You can champion a preprint by verifying it and writing a professional review of two or more pages.",
+    section: "champions",
+  },
+  {
+    icon: "PenPage",
+    title: "Review a paper",
+    text: "I welcome feedback from the math community and, if you wish, publish your review here and leave a mark with your name.",
+    section: "feedback",
+  },
+] as const;
+const involve = `<aside class="involve" aria-label="Get involved">
+          <ul class="involve-cards">
+            ${involvement
+              .map(
+                (w) => `<li class="involve-card">
+              <h2><span class="involve-icon">${icon(w.icon)}</span><a class="involve-link" href="#about-${w.section}" data-about="${w.section}">${w.title}</a></h2>
+              <a class="involve-mail" href="${mailto(w.title)}">Email me</a>
+              <p>${w.text}</p>
+            </li>`,
+              )
+              .join("\n            ")}
           </ul>
-          <p class="involve-foot"><a href="${mailto("Get involved")}">Email me</a><a href="#about-involved" data-dialog="about-dialog" data-section="involved">Details</a></p>
         </aside>`;
+const about = aboutPages();
 const host = "cognitevo.aron-homberg.de";
 const site = `https://${host}/`;
 const framework = "Formal Metaframework for Reasoning (FMR)";
@@ -264,7 +315,7 @@ const jsonLD = JSON.stringify({
         datePublished: p.date,
         url: p.html,
         about: p.label,
-        description: p.summary,
+        description: plain(p.summary),
         creativeWorkStatus: "Preprint",
         version: p.revisions.length,
         license: paperLicense,
@@ -308,13 +359,12 @@ const html = `<!doctype html>
   <header class="masthead">
     <div class="wrap bar">
       ${brand}
-      <nav aria-label="Main">
+      <nav class="site-nav" aria-label="Main">
         <a class="selected" href="#papers" aria-current="page">Papers</a>
-        <button id="about" type="button" class="js-only" aria-haspopup="dialog" aria-controls="about-dialog" aria-label="About Cognitevo">About<span class="more"> Cognitevo</span></button>
-        <a href="#about-dialog" class="no-js" aria-label="About Cognitevo">About<span class="more"> Cognitevo</span></a>
-        <span class="separator js-only" aria-hidden="true"></span>
-        <button type="button" class="btn square js-only" id="theme" data-variant="ghost" data-size="icon" aria-label="Use dark theme" title="Use dark theme">${icon("Moon", "moon")}${icon("Sun", "sun")}</button>
+        ${aboutLinks(about)}
       </nav>
+      <span class="separator js-only" aria-hidden="true"></span>
+      <button type="button" class="btn square js-only" id="theme" data-variant="ghost" data-size="icon" aria-label="Use dark theme" title="Use dark theme">${icon("Moon", "moon")}${icon("Sun", "sun")}</button>
     </div>
   </header>
   <main>
@@ -327,7 +377,7 @@ const html = `<!doctype html>
         <h1>Public Papers</h1>
         <form id="finder" role="search" class="js-only">
           ${icon("Search")}
-          <input class="input" type="search" id="query" name="q" placeholder="Search papers…" aria-label="Search papers" aria-controls="catalog" autocomplete="off" spellcheck="false" maxlength="${queryLimit}" enterkeyhint="search">
+          <input class="input" type="search" id="query" name="q" placeholder="Search papers" aria-label="Search papers" aria-controls="catalog" autocomplete="off" spellcheck="false" maxlength="${queryLimit}" enterkeyhint="search">
           <kbd id="shortcut" aria-hidden="true" class="kbd">/</kbd>
           <button type="button" id="clear" hidden aria-label="Clear search">${icon("X")}</button>
         </form>
@@ -361,11 +411,12 @@ const html = `<!doctype html>
         <button type="button" class="btn" id="reset-empty">Show all papers</button>
       </div>
     </section>
+    ${aboutView(about)}
   </main>
-  ${aboutDialog(catalog)}
+
   ${catalog.map((p) => sourceDialog(p.slug, p.domain)).join("\n")}
   ${catalog.map(wantedDialogs).join("\n")}
-  ${catalog.map((p) => explainDialog(p, catalog, actions(p, "share-explain-" + p.slug), figures)).join("\n")}
+  ${catalog.map((p) => explainDialog(p, actions(p, "share-explain-" + p.slug), figures)).join("\n")}
   <footer class="wrap bar">
     <span>© ${Math.max(...catalog.map((p) => Number(p.date.slice(0, 4))))} Aron Homberg · Papers licensed under <a href="${paperLicense}" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a></span>
     <nav aria-label="Footer"><a href="citations.bib" download>Export BibTeX</a><a href="#top">Back to top</a></nav>
@@ -416,7 +467,24 @@ out("style.css", componentStyles() + "\n" + read("src/style.css"));
 out("directory.js", main + "\n");
 out("assets/defuss-LICENSES.txt", notices());
 out("problem-origins.json", JSON.stringify(origins, null, 2) + "\n");
-out("papers.json", JSON.stringify(catalog, null, 2) + "\n");
+// The prospect itself stays in the archive; the catalog names its path.
+out(
+  "papers.json",
+  JSON.stringify(
+    // Machine-readable text carries the math as plain characters, not TeX.
+    catalog.map((p) => ({
+      ...p,
+      prospect: undefined,
+      problem: plain(p.problem),
+      context: plain(p.context),
+      summary: plain(p.summary),
+      applicationsLead: plain(p.applicationsLead),
+      applications: p.applications.map((a) => ({ ...a, text: plain(a.text) })),
+    })),
+    null,
+    2,
+  ) + "\n",
+);
 out(
   "session.json",
   JSON.stringify(
@@ -434,26 +502,13 @@ out(
   ) + "\n",
 );
 out("citations.bib", catalog.map((p) => read("docs/" + p.citation).trim()).join("\n\n") + "\n");
-// Each paper's card, explanation and sources as Markdown, beside the extracted preprint.
-for (const p of catalog)
-  out(
-    p.prospect,
-    prospect(p, {
-      site,
-      license: { id: "CC-BY-4.0", url: paperLicense },
-      keywords: papers.find((raw) => raw.slug === p.slug)!.keywords,
-      research: p.sessionId === session.id ? formatTime(session.meanSeconds) : undefined,
-      papers: catalog,
-      figures,
-    }),
-  );
 out(
   "llms.txt",
   "# FMR Public Papers\n\n" +
     catalog
       .map(
         (p) =>
-          `- [${p.title}](${p.html}) — ${p.author}, ${p.date} (preprint, rev. ${p.revisions.length}). ${p.problem} ${p.summary} [PDF](${p.pdf}) · [ZIP](${p.zip}) · [BibTeX](${p.citation}) · [Markdown overview](${p.prospect})`,
+          `- [${p.title}](${p.html}): ${p.author}, ${p.date} (preprint, rev. ${p.revisions.length}). ${plain(p.problem)} ${plain(p.summary)} [PDF](${p.pdf}) · [ZIP](${p.zip}) · [BibTeX](${p.citation}) · [Markdown guide](${p.prospectPath})`,
       )
       .join("\n") +
     `\n\n[Research metrics](session.json) · ${formatTime(session.meanSeconds)} average research time per paper. [Problem statements and references](problem-origins.json)\n\nThe papers are licensed under [CC BY 4.0](${paperLicense}).\n`,

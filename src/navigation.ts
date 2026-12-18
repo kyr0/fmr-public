@@ -1,7 +1,7 @@
 import { createRouter, type PreparedView } from "defuss-dom-router";
 import { filterUrl, readFilters, type Filters } from "./catalog.ts";
 
-type Prepare = (state: Filters, signal: AbortSignal) => Promise<PreparedView>;
+type Prepare = (state: Filters, signal: AbortSignal, search: string) => Promise<PreparedView>;
 type Sync = (search: string) => void;
 
 // Opening the Pages build from disk has no HTTP origin or History API routing.
@@ -16,7 +16,7 @@ export function createNavigation(prepare: Prepare, sync: Sync = () => {}) {
     const request = new AbortController();
     fileRequest = request;
     try {
-      const view = await prepare(state, request.signal);
+      const view = await prepare(state, request.signal, location.search);
       if (!request.signal.aborted) {
         await view.commit();
         sync(location.search);
@@ -39,7 +39,7 @@ export function createNavigation(prepare: Prepare, sync: Sync = () => {}) {
           scroll: "manual",
           prepare: async ({ to, signal }) => {
             state = readFilters(to.search);
-            const view = await prepare(state, signal);
+            const view = await prepare(state, signal, to.search);
             return {
               async commit() {
                 await view.commit();

@@ -1,229 +1,170 @@
-import { explanation, type Block } from "./explainers.ts";
-import {
-  dateText,
-  originFor,
-  problemCredit,
-  referenceVerb,
-  source,
-  type Source,
-} from "./origins.ts";
+import { createHash } from "node:crypto";
+import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { posix } from "node:path";
-import { shortDate } from "./markup.ts";
-import { wantedFor } from "./wanted.ts";
+import { esc } from "./markup.ts";
+import { withMath } from "./math.ts";
 
-// VERIFIED: (tests/static.test.ts parses each frontmatter against the catalog, the origins and the explanations and
-// resolves every relative link; scripts/check-release.ts fetches each prospect from the served site.)
-// A paper's prospect: everything its card, its explanation and its sources dialog show, as Markdown with YAML
-// frontmatter. The frontmatter holds the metadata in fields a program can read; the body holds the same text the
-// page renders, so a reader without the page, or a language model, gets the whole card. The build writes it next to
-// the extracted preprint, which it does not belong to: the sealed archive stays as published.
+// VERIFIED: (tests/static.test.ts compares the cards, the explanations and About with each prospect and the derived
+// figures with the archived drawings; scripts/check-browser.ts steps through every explanation.)
+// A paper's prospect is its plain-language guide, written and reviewed with the paper and sealed in its archive as
+// prospect.md (schema fmr-paper-prospect/2). The site takes the card's question, problem and answer, the illustrated
+// steps and the examples of use from it, so the page and the guide cannot disagree.
 
-export interface ProspectPaper {
+export interface Prospect {
   slug: string;
-  title: string;
-  author: string;
-  domain: string;
-  label: string;
-  date: string;
-  summary: string;
-  problem: string;
-  goal: string;
-  revisions: { date: string; fmrVersion: string; note: string }[];
-  lookingFor: string[];
-  html: string;
-  pdf: string;
-  zip: string;
-  citation: string;
+  question: string;
+  // What the title's terms mean, for a reader without the field's background.
+  context: string;
+  // The paper's branch of its field, shown in the card's badge.
+  subfield: string;
+  // Possible real-world applications: one sentence on their general use, then one sentence each, led by the field.
+  applicationsLead: string;
+  applications: { field: string; text: string }[];
+  answer: string;
+  problem: { heading: string; statement: string; intro: string };
+  steps: { title: string; paragraphs: string[]; figure: string; alt: string; caption: string }[];
 }
-export interface ProspectContext {
-  site: string;
-  license: { id: string; url: string };
-  keywords: string;
-  // The average research time per paper, as the card shows it.
-  research?: string;
-  papers: { slug: string; title: string }[];
-  figures: Record<string, { src: string }>;
-}
-
 export const prospectFile = "prospect.md";
+const schema = "fmr-paper-prospect/2";
+const folder = (slug: string) => `papers/${slug}`;
 
-// Links inside the body are relative to the paper's folder, so they work on the site and in the repository alike.
-function relative(slug: string, path: string) {
-  return posix.relative("papers/" + slug, path);
+// The body under a level-two heading, up to the next one.
+function section(lines: string[], heading: string) {
+  const start = lines.indexOf("## " + heading);
+  if (start < 0) throw new Error(`Missing section "${heading}"`);
+  const end = lines.findIndex((line, i) => i > start && line.startsWith("## "));
+  return lines.slice(start + 1, end < 0 ? undefined : end).join("\n");
+}
+// Level-three headings with their paragraphs, which blank lines separate.
+function subsections(text: string) {
+  return text
+    .split(/^### /m)
+    .slice(1)
+    .map((chunk) => {
+      const [title = "", ...rest] = chunk.split("\n");
+      const paragraphs = rest
+        .join("\n")
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+      return { title: title.trim(), paragraphs };
+    });
 }
 
-// **text** stays strong; {paper:<slug>} names another paper and links to its prospect.
-function text(value: string, ctx: ProspectContext) {
-  return value.replace(/\{paper:([a-z0-9-]+)\}/g, (_, slug: string) => {
-    const other = ctx.papers.find((p) => p.slug === slug);
-    if (!other) throw new Error("Unknown paper in explanation: " + slug);
-    return `[“${other.title}”](../${slug}/${prospectFile})`;
+export function readProspect(slug: string): Prospect {
+  const text = readFileSync(`docs/${folder(slug)}/${prospectFile}`, "utf8");
+  const parts = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  if (!parts) throw new Error("Prospect without frontmatter: " + slug);
+  const front = Bun.YAML.parse(parts[1]!) as {
+    schema: string;
+    slug: string;
+    question: string;
+    context: string;
+    subfield: string;
+    applications_lead: string;
+    applications: { field: string; text: string }[];
+    answer: string;
+    problem: { heading: string; statement: string; intro: string };
+    illustrations: { step: number; path: string; sha256: string }[];
+  };
+  if (front.schema !== schema || front.slug !== slug)
+    throw new Error(`Prospect of ${slug} is not ${schema} for that paper`);
+  if (!front.context?.trim() || !front.subfield?.trim())
+    throw new Error(`Prospect of ${slug} has no context or subfield`);
+  if (
+    !front.applications_lead?.trim() ||
+    !front.applications?.length ||
+    front.applications.some((a) => !a.field || !a.text)
+  )
+    throw new Error(`Prospect of ${slug} has no applications`);
+  const lines = parts[2]!.split("\n");
+  const steps = subsections(section(lines, "Explained step by step")).map((s, i) => {
+    const title = s.title.match(/^(\d+)\. (.+)$/);
+    const image = s.paragraphs.find((p) => p.startsWith("!["))?.match(/^!\[(.*)\]\(([^)\s]+)\)$/);
+    // The caption starts with its bold figure label: **Figure 3.** Text.
+    const caption = s.paragraphs.find((p) => /^\*\*Figure \d+\.\*\* /.test(p));
+    const drawing = front.illustrations[i];
+    if (
+      !title ||
+      Number(title[1]) !== i + 1 ||
+      !image ||
+      !caption?.startsWith(`**Figure ${i + 1}.** `) ||
+      drawing?.path !== image[2]
+    )
+      throw new Error(
+        `Step ${i + 1} of ${slug} needs a number, a drawing listed in order and a caption`,
+      );
+    return {
+      title: title[2]!,
+      paragraphs: s.paragraphs.filter((p) => p !== image[0] && p !== caption),
+      figure: image[2]!,
+      alt: image[1]!,
+      caption: caption.replace(/^\*\*(Figure \d+\.)\*\*/, "$1"),
+    };
   });
-}
-
-function block(b: Block, ctx: ProspectContext) {
-  if (typeof b === "string") return text(b, ctx);
-  if (Array.isArray(b)) return b.map((item) => "- " + text(item, ctx)).join("\n");
-  if ("result" in b) return "> " + text(b.result, ctx);
-  const row = (cells: string[]) =>
-    "| " + cells.map((c) => c.replaceAll("|", "\\|")).join(" | ") + " |";
-  const rule =
-    "| " + b.head.map((_, i) => (i === b.head.length - 1 ? "---:" : "---")).join(" | ") + " |";
-  return [row(b.head), rule, ...b.rows.map(row)].join("\n");
-}
-
-function reference(s: Source, ref: { role: string; description: string; locator?: string }) {
+  if (steps.length !== front.illustrations.length)
+    throw new Error(`Prospect of ${slug} lists drawings without steps`);
+  for (const d of front.illustrations) {
+    const hash = createHash("sha256").update(readFileSync(`docs/${folder(slug)}/${d.path}`));
+    if (hash.digest("hex") !== d.sha256) throw new Error(`Drawing ${d.path} of ${slug} changed`);
+  }
   return {
-    role: ref.role,
-    title: s.title,
-    authors: s.authors,
-    date: s.date,
-    date_type: s.dateType,
-    venue: s.venue,
-    locator: ref.locator ?? s.locator,
-    url: s.url,
-    ...(s.doi ? { doi: s.doi } : {}),
-    ...(s.doiStatus ? { doi_status: s.doiStatus } : {}),
-    ...(s.institution ? { institution: s.institution } : {}),
-    description: ref.description,
+    slug,
+    question: front.question,
+    context: front.context,
+    subfield: front.subfield,
+    applicationsLead: front.applications_lead,
+    applications: front.applications,
+    answer: front.answer,
+    problem: front.problem,
+    steps,
   };
 }
 
-export function prospect(p: ProspectPaper, ctx: ProspectContext) {
-  const o = originFor(p.slug);
-  const e = explanation(p.slug);
-  const credit = problemCredit(o);
-  const open = Boolean(o.primaryProblemSource);
-  const url = (path: string) => ctx.site + path;
-  const refs = o.references.map((ref) => ({
-    id: ref.source,
-    ...reference(source(ref.source), ref),
-  }));
-  const front = {
-    schema: "fmr-paper-prospect/1",
-    slug: p.slug,
-    title: p.title,
-    subtitle: o.subtitle,
-    author: p.author,
-    type: "preprint",
-    license: ctx.license.id,
-    domain: p.domain,
-    field: p.label,
-    date: p.date,
-    revision: p.revisions.length,
-    fmr_version_used: p.revisions[0]!.fmrVersion,
-    question: p.goal,
-    problem: {
-      heading: open ? "Open problem statement" : "Problem statement",
-      origin: o.originType,
-      statement: p.problem,
-      stated_by: credit.name,
-      ...(credit.institution ? { institution: credit.institution } : {}),
-      date: credit.date,
-      ...(credit.url ? { url: credit.url } : {}),
-    },
-    answer: p.summary,
-    looking_for: p.lookingFor,
-    ...(ctx.research ? { research_time: ctx.research } : {}),
-    revisions: p.revisions.map((r, i) => ({
-      revision: i + 1,
-      date: r.date,
-      fmr_version: r.fmrVersion,
-      note: r.note,
-    })),
-    links: {
-      explanation: url("?paper=" + p.slug),
-      sources: url("?sources=" + p.slug),
-      html: url(p.html),
-      pdf: url(p.pdf),
-      zip: url(p.zip),
-      bibtex: url(p.citation),
-      question_in_paper: url(o.files.questionInPaper),
-      ...Object.fromEntries(
-        p.lookingFor.map((kind) => {
-          const w = wantedFor(kind, p.slug);
-          return [w.dialog, url(`?${w.dialog}=${p.slug}`)];
-        }),
-      ),
-    },
-    keywords: ctx.keywords,
-    references: refs,
-  };
-  const meta = [
-    "Preprint",
-    p.label,
-    `Rev. ${p.revisions.length}`,
-    shortDate(p.date),
-    `FMR v${p.revisions[0]!.fmrVersion}`,
-    ...(ctx.research ? [`${ctx.research} average research time per paper`] : []),
-  ].join(" · ");
-  const when = dateText(credit.date, true);
-  const by = credit.url ? `[${credit.name}](${credit.url})` : credit.name;
-  const steps = e.steps.map((s, i) => {
-    const fig = ctx.figures[`${p.slug}/${i}`];
-    if (!fig) throw new Error(`Missing figure for step ${i + 1} of ${p.slug}`);
-    return [
-      `### ${i + 1}. ${s.title}`,
-      ...s.blocks.map((b) => block(b, ctx)),
-      `![${s.caption}](${relative(p.slug, fig.src)})`,
-      `*${s.caption}*`,
-    ].join("\n\n");
-  });
-  const sources = refs.map((r) =>
-    [
-      `- **${r.role}** · ${referenceVerb(r.date_type)} ${dateText(r.date)}  `,
-      `  [${r.title}](${r.url})  `,
-      `  ${new Intl.ListFormat("en", { type: "conjunction" }).format(r.authors)}  `,
-      `  ${r.venue} · ${r.locator}  `,
-      `  ${r.description}` +
-        (r.doi ? `  \n  DOI [${r.doi}](https://doi.org/${r.doi})` : "") +
-        (r.doi_status ? `  \n  ${r.doi_status.replace(/\.$/, "")}.` : ""),
-    ].join("\n"),
-  );
-  const body = [
-    `# ${p.title}`,
-    `*${meta}*`,
-    ...(p.lookingFor.length
-      ? [
-          p.lookingFor
-            .map((kind) => {
-              const w = wantedFor(kind, p.slug);
-              return `[${w.label}](${url(`?${w.dialog}=${p.slug}`)})`;
-            })
-            .join(" · "),
-        ]
-      : []),
-    `**${p.goal}**`,
-    `## ${front.problem.heading}`,
-    p.problem,
-    [by, credit.institution, when].filter(Boolean).join(" · "),
-    "## Proven answer",
-    p.summary,
-    "## Revision history",
-    p.revisions
-      .map((r, i) => `- **Rev. ${i + 1} · FMR v${r.fmrVersion}** · ${shortDate(r.date)}: ${r.note}`)
-      .join("\n"),
-    "## Explained step by step",
-    ...steps,
-    "## Problem origins",
-    `### ${o.title}`,
-    `#### ${open ? "Open problem" : "Optimization problem"}`,
-    o.sourceQuestion ?? o.question,
-    o.originNote,
-    "#### Result in this preprint",
-    `${o.answer} ${o.scope}`,
-    `[View the question in the paper (PDF)](${relative(p.slug, o.files.questionInPaper)})`,
-    `### ${open ? "Sources" : "Related work"}`,
-    sources.join("\n"),
-    `## License`,
-    `The paper is licensed under [${ctx.license.id}](${ctx.license.url}).`,
-  ];
-  // The frontmatter keeps the data as it is; the body follows the repository's prose style, with straight apostrophes
-  // and the calls to action in words without their emojis. Notation with Greek letters, such as Θᵣ(n¹ᐟ³), is set as
-  // code, which Markdown readers show as notation and prose checkers leave alone.
-  const prose = body
-    .join("\n\n")
-    .replaceAll("’", "'")
-    .replace(/(?<![`\S])\S*[\u0370-\u03ff]\S*?(?=[\s,.;:]*(?:\s|$))/gu, "`$&`");
-  return `---\n${Bun.YAML.stringify(front, null, 2).trimEnd()}\n---\n\n${prose}\n`;
+// The inline Markdown the guides use: code, strong and emphasis, and links, which resolve from the paper's folder.
+export function inline(text: string, slug: string) {
+  return withMath(text, (part) => markdown(part, slug));
+}
+function markdown(text: string, slug: string) {
+  return esc(text)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label: string, href: string) =>
+      href.startsWith("https://")
+        ? `<a class="link" href="${href}" target="_blank" rel="noopener">${label}</a>`
+        : `<a class="link" href="${posix.join(folder(slug), href)}">${label}</a>`,
+    );
+}
+
+// Each step's drawing on the site's own panel: a copy without the drawing's white background, so the panel's gradient
+// shows through. The archived drawing stays as published.
+export function stepFigures(prospects: Prospect[]) {
+  const figures: Record<string, { src: string; width: number; height: number; alt: string }> = {};
+  // VERIFIED: (4,000 requests during two rebuilds) emptying the folder first let a running preview serve a broken
+  // drawing. Each file is now replaced by a rename, and only drawings that no step uses are removed afterwards.
+  mkdirSync("docs/assets/explain", { recursive: true });
+  const written = new Set<string>();
+  for (const p of prospects)
+    p.steps.forEach((step, i) => {
+      const svg = readFileSync(`docs/${folder(p.slug)}/${step.figure}`, "utf8");
+      const size = svg.match(/^<svg[^>]* width="(\d+)" height="(\d+)"/);
+      if (!size) throw new Error(`Drawing ${step.figure} of ${p.slug} has no size`);
+      const backdrop = `<rect width="${size[1]}" height="${size[2]}" fill="#ffffff"/>`;
+      if (!svg.includes(backdrop))
+        throw new Error(`Drawing ${step.figure} of ${p.slug} has no white backdrop`);
+      const src = `assets/explain/${p.slug}-${i + 1}.svg`;
+      writeFileSync("docs/" + src + ".tmp", svg.replace(backdrop, ""));
+      renameSync("docs/" + src + ".tmp", "docs/" + src);
+      written.add(src.slice("assets/explain/".length));
+      figures[`${p.slug}/${i}`] = {
+        src,
+        width: Number(size[1]),
+        height: Number(size[2]),
+        alt: step.alt,
+      };
+    });
+  for (const name of readdirSync("docs/assets/explain"))
+    if (!written.has(name)) rmSync("docs/assets/explain/" + name, { force: true });
+  return figures;
 }

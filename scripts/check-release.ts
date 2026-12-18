@@ -32,7 +32,7 @@ try {
     zip: string;
     citation: string;
     supplement: string;
-    prospect: string;
+    prospectPath: string;
   }[];
   assert(catalog.length > 0);
   const listing = document.querySelectorAll("li.paper");
@@ -48,7 +48,7 @@ try {
     const location = modal.querySelector(".research-link")!.getAttribute("href")!;
     assert.equal(location.split("#")[0], paper.pdf);
     assert.match(location, /#page=[1-9][0-9]*$/);
-    for (const kind of ["html", "pdf", "zip", "citation", "supplement", "prospect"] as const) {
+    for (const kind of ["html", "pdf", "zip", "citation", "supplement", "prospectPath"] as const) {
       const file = paper[kind];
       const response = get(file);
       assert.equal(response.status, 200, file);
@@ -63,8 +63,8 @@ try {
         assert(contentType?.startsWith("application/pdf"));
         assert.equal(new TextDecoder().decode(data.subarray(0, 5)), "%PDF-");
       }
-      if (kind === "prospect")
-        assert(new TextDecoder().decode(data).startsWith("---\nschema: fmr-paper-prospect/1\n"));
+      if (kind === "prospectPath")
+        assert(new TextDecoder().decode(data).startsWith("---\nschema: fmr-paper-prospect/2\n"));
       if (kind === "zip") {
         assert.equal(hash, paper.sha256);
         assert.equal(response.headers.get("content-disposition"), "attachment");

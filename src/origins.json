@@ -15,7 +15,7 @@
       "sourceQuestion": "Can 59 classical Singer sets of 60 marks each cover all 3,540 nonzero positions modulo 3,541 exactly once?",
       "primaryProblemSource": "Krcadinac2024",
       "originNote": "Vedran Krčadinac listed the order-59 tiling as unresolved. The stronger question about fitting 25 copies appears on page 3 of the research note Disjunkte Singer-Differenzmengen, dated 16 December 2026.",
-      "scope": "This rules out a full classical tiling via the reduction in §3 and Tabak’s normalization theorem. The bound of 24 applies to normalized partial packings only.",
+      "scope": "This rules out a full classical tiling via the reduction in §3 and Tabak's normalization theorem. The bound of 24 applies to normalized partial packings only.",
       "references": [
         {
           "source": "Krcadinac2024",
@@ -49,7 +49,7 @@
         },
         "zip": {
           "path": "papers/singer-c59.zip",
-          "sha256": "ed9d8595d87fc2f406bb56e338fc8d0535e3bf6162d5c865b6f85d667f81ac1e"
+          "sha256": "c1f14fe191f44512dc28d058f4dd7dba99825f3f8860dcfd5a33d7fc171215ca"
         },
         "questionInPaper": "papers/singer-c59/paper.pdf#page=2"
       },
@@ -98,7 +98,7 @@
         {
           "source": "Custic2015",
           "role": "Earlier construction",
-          "locator": "§5, (8) and Examples 14–16",
+          "locator": "§5, (8) and Examples 14-16",
           "description": "Gives the trace formula and disjoint Singer sets that cover the nonzero positions at orders 2, 5 and 8."
         },
         {
@@ -123,12 +123,12 @@
         },
         "zip": {
           "path": "papers/ramsey-c4.zip",
-          "sha256": "3eaa1f72f14fc2a9f4e011ca83f310dfd32ec19c2f32aa21a930ad726080fa6c"
+          "sha256": "c7b117d3ac2a73e4ccd5988d8361cf8a616a692e6b2721d33b9b6259a3cfc332"
         },
         "questionInPaper": "papers/ramsey-c4/paper.pdf#page=3"
       },
       "graphQuestion": "A network can be colored without a single-color loop through four distinct vertices, but adding any missing link forces one even after recoloring. How few neighbors can its busiest vertex have?",
-      "resultLocator": "Theorem 2 in §§2–3 for the disjoint sets and Theorem 1 in §§1 and 4–6 for the degree bound; §7 poses two open questions"
+      "resultLocator": "Theorem 2 in §§2-3 for the disjoint sets and Theorem 1 in §§1 and 4-6 for the degree bound; §7 poses two open questions"
     },
     {
       "id": "binary-probes",
@@ -143,8 +143,8 @@
       "answer": "When every answer is right, the cheapest guarantee is a pair of tests affected by the same swap of yes and no. One has a known true answer and serves as a reference, and the other tells the two possibilities apart. If up to e answers can be wrong, a cheapest fixed list repeats this pair 2e + 1 times.",
       "sourceQuestion": null,
       "primaryProblemSource": null,
-      "originNote": "This question grew out of the calibration problem in Aron Homberg’s research draft Disjoint Singer difference sets (16 December 2026, §7, Conditional result 6). Historical priority for this exact optimization problem remains unconfirmed.",
-      "scope": "This holds for any number of test groups, each with its own possible swap. For a single group, §§4–5 also give the exact cost when each test can depend on earlier answers.",
+      "originNote": "This question grew out of the calibration problem in Aron Homberg's research draft Disjoint Singer difference sets (16 December 2026, §7, Conditional result 6). Historical priority for this exact optimization problem remains unconfirmed.",
+      "scope": "This holds for any number of test groups, each with its own possible swap. For a single group, §§4-5 also give the exact cost when each test can depend on earlier answers.",
       "references": [
         {
           "source": "Maharjan2022",
@@ -183,7 +183,7 @@
         },
         "zip": {
           "path": "papers/binary-probes.zip",
-          "sha256": "a64403f215db985aa0b27443ce9f638514d6e29e87d406b3351f46fdfd343cca"
+          "sha256": "452df762ff00fc5f2112f47b02f14591fbb0c998379577b9b840c0f2266bface"
         },
         "questionInPaper": "papers/binary-probes/paper.pdf#page=2"
       },
@@ -196,7 +196,7 @@
         "doi": null,
         "url": null
       },
-      "resultLocator": "§2 for a noiseless pair, §§3–4 for fixed lists and §§4–5 for an adaptive test in one block"
+      "resultLocator": "§2 for a noiseless pair, §§3-4 for fixed lists and §§4-5 for an adaptive test in one block"
     }
   ],
   "sources": {
@@ -230,7 +230,7 @@
       "authors": ["Kristijan Tabak"],
       "date": "2018",
       "dateType": "journal year",
-      "venue": "Journal of Combinatorial Designs 26(10), 505–513",
+      "venue": "Journal of Combinatorial Designs 26(10), 505-513",
       "locator": "Normalization for odd group order and difference multiplicity one",
       "doi": "10.1002/jcd.21606",
       "doiUrl": "https://doi.org/10.1002/jcd.21606",
@@ -241,7 +241,7 @@
       "authors": ["James Singer"],
       "date": "1938-05",
       "dateType": "journal issue",
-      "venue": "Transactions of the American Mathematical Society 43(3), 377–385",
+      "venue": "Transactions of the American Mathematical Society 43(3), 377-385",
       "locator": "Classical construction",
       "doi": "10.1090/S0002-9947-1938-1501951-4",
       "doiUrl": "https://doi.org/10.1090/S0002-9947-1938-1501951-4",
@@ -252,7 +252,7 @@
       "authors": ["Yaojun Chen", "Xuemei Zhang", "Yanbo Zhang"],
       "date": "2025-03",
       "dateType": "journal issue",
-      "venue": "Advances in Mathematics (China) 54(2), 292–314",
+      "venue": "Advances in Mathematics (China) 54(2), 292-314",
       "locator": "Problem 7.5, p. 312",
       "doi": "10.11845/sxjz.2024006a",
       "doiUrl": "https://doi.org/10.11845/sxjz.2024006a",
@@ -279,7 +279,7 @@
       "authors": ["Richard W. Hamming"],
       "date": "1950-04",
       "dateType": "journal issue",
-      "venue": "Bell System Technical Journal 29(2), 147–160",
+      "venue": "Bell System Technical Journal 29(2), 147-160",
       "locator": "Separation of words in the presence of errors",
       "doi": "10.1002/j.1538-7305.1950.tb00463.x",
       "doiUrl": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
@@ -290,7 +290,7 @@
       "authors": ["Claire Kenyon", "Andrew Chi-Chih Yao"],
       "date": "1990-03",
       "dateType": "journal issue",
-      "venue": "International Journal of Foundations of Computer Science 1(1), 1–10",
+      "venue": "International Journal of Foundations of Computer Science 1(1), 1-10",
       "locator": "Bounded total number of faulty tests",
       "doi": "10.1142/S0129054190000023",
       "doiUrl": "https://doi.org/10.1142/S0129054190000023",
@@ -301,8 +301,8 @@
       "authors": ["Ramita Maharjan", "Thomas Watson"],
       "date": "2022-12-14",
       "dateType": "publication",
-      "venue": "FSTTCS 2022, LIPIcs 250, 26:1–26:11",
-      "locator": "Section 2, Lemma 2 and Observation 3, pp. 26:2–26:3",
+      "venue": "FSTTCS 2022, LIPIcs 250, 26:1-26:11",
+      "locator": "Section 2, Lemma 2 and Observation 3, pp. 26:2-26:3",
       "doi": "10.4230/LIPIcs.FSTTCS.2022.26",
       "doiUrl": "https://doi.org/10.4230/LIPIcs.FSTTCS.2022.26",
       "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol250-fsttcs2022/LIPIcs.FSTTCS.2022.26/LIPIcs.FSTTCS.2022.26.pdf#page=2",
@@ -313,7 +313,7 @@
       "authors": ["Yuval Dagan", "Yuval Filmus", "Daniel Kane", "Shay Moran"],
       "date": "2021-02-04",
       "dateType": "publication",
-      "venue": "12th Innovations in Theoretical Computer Science Conference (ITCS 2021), LIPIcs 185, 1:1–1:16",
+      "venue": "12th Innovations in Theoretical Computer Science Conference (ITCS 2021), LIPIcs 185, 1:1-1:16",
       "locator": "§2, p. 1:7",
       "doi": "10.4230/LIPIcs.ITCS.2021.1",
       "doiUrl": "https://doi.org/10.4230/LIPIcs.ITCS.2021.1",
@@ -324,7 +324,7 @@
       "authors": ["Andreas Lenz", "Rawad Bitar", "Antonia Wachter-Zeh", "Eitan Yaakobi"],
       "date": "2023-09",
       "dateType": "publication",
-      "venue": "IEEE Transactions on Information Theory 69(9), 5604–5618",
+      "venue": "IEEE Transactions on Information Theory 69(9), 5604-5618",
       "locator": "Definition 1",
       "doi": "10.1109/TIT.2023.3279768",
       "doiUrl": "https://doi.org/10.1109/TIT.2023.3279768",
@@ -347,7 +347,7 @@
       "authors": ["Zoltán Füredi"],
       "date": "1996-09",
       "dateType": "publication",
-      "venue": "Journal of Combinatorial Theory, Series B 68(1), 1–6",
+      "venue": "Journal of Combinatorial Theory, Series B 68(1), 1-6",
       "locator": "Theorem 1, p. 2",
       "doi": "10.1006/jctb.1996.0052",
       "doiUrl": "https://doi.org/10.1006/jctb.1996.0052",
