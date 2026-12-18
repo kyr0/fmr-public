@@ -7,18 +7,9 @@ Session start injects the 3 newest open entries: LESSON, FINDING learn=none, FAI
 Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC, then delete; OR delete BC evidence. -->
 
 2026-12-17T12:18:32Z s=85d60d5e FINDING scripts/check-browser.ts|chromium.launch learn=none: launch moved before the spawn; a missing browser is not reproduced in the gate
-2026-12-17T13:08:04Z s=85d60d5e FINDING scripts/check-browser.ts|dialogs learn=test: check-browser.ts opens metrics and all source dialogs, with and without JavaScript
 2026-12-17T13:08:04Z s=85d60d5e FINDING scripts/bench.ts|papers learn=none: now reads docs/papers.json; a benchmark input is not a testable defect
-2026-12-17T13:30:42Z s=85d60d5e DONE fp=013db1763211 cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+54)
 2026-12-17T13:30:42Z s=85d60d5e FINDING scripts/art.ts|heroMotion learn=none: the rationale and figures are in the code comment; a CPU threshold would be flaky in CI
 2026-12-17T13:30:42Z s=85d60d5e FINDING scripts/art.ts|heroMotion head learn=none: explained in the code comment; a visual detail checked on screenshots
-2026-12-17T13:31:59Z s=85d60d5e DONE fp=4d5fc4b816b4 cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+54)
-2026-12-17T13:32:05Z s=85d60d5e DONE fp=ca04fcca67f4 cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+54)
-2026-12-17T13:32:12Z s=85d60d5e DONE fp=c39d70046716 cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+54)
-2026-12-17T13:33:21Z s=85d60d5e DONE fp=9839d08e82bf cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+54)
-2026-12-17T13:35:21Z s=85d60d5e DONE fp=20ab5794da2e cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+54)
-2026-12-17T13:36:35Z s=85d60d5e DONE fp=9534a094b205 cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+54)
-2026-12-17T13:39:29Z s=85d60d5e DONE fp=e2809646d0ed cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+55)
 2026-12-17T13:40:32Z s=85d60d5e DONE fp=3a60ad5176a9 cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+55)
 2026-12-17T13:42:52Z s=85d60d5e DONE fp=edb52e4968d7 cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+55)
 2026-12-17T13:44:06Z s=85d60d5e DONE fp=309fc687f6c0 cov=85.9% paths=.github/workflows/verify.yml,.oxfmtrc.json,AGENTS.md,ARCH.md(+55)
@@ -106,3 +97,12 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T09:18:21Z s=85d60d5e FINDING scripts/preview.ts|README header learn=none: the header capture removes the card and restores the single-column flex layout; the re-rendered header shows the subtitle under the title
 2026-12-18T09:19:13Z s=85d60d5e DONE fp=16a44e537c74 cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
 2026-12-18T09:21:20Z s=85d60d5e DONE fp=8e3b12181427 cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
+2026-12-18T09:36:55Z s=85d60d5e FAIL prose
+2026-12-18T09:40:25Z s=85d60d5e DONE fp=c06458c26a29 cov=84.7% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+19)
+2026-12-18T09:40:25Z s=85d60d5e FINDING src/style.css|.paper .card-media learn=test: the illustration now has z-index 3 above the overlay and keeps the explanation click through the card script; check-browser clicks the call to action and assert
+2026-12-18T09:40:25Z s=85d60d5e FINDING src/style.css|a:not(.btn) learn=none: the rule now applies to links that are not buttons, like the button rule beside it; screenshots of the process dialog and the share popover in both themes show 
+2026-12-18T09:49:59Z s=85d60d5e FAIL coverage
+2026-12-18T09:50:00Z s=85d60d5e FAIL tests.unit
+2026-12-18T09:50:43Z s=85d60d5e DONE fp=adc1ca5e2bc1 cov=84.7% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+19)
+2026-12-18T09:56:44Z s=85d60d5e DONE fp=20f535970565 cov=84.7% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+19)
+2026-12-18T09:56:44Z s=85d60d5e FINDING scripts/papers.py|verify learn=none: the check ignores exactly .DS_Store by name at any depth; the build passed with the file still present. No test: papers.py works on the published tree, which a 

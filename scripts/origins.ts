@@ -3,7 +3,7 @@ import { dialog, esc, icon, shortDate } from "./markup.ts";
 
 type Origin = (typeof metadata.papers)[number];
 type Reference = Origin["references"][number];
-interface Source {
+export interface Source {
   title: string;
   authors: string[];
   date: string;
@@ -17,7 +17,7 @@ interface Source {
   institution?: string;
 }
 
-function source(id: string): Source {
+export function source(id: string): Source {
   if (!Object.hasOwn(metadata.sources, id)) throw Error("Unknown reference " + id);
   return metadata.sources[id as keyof typeof metadata.sources];
 }
@@ -25,9 +25,10 @@ function link(url: string, label: string, cls = "") {
   if (new URL(url).protocol !== "https:") throw Error("External references require HTTPS");
   return `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 }
-function date(value: string, short = false) {
+// A year stands alone; a month or a day is spelled out, or shortened beside a heading.
+export function dateText(value: string, short = false) {
   if (value.length === 4) return value;
-  const formatted = short
+  return short
     ? shortDate(value)
     : new Intl.DateTimeFormat("en-GB", {
         day: value.length === 10 ? "numeric" : undefined,
@@ -35,7 +36,34 @@ function date(value: string, short = false) {
         year: "numeric",
         timeZone: "UTC",
       }).format(new Date(value));
-  return `<time datetime="${esc(value)}">${formatted}</time>`;
+}
+function date(value: string, short = false) {
+  if (value.length === 4) return value;
+  return `<time datetime="${esc(value)}">${dateText(value, short)}</time>`;
+}
+export function referenceVerb(dateType: string) {
+  if (dateType === "presentation") return "Presented";
+  if (dateType === "manuscript") return "Written";
+  return dateType.startsWith("arXiv") ? "Submitted" : "Published";
+}
+// Who stated the problem, with their institution and the date, for the panel and the prospect alike.
+export function problemCredit(o: Origin) {
+  if (o.primaryProblemSource) {
+    const s = source(o.primaryProblemSource);
+    return {
+      name: s.authors[0] + (s.authors.length > 1 ? " et al." : ""),
+      institution: s.institution,
+      date: s.date,
+      url: s.url as string | undefined,
+    };
+  }
+  if (!o.precursor) throw Error("Expected an original formulation");
+  return {
+    name: o.precursor.author,
+    institution: undefined,
+    date: o.precursor.date,
+    url: undefined,
+  };
 }
 
 export function originFor(slug: string) {
@@ -66,14 +94,10 @@ export function citations(o: Origin) {
 }
 // The credit names who stated the problem and their institution; its date stands beside the panel's heading.
 function attribution(o: Origin) {
-  if (o.primaryProblemSource) {
-    const s = source(o.primaryProblemSource);
-    const name = s.authors[0] + (s.authors.length > 1 ? " et al." : "");
-    const where = s.institution ? `<span class="institution">${esc(s.institution)}</span>` : "";
-    return { credit: link(s.url, name, "attribution") + where, when: date(s.date, true) };
-  }
-  if (!o.precursor) throw Error("Expected an original formulation");
-  return { credit: esc(o.precursor.author), when: date(o.precursor.date, true) };
+  const c = problemCredit(o);
+  const where = c.institution ? `<span class="institution">${esc(c.institution)}</span>` : "";
+  const name = c.url ? link(c.url, c.name, "attribution") : esc(c.name);
+  return { credit: name + where, when: date(c.date, true) };
 }
 
 export function problemPanel(slug: string, question: string) {
@@ -98,14 +122,7 @@ function referenceItem(ref: Reference) {
   const authors = new Intl.ListFormat("en", { type: "conjunction" }).format(s.authors);
   const status = s.doiStatus ? `<small>${esc(s.doiStatus.replace(/\.$/, ""))}.</small>` : "";
   const doi = s.doiUrl && s.doi ? link(s.doiUrl, "DOI " + s.doi, "doi") : "";
-  const verb =
-    s.dateType === "presentation"
-      ? "Presented"
-      : s.dateType === "manuscript"
-        ? "Written"
-        : s.dateType.startsWith("arXiv")
-          ? "Submitted"
-          : "Published";
+  const verb = referenceVerb(s.dateType);
   return `<li>
    <div class="ref-byline"><span>${esc(ref.role)}</span> <span>${verb} ${date(s.date)}</span></div>
    <h4>${link(s.url, s.title)}</h4>

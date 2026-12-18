@@ -38,3 +38,7 @@ export function dialog(
     </article>
   </dialog>`;
 }
+
+// The author's address appears only inside mailto links, each with a subject that names the request.
+export const mailto = (subject: string) =>
+  `mailto:info@aron-homberg.de?subject=${encodeURIComponent("Cognitevo: " + subject)}`;

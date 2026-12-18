@@ -4,12 +4,16 @@ import { dialog, esc, icon } from "./markup.ts";
 // A block is a paragraph, a bulleted list, the proven result or a table whose last column holds the figures. Text
 // names another paper with {paper:<slug>}, which becomes its title and opens that paper's explanation, so no text
 // depends on the order of the cards.
-type Block = string | string[] | { result: string } | { head: string[]; rows: string[][] };
+export type Block = string | string[] | { result: string } | { head: string[]; rows: string[][] };
 type Step = { title: string; art: string; caption: string; blocks: Block[] };
 type Paper = { slug: string; title: string; domain: string; html: string };
 export type Figures = Record<string, { src: string; width: number; height: number }>;
 const all = explainers as Record<string, { question: string; summary: string; steps: Step[] }>;
 
+export function explanation(slug: string) {
+  explanationQuestion(slug);
+  return all[slug]!;
+}
 export function explanationQuestion(slug: string) {
   const question = all[slug]?.question.trim();
   if (!question?.endsWith("?") || !all[slug]!.steps.length)

@@ -33,7 +33,8 @@
     "moved": {
       "Singer-C59-Preprint-be0ac02976.html": "paper.html",
       "Singer-C59-Preprint-9878b9d66e.pdf": "paper.pdf"
-    }
+    },
+    "lookingFor": ["champion", "reviews"]
   },
   {
     "slug": "ramsey-c4",
@@ -69,7 +70,8 @@
     "moved": {
       "Ramsey-C4-Preprint-eb3d3755d6.html": "paper.html",
       "Ramsey-C4-Preprint-878a90320d.pdf": "paper.pdf"
-    }
+    },
+    "lookingFor": ["champion", "reviews"]
   },
   {
     "slug": "binary-probes",
@@ -105,6 +107,7 @@
     "moved": {
       "Binary-Probes-Preprint-20d6566ac1.html": "paper.html",
       "Binary-Probes-Preprint-6f985e77ad.pdf": "paper.pdf"
-    }
+    },
+    "lookingFor": ["champion", "reviews"]
   }
 ]

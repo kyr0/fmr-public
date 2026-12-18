@@ -18,7 +18,9 @@ import { aboutDialog } from "./about.ts";
 import { explainFigures } from "./explain-art.ts";
 import { explainDialog, explanationQuestion } from "./explainers.ts";
 import { citations, originFor, problemPanel, referenceKeywords, sourceDialog } from "./origins.ts";
-import { esc, icon, shortDate } from "./markup.ts";
+import { prospect, prospectFile } from "./prospect.ts";
+import { esc, icon, mailto, shortDate } from "./markup.ts";
+import { wantedDialogs, wantedLinks } from "./wanted.ts";
 import origins from "../src/origins.json";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
@@ -59,6 +61,7 @@ const catalog = papers.map((p) => {
     zip: root + ".zip",
     citation: root + "/" + p.citation,
     supplement: root + "/supplement/README.md",
+    prospect: root + "/" + prospectFile,
   };
 });
 const brand = `<a href="./index.html" class="brand" aria-label="Cognitevo home"><img width="52" height="41" src="assets/cognitevo-logo.svg" alt="">Cognitevo</a>`;
@@ -182,7 +185,7 @@ function card(p: (typeof catalog)[number]) {
   const displayTitle = title.replace(/\b[a-zA-Z]+-[a-zA-Z]+\b/g, '<span class="term">$&</span>');
   return `<li class="card paper" data-domain="${p.domain}" data-author="${esc(p.author)}" data-keywords="${esc(p.keywords)}" id="paper-${p.slug}">
     <span class="ribbon">Preprint</span>
-    <div class="card-media texture"><img src="assets/${p.slug}.svg" width="400" height="160" alt=""><span class="version">FMR v${p.revisions[0]!.fmrVersion}</span></div>
+    <div class="card-media texture"><img src="assets/${p.slug}.svg" width="400" height="160" alt=""><span class="version">FMR v${p.revisions[0]!.fmrVersion}</span>${wantedLinks(p)}</div>
     <div class="card-body">
       <div class="card-main">
       <div class="meta"><span class="subject">${icon("Exclamation")}${esc(p.label)}</span><span class="edition"><span class="revision">Rev. ${p.revisions.length}</span><time datetime="${p.date}">${shortDate(p.date)}</time></span>${paperStats(p)}</div>
@@ -203,9 +206,6 @@ function card(p: (typeof catalog)[number]) {
 
 const paperLicense = "https://creativecommons.org/licenses/by/4.0/";
 // The hero card invites mathematicians to review, champion or propose research. About states the full terms.
-// The address appears only inside mailto links, each with a subject that names the request.
-const mailto = (subject: string) =>
-  `mailto:info@aron-homberg.de?subject=${encodeURIComponent("Cognitevo: " + subject)}`;
 const involve = `<aside class="involve" aria-labelledby="involve-title">
           <h2 id="involve-title">Get involved</h2>
           <ul>
@@ -364,6 +364,7 @@ const html = `<!doctype html>
   </main>
   ${aboutDialog(catalog)}
   ${catalog.map((p) => sourceDialog(p.slug, p.domain)).join("\n")}
+  ${catalog.map(wantedDialogs).join("\n")}
   ${catalog.map((p) => explainDialog(p, catalog, actions(p, "share-explain-" + p.slug), figures)).join("\n")}
   <footer class="wrap bar">
     <span>© ${Math.max(...catalog.map((p) => Number(p.date.slice(0, 4))))} Aron Homberg · Papers licensed under <a href="${paperLicense}" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a></span>
@@ -433,13 +434,26 @@ out(
   ) + "\n",
 );
 out("citations.bib", catalog.map((p) => read("docs/" + p.citation).trim()).join("\n\n") + "\n");
+// Each paper's card, explanation and sources as Markdown, beside the extracted preprint.
+for (const p of catalog)
+  out(
+    p.prospect,
+    prospect(p, {
+      site,
+      license: { id: "CC-BY-4.0", url: paperLicense },
+      keywords: papers.find((raw) => raw.slug === p.slug)!.keywords,
+      research: p.sessionId === session.id ? formatTime(session.meanSeconds) : undefined,
+      papers: catalog,
+      figures,
+    }),
+  );
 out(
   "llms.txt",
   "# FMR Public Papers\n\n" +
     catalog
       .map(
         (p) =>
-          `- [${p.title}](${p.html}) — ${p.author}, ${p.date} (preprint, rev. ${p.revisions.length}). ${p.problem} ${p.summary} [PDF](${p.pdf}) · [ZIP](${p.zip}) · [BibTeX](${p.citation})`,
+          `- [${p.title}](${p.html}) — ${p.author}, ${p.date} (preprint, rev. ${p.revisions.length}). ${p.problem} ${p.summary} [PDF](${p.pdf}) · [ZIP](${p.zip}) · [BibTeX](${p.citation}) · [Markdown overview](${p.prospect})`,
       )
       .join("\n") +
     `\n\n[Research metrics](session.json) · ${formatTime(session.meanSeconds)} average research time per paper. [Problem statements and references](problem-origins.json)\n\nThe papers are licensed under [CC BY 4.0](${paperLicense}).\n`,

@@ -34,11 +34,16 @@
       "Singer-C59-Preprint-be0ac02976.html": "paper.html",
       "Singer-C59-Preprint-9878b9d66e.pdf": "paper.pdf"
     },
+    "lookingFor": [
+      "champion",
+      "reviews"
+    ],
     "goal": "How many times can a pattern fit on a circle?",
     "problemType": "Follow-up to a documented open case",
     "label": "Combinatorics",
     "zip": "papers/singer-c59.zip",
-    "supplement": "papers/singer-c59/supplement/README.md"
+    "supplement": "papers/singer-c59/supplement/README.md",
+    "prospect": "papers/singer-c59/prospect.md"
   },
   {
     "slug": "ramsey-c4",
@@ -75,11 +80,16 @@
       "Ramsey-C4-Preprint-eb3d3755d6.html": "paper.html",
       "Ramsey-C4-Preprint-878a90320d.pdf": "paper.pdf"
     },
+    "lookingFor": [
+      "champion",
+      "reviews"
+    ],
     "goal": "How efficiently can a network grow?",
     "problemType": "Explicit published question and graph application",
     "label": "Graph theory",
     "zip": "papers/ramsey-c4.zip",
-    "supplement": "papers/ramsey-c4/supplement/README.md"
+    "supplement": "papers/ramsey-c4/supplement/README.md",
+    "prospect": "papers/ramsey-c4/prospect.md"
   },
   {
     "slug": "binary-probes",
@@ -116,10 +126,15 @@
       "Binary-Probes-Preprint-20d6566ac1.html": "paper.html",
       "Binary-Probes-Preprint-6f985e77ad.pdf": "paper.pdf"
     },
+    "lookingFor": [
+      "champion",
+      "reviews"
+    ],
     "goal": "What is the cheapest way to discover the truth?",
     "problemType": "Generalization of a calibration problem",
     "label": "Information theory",
     "zip": "papers/binary-probes.zip",
-    "supplement": "papers/binary-probes/supplement/README.md"
+    "supplement": "papers/binary-probes/supplement/README.md",
+    "prospect": "papers/binary-probes/prospect.md"
   }
 ]

@@ -70,6 +70,8 @@ test("deep links name one dialog and round-trip through the address", () => {
     { kind: "paper", slug: "ramsey-c4", step: 3 },
     { kind: "paper", slug: "singer-c59", step: 1 },
     { kind: "sources", slug: "binary-probes" },
+    { kind: "claim", slug: "singer-c59" },
+    { kind: "review", slug: "ramsey-c4" },
     { kind: "about", section: "" },
     { kind: "about", section: "metrics" },
     { kind: "about", section: "goal" },

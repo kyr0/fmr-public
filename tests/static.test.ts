@@ -67,7 +67,7 @@ test("all rendered paths are portable and resolve, including inline icons", () =
     }
     // The author's address is the only one on the site, always with a subject that names the request.
     if (ref.startsWith("mailto:") && !ref.startsWith("mailto:?")) {
-      expect(ref).toMatch(/^mailto:info@aron-homberg\.de\?subject=Cognitevo%3A%20[A-Za-z0-9%]+$/);
+      expect(ref).toMatch(/^mailto:info@aron-homberg\.de\?subject=Cognitevo%3A%20[\w%.!~*'()-]+$/);
       continue;
     }
     if (ref.startsWith("mailto:?")) {
@@ -457,5 +457,68 @@ test("the hero layers the golden section, the flower and its spiral about one po
       (100 * side!) / width!,
       2,
     );
+  }
+});
+
+// The prospect repeats the card, its explanation and its sources as Markdown with machine-readable frontmatter.
+test("each paper's prospect carries its card, explanation and sources", () => {
+  for (const paper of catalog) {
+    const folder = "docs/papers/" + paper.slug;
+    const parts = readFileSync(folder + "/prospect.md", "utf8").match(
+      /^---\n([\s\S]*?)\n---\n\n([\s\S]*)$/,
+    );
+    expect(parts).not.toBeNull();
+    const [, yaml, body] = parts!;
+    const front = Bun.YAML.parse(yaml!) as Record<string, any>;
+    const origin = origins.papers.find((o) => o.id === paper.slug)!;
+    const explainer = explainers[paper.slug as keyof typeof explainers];
+    expect(front.schema).toBe("fmr-paper-prospect/1");
+    expect([front.slug, front.title, front.author, front.date]).toEqual([
+      paper.slug,
+      paper.title,
+      paper.author,
+      paper.date,
+    ]);
+    expect(front.question).toBe(explainer.question);
+    expect(front.problem.statement).toBe(paper.problem);
+    expect(front.answer).toBe(paper.summary);
+    expect(front.looking_for).toEqual(paper.lookingFor);
+    expect(front.revisions.map((r: { note: string }) => r.note)).toEqual(
+      paper.revisions.map((r) => r.note),
+    );
+    expect(front.references.map((r: { id: string }) => r.id)).toEqual(
+      origin.references.map((r) => r.source),
+    );
+    for (const step of explainer.steps) {
+      expect(body).toContain(`. ${step.title}\n`);
+      expect(body).toContain(`*${step.caption}*`);
+    }
+    for (const ref of front.references) expect(body).toContain(`[${ref.title}](${ref.url})`);
+    // Links in the body are relative to the paper's folder, so they resolve on the site and in the repository.
+    for (const [, target] of body!.matchAll(/\]\(([^)\s]+)\)/g))
+      if (!target!.startsWith("https://") && !target!.startsWith("mailto:"))
+        expect(existsSync(folder + "/" + target!.split("#")[0])).toBe(true);
+  }
+});
+
+// Each call to action opens a dialog with the process, an email with a subject that names the paper, and the terms.
+test("each card's calls to action open the process for its paper", () => {
+  for (const paper of catalog) {
+    const links = doc.querySelectorAll(`#paper-${paper.slug} .card-media a.wanted`);
+    expect(Array.from(links, (b) => b.getAttribute("data-wanted"))).toEqual(paper.lookingFor);
+    for (const link of links) {
+      const modal = doc.getElementById(link.getAttribute("data-dialog")!)!;
+      expect(modal.tagName).toBe("DIALOG");
+      expect(link.getAttribute("href")).toBe("#" + modal.id);
+      expect(modal.querySelectorAll(".process li").length).toBeGreaterThanOrEqual(3);
+      const mail = decodeURIComponent(
+        modal.querySelector('a[href^="mailto:"]')!.getAttribute("href")!,
+      );
+      expect(mail).toEndWith(": " + paper.title);
+      const section = modal
+        .querySelector('a[data-dialog="about-dialog"]')!
+        .getAttribute("data-section");
+      expect(doc.getElementById("about-" + section)?.closest("#about-dialog")).not.toBeNull();
+    }
   }
 });

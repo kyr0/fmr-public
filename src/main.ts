@@ -1,5 +1,5 @@
 import { df$ } from "defuss-query";
-import { dialogUrl, isDomain, readDialog, type DialogLink } from "./catalog.ts";
+import { dialogUrl, isDomain, paperDialogs, readDialog, type DialogLink } from "./catalog.ts";
 import { createDirectory } from "./directory.ts";
 import { createNavigation } from "./navigation.ts";
 
@@ -102,9 +102,10 @@ function linkFor(modal: HTMLDialogElement): DialogLink | undefined {
       kind: "about",
       section: modal.dataset.view === "metrics" ? "metrics" : (modal.dataset.section ?? ""),
     };
-  const slug = modal.id.replace(/^(explain|sources)-/, "");
-  if (modal.id.startsWith("sources-")) return { kind: "sources", slug };
+  const own = paperDialogs.find((kind) => modal.id.startsWith(kind + "-"));
+  if (own) return { kind: own, slug: modal.id.slice(own.length + 1) };
   if (!modal.id.startsWith("explain-")) return undefined;
+  const slug = modal.id.slice("explain-".length);
   const steps = Array.from(modal.querySelectorAll(".explain-steps .step"));
   return { kind: "paper", slug, step: steps.findIndex((s) => s.hasAttribute("aria-current")) + 1 };
 }
@@ -112,7 +113,7 @@ function dialogFor(link: DialogLink) {
   const id =
     link.kind === "about"
       ? "about-dialog"
-      : (link.kind === "paper" ? "explain-" : "sources-") + link.slug;
+      : (link.kind === "paper" ? "explain-" : link.kind + "-") + link.slug;
   const modal = document.getElementById(id);
   return modal?.tagName === "DIALOG" ? (modal as HTMLDialogElement) : undefined;
 }

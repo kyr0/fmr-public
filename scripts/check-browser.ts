@@ -427,6 +427,21 @@ try {
     assert.equal(involved.marked, "involved");
     await page.keyboard.press("Escape");
     await page.waitForURL((url) => !url.searchParams.has("about"));
+    // A call to action on a card's illustration opens its process, not the explanation. The process links to the full
+    // terms in About, which lie over it until they are closed.
+    await page.locator(`#paper-${first!.slug} .wanted[data-wanted=champion]`).click();
+    const claim = page.locator(`#claim-${first!.slug}`);
+    await claim.waitFor({ state: "visible" });
+    await page.waitForURL((url) => url.searchParams.get("claim") === first!.slug);
+    assert.equal(await page.locator(`#explain-${first!.slug}`).isVisible(), false);
+    await claim.locator('a[data-section="champions"]').click();
+    await page.waitForURL((url) => url.searchParams.get("about") === "champions");
+    await page.locator("#about-dialog").waitFor({ state: "visible" });
+    assert.equal(await claim.isVisible(), true, "the terms lie over the process");
+    await page.keyboard.press("Escape");
+    await page.waitForURL((url) => url.searchParams.get("claim") === first!.slug);
+    await page.keyboard.press("Escape");
+    await page.waitForURL((url) => !url.searchParams.has("claim"));
     // About, its sections, its metrics and the problem origins have addresses of their own.
     await page.goto(base + "?about=metrics");
     await page.locator("#about-dialog[data-view=metrics]").waitFor({ state: "visible" });
