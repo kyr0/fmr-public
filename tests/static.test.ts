@@ -238,7 +238,7 @@ test("the hero cards offer research, championing and reviews in order, each with
   expect(items.map((li) => li.querySelector("h2")!.textContent)).toEqual([
     "Research with FMR",
     "Champion a preprint",
-    "Review a paper",
+    "Review a preprint",
   ]);
   expect(doc.querySelector("#finder ~ .involve")).not.toBeNull();
   // Each card mails its own request, and its title is the link to its terms, which covers the card.

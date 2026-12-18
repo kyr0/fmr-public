@@ -229,7 +229,7 @@ function card(p: (typeof catalog)[number]) {
 }
 
 const paperLicense = "https://creativecommons.org/licenses/by/4.0/";
-// Three cards under the title invite mathematicians to propose research, champion a preprint or review a paper, in
+// Three cards under the title invite mathematicians to propose research, champion a preprint or review a preprint, in
 // the order the user set. Each card is a link to its terms in About, through its title, which covers the card; its
 // email link, whose subject names the request, lies above that cover in the top right corner.
 const involvement = [
@@ -247,7 +247,7 @@ const involvement = [
   },
   {
     icon: "PenPage",
-    title: "Review a paper",
+    title: "Review a preprint",
     text: "I welcome feedback from the math community and, if you wish, publish your review here and leave a mark with your name.",
     section: "feedback",
   },

@@ -29,7 +29,6 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T07:52:57Z s=85d60d5e FINDING src/style.css|.about-layout .paper-toc learn=none: display grid is restated with a comment; checked on screenshots at 1440 and 390 px
 2026-12-18T08:09:59Z s=85d60d5e FINDING src/style.css|.masthead nav .more learn=none: below 520 px the About entry shows its first word and keeps its full name as aria-label; checked on a 360 px screenshot
 2026-12-18T08:09:59Z s=85d60d5e FINDING scripts/explain-art.ts|transfers labels learn=none: a label longer than 16 characters breaks at the space nearest its middle; checked on screenshots of both application figures
-2026-12-18T08:15:51Z s=85d60d5e FAIL lint,tests.unit,tests.e2e.1,coverage,publications.preserve-originals
 2026-12-18T08:17:00Z s=85d60d5e DONE fp=e0a17f4f9607 cov=83.7% paths=ARCH.md,docs/404.html,docs/directory.js,docs/index.html(+33)
 2026-12-18T08:24:02Z s=85d60d5e FAIL env.example
 2026-12-18T08:25:31Z s=85d60d5e DONE fp=78e79585580f cov=83.7% paths=ARCH.md,docs/404.html,docs/directory.js,docs/index.html(+90)
@@ -106,3 +105,4 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T15:46:02Z s=85d60d5e DONE fp=f90aafda43e9 cov=87.0% paths=docs/index.html,src/about.html
 2026-12-18T15:46:02Z s=85d60d5e FINDING src/main.ts|dialog close handler learn=test: the close now waits for the opening navigation; tests/directory.test.ts opens and closes About and then searches, and check-browser.ts walks deep links, Back an
 2026-12-18T15:56:12Z s=85d60d5e DONE fp=b67432a99f97 cov=87.0% paths=README.md,docs/index.html,docs/style.css,scripts/build.ts(+4)
+2026-12-18T18:06:00Z s=85d60d5e DONE fp=53508f8a4495 cov=87.0% paths=ARCH.md,docs/index.html,scripts/build.ts,src/about.html(+1)
