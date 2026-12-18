@@ -57,7 +57,7 @@ For example, the second path in the 19-gap case ends at 1000. Adding 235 fits th
 
 - `CyclicPacking.Forced.reduction` and `CyclicPacking.Projected.reduction` equate nonexistence at 25 with exclusion for every distance in the respective cover.
 - `CyclicPacking.Projected.firstEmpty` establishes the exact cutoff for legal prefixes by proving failure at the claimed depth and supplying a witness one step earlier.
-- The kernel checks the rotation, lookup bounds, preservation of every eligible continuation under mask updates, and exhaustion of all branches. Each successful traversal must visit every set bit even if the bit lookup were to make a wrong suggestion. The audit accepts only `propext`, `Quot.sound` and `Classical.choice`. The unrestricted proof has a separate compiler-evaluated step.
+- The kernel checks the rotation, lookup bounds, preservation of every eligible continuation under mask updates, and exhaustion of all branches. Each successful traversal must visit every set bit even if the bit lookup were to make a wrong suggestion. The audit accepts only `propext`, `Quot.sound` and `Classical.choice`. Only the older optional native replay uses compiler evaluation. The unrestricted proof in kernel/SingerMaximum.lean now checks every branch by kernel reduction.
 
 The generator rejects tied surviving projections, malformed inputs and searches exceeding 500,000 prefixes. Rejection yields no mathematical conclusion. The numerical level counts come from independent absolute-coordinate and relative-offset traversals. They supply no proof premise.
 

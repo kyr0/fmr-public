@@ -43,7 +43,9 @@ def verify(paper, extract):
     html = files[paper["html"]].decode()
     require(paper["title"] in html and paper["author"] in html and paper["date"] in html,
             f"Unexpected paper metadata: {slug}")
-    require(paper["title"] in files["citation.bib"].decode(), f"Unexpected citation: {slug}")
+    # BibTeX braces protect capitals, as in {C59}; they are not part of the title.
+    citation = files[paper["citation"]].decode().replace("{", "").replace("}", "")
+    require(paper["title"] in citation, f"Unexpected citation: {slug}")
     if extract and not target.exists():
         target.mkdir()
         for name, data in files.items():

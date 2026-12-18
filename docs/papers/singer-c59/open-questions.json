@@ -1,0 +1,11 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "For which other Singer tiles does a nonzero multiplier minimizing the distance sum in (11) also minimize the total prefix count at one above the maximum packing size?",
+      "basis": "At order 59 the two rankings agree on the winner. The distance sum counts conflicts in moving half-circles, whereas each prefix must satisfy several bounds at once.",
+      "significance": "A criterion based on the tile could select an ordering before the exclusion search.",
+      "test": "Start with orders 17 and 41 in Table 1. Compare every nonzero multiplier up to sign, retaining ties and counting the root. A multiplier cheaper than every score minimizer would refute a universal rule."
+    }
+  ]
+}

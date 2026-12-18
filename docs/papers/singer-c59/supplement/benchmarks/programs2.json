@@ -1,0 +1,34 @@
+{
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "affinity": [
+    4
+  ],
+  "flags": [
+    "-std=c++20",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-pedantic"
+  ],
+  "difference": {
+    "source": "enumeration/enumerate.cpp",
+    "elapsed_s": 8.69,
+    "user_s": 8.669,
+    "system_s": 0.0082,
+    "max_individual_kib": 9600
+  },
+  "occupation": {
+    "source": "independent/enumerate.cpp",
+    "elapsed_s": 4.043,
+    "user_s": 4.0405,
+    "system_s": 0.0,
+    "max_individual_kib": 9600
+  },
+  "bbmc": {
+    "source": "baseline/bbmc.cpp",
+    "elapsed_s": 39.5531,
+    "user_s": 39.5024,
+    "system_s": 0.0276,
+    "max_individual_kib": 9600
+  }
+}

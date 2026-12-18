@@ -40,7 +40,7 @@ try {
     const anchors = Array.from(listing[index].querySelectorAll(".title-link, .actions a[href]"));
     assert.deepEqual(
       anchors.map((a) => a.getAttribute("href")),
-      [paper.html, paper.pdf, paper.zip],
+      [paper.html, paper.html, paper.pdf, paper.zip, paper.citation],
     );
     const button = listing[index].querySelector(".sources-link[data-dialog]")!;
     const modal = document.getElementById(button.getAttribute("data-dialog")!)!;

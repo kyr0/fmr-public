@@ -59,7 +59,14 @@ const id = timeline.startUtc.slice(0, 10);
 const included = papers.filter((p) => p.sessionId === id);
 if (!included.length) throw Error("No timed papers");
 const measured = analyze(timeline);
+// VERIFIED: (tests/session.test.ts) the metrics name the FMR version that produced the timed papers: the version of each paper's first revision. One
+// sentence names one version, so a second version stops the build until the text is reworded.
+const versions = new Set(included.map((p) => p.revisions[0]!.fmrVersion));
+if (versions.size !== 1) throw Error("The timed papers were made with different FMR versions");
+const counts = ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
 export const session = {
+  fmrVersion: [...versions][0]!,
+  count: counts[included.length - 1] ?? String(included.length),
   id,
   ...measured,
   startUtc: timeline.startUtc,
@@ -76,10 +83,10 @@ export function averageBadge(seconds: number) {
 
 export function sessionSection() {
   const s = session;
-  return `<section class="research-session" aria-labelledby="session-title">
+  return `<section class="research-session" id="about-numbers" aria-labelledby="session-title">
    <div class="session-date">METRICS</div>
-   <h3 id="session-title">Efficient AI Research In Numbers</h3>
-   <p>Research time includes AI-assisted exploration, proof development and verification. The average covers all papers with recorded research time.</p>
+   <h3 id="session-title">Cognitevo in numbers</h3>
+   <p>The following numbers represent the research time spent using FMR v${s.fmrVersion} to produce the first ${s.count} papers. This includes AI-assisted exploration, proof development and verification. The average covers all papers with recorded research time.</p>
    <dl class="session-facts">
      <div><dt>Preprints</dt><dd>${s.papers}</dd></div>
      <div><dt>Active research time</dt><dd>${formatTime(s.active)}</dd></div>

@@ -1,5 +1,27 @@
 import { expect, test } from "bun:test";
-import { block, nextTest, packing, prices } from "../scripts/figures.ts";
+import {
+  admissibleColoring,
+  block,
+  centreRate,
+  collisions,
+  completeGraph,
+  distances,
+  floret,
+  fourCycles,
+  network,
+  packingCells,
+  probeReply,
+  goldenAngle,
+  goldenSpiral,
+  goldenSquares,
+  neighbours,
+  nextTest,
+  packing,
+  phi,
+  prices,
+  quarterArc,
+  spiralRate,
+} from "../scripts/figures.ts";
 
 test("the C59 figure draws 24 copies that share no position", () => {
   const { size, tile, starts, turns } = packing;
@@ -45,4 +67,69 @@ test("the drawn strategy finds the state despite one wrong reply and costs at mo
         most = Math.max(most, cost);
       }
   expect(most).toBe(10);
+});
+
+test("the golden section cuts squares that shrink by φ and whose arcs lie on one logarithmic spiral", () => {
+  const close = (a: number[], b: number[]) => a.forEach((v, i) => expect(v).toBeCloseTo(b[i]!, 9));
+  const { squares, pole } = goldenSquares(1000, 11);
+  expect(squares[0]!.size).toBe(1000);
+  for (const [i, square] of squares.entries()) {
+    if (i) expect(squares[i - 1]!.size / square.size).toBeCloseTo(phi, 9);
+    if (i) close(quarterArc(squares[i - 1]!)[1], quarterArc(square)[0]);
+    // r = a·e^(bθ) with b = ln φ / (π/2) reaches the start of every arc after a whole number of quarter turns.
+    close(goldenSpiral(quarterArc(squares[0]!)[0], pole, (i * Math.PI) / 2), quarterArc(square)[0]);
+  }
+  expect(Math.exp(spiralRate * (Math.PI / 2))).toBeCloseTo(phi, 12);
+  // The flower's centre spiral shrinks by φ per full turn, a quarter of the golden rate.
+  const r = (t: number) => Math.hypot(...goldenSpiral([100, 0], [0, 0], t, centreRate));
+  expect(r(0) / r(2 * Math.PI)).toBeCloseTo(phi, 12);
+  // The pole lies on the diagonal of the rectangle and on the diagonal of the rectangle left after the first cut.
+  expect(pole[1] / pole[0]).toBeCloseTo(1 / phi, 9);
+  expect((1000 * phi - pole[0]) / pole[1]).toBeCloseTo((1000 * phi - 1000) / 1000, 9);
+});
+
+test("the sunflower places florets at golden angles, and its spirals join Fibonacci neighbours", () => {
+  expect((goldenAngle * 180) / Math.PI).toBeCloseTo(137.50776, 5);
+  const fibonacci = [1, 2];
+  while (fibonacci.at(-1)! < 1000) fibonacci.push(fibonacci.at(-1)! + fibonacci.at(-2)!);
+  // Vogel's model gives every floret the same area: the radius grows with the square root of the index.
+  expect(Math.hypot(...floret(400, 2))).toBeCloseTo(40, 9);
+  const links = neighbours(24, 520, 1);
+  // Two links per floret, except the last two, which have one and no later floret to join.
+  expect(links).toHaveLength(2 * (520 - 24 - 2) + 1);
+  for (const [a, b] of links) expect(fibonacci).toContain(b - a);
+});
+
+test("the explanation's packing steps match the paper: 480 cells, and a 25th copy always collides", () => {
+  const cells = packingCells();
+  expect(new Set(cells.map((c) => c.cell)).size).toBe(480);
+  expect(collisions(13).length).toBe(20);
+  // The interactive figure of the paper: an extra shift of 52 overlaps nine cells.
+  expect(collisions(52)).toHaveLength(9);
+  const fewest = Math.min(...Array.from({ length: packing.size }, (_, s) => collisions(s).length));
+  expect(fewest).toBe(3);
+  expect(collisions(125)).toHaveLength(3);
+});
+
+test("six points with one connection missing can avoid one-colour loops of four, and with it they cannot", () => {
+  const edges = completeGraph(network.size, [network.missing]);
+  const coloring = admissibleColoring(network.size, edges)!;
+  expect(coloring).toHaveLength(14);
+  for (const loop of fourCycles(network.size, edges))
+    expect(new Set(loop.map((i) => coloring[i])).size).toBeGreaterThan(1);
+  expect(fourCycles(4, completeGraph(4))).toHaveLength(3);
+  expect(admissibleColoring(network.size, completeGraph(network.size))).toBeUndefined();
+});
+
+test("the three disjoint Singer sets of order 5 produce every distance on 31 positions once", () => {
+  for (const set of block.sets)
+    expect(distances(set, block.size).sort((a, b) => a - b)).toEqual(
+      Array.from({ length: 30 }, (_, i) => i + 1),
+    );
+  expect(new Set(block.sets.flat()).size).toBe(18);
+});
+
+test("the cheapest probe pair of the binary example agrees on cell 0 and disagrees on cell 1", () => {
+  expect([probeReply(0, 0, true), probeReply(0, 0, false)]).toEqual([true, true]);
+  expect([probeReply(1, 1, true), probeReply(1, 1, false)]).toEqual([true, false]);
 });

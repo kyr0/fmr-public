@@ -2,6 +2,7 @@ import { expect, test } from "bun:test";
 import { Window } from "happy-dom";
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
+import explainers from "../src/explainers.json";
 import origins from "../src/origins.json";
 import catalog from "../src/papers.json";
 import { domains, isDomain } from "../src/catalog.ts";
@@ -26,14 +27,14 @@ test("initial document contains the complete directory without running JS", () =
   expect(new Set(ids).size).toBe(ids.length);
   expect(doc.querySelectorAll("li.paper")).toHaveLength(catalog.length);
   expect(doc.querySelectorAll(".filters button")).toHaveLength(Object.keys(domains).length + 1);
-  expect(doc.querySelectorAll(".dialog-content > p")).toHaveLength(4);
-  expect(doc.querySelector(".dialog-content > p")?.textContent).toMatch(/rigorous,\s+efficient/);
-  expect(html).toContain(readFileSync("src/about.html", "utf8").trim());
+  expect(doc.querySelectorAll("#about-dialog .about-body > h3").length).toBeGreaterThanOrEqual(9);
+  // The About text is served as written, with the papers and applications filled in where it marks them.
+  for (const part of readFileSync("src/about.html", "utf8")
+    .trim()
+    .split(/<!-- \w+ -->/))
+    expect(html).toContain(part.trim());
   expect(doc.querySelector(".no-js")?.getAttribute("href")).toBe("#about-dialog");
-  expect(doc.querySelector(".dialog-title")?.textContent).toBe("About FMR");
-  expect(doc.querySelector(".dialog-content strong")?.textContent).toBe(
-    "Formal Metaframework for Reasoning (FMR)",
-  );
+  expect(doc.querySelector(".dialog-title")?.textContent).toBe("About Cognitevo");
 });
 
 test("all rendered paths are portable and resolve, including inline icons", () => {
@@ -53,9 +54,25 @@ test("all rendered paths are portable and resolve, including inline icons", () =
         "ccj.pku.edu.cn",
         "drops.dagstuhl.de",
         "www.combinatorics.org",
+        "www.renyi.hu",
         "creativecommons.org",
+        "x.com",
+        "www.linkedin.com",
+        "bsky.app",
+        "wa.me",
+        "t.me",
       ]).toContain(new URL(ref).hostname);
       expect(ref).not.toContain("utm_");
+      continue;
+    }
+    // The author's address is the only one on the site, always with a subject that names the request.
+    if (ref.startsWith("mailto:") && !ref.startsWith("mailto:?")) {
+      expect(ref).toMatch(/^mailto:info@aron-homberg\.de\?subject=Cognitevo%3A%20[A-Za-z0-9%]+$/);
+      continue;
+    }
+    if (ref.startsWith("mailto:?")) {
+      // The share mail leaves the recipient to the reader and names no address.
+      expect(ref).not.toContain("@");
       continue;
     }
     expect(ref).not.toMatch(/^(?:[a-z]+:|\/|\.\.\/)/i);
@@ -66,27 +83,43 @@ test("all rendered paths are portable and resolve, including inline icons", () =
     expect(existsSync("docs/" + match[1])).toBe(true);
   }
   expect(html).not.toContain("defuss.org");
-  expect(readFileSync("docs/CNAME", "utf8")).toBe("fmr.aron-homberg.de\n");
+  expect(readFileSync("docs/CNAME", "utf8")).toBe("cognitevo.aron-homberg.de\n");
   expect(existsSync("docs/.nojekyll")).toBe(true);
 });
 
-test("paper, PDF and ZIP are three independent links to matching artifacts", () => {
+test("paper, PDF and ZIP are independent links to matching artifacts", () => {
   for (const paper of catalog) {
     const el = doc.querySelector("#paper-" + paper.slug)!;
     if (!isDomain(paper.domain)) throw new Error("Unknown domain");
     expect(el.querySelector(".subject")?.textContent).toBe(domains[paper.domain]);
     expect(el.querySelector(".ribbon")?.textContent).toBe("Preprint");
     expect(el.querySelector("time")?.getAttribute("datetime")).toBe(paper.date);
-    const links = el.querySelectorAll(".title-link, .actions a[href]");
-    expect(links).toHaveLength(3);
+    const links = el.querySelectorAll(".title-link, .actions a[href]:not(.read)");
+    expect(links).toHaveLength(4);
     const folder = "papers/" + paper.slug;
     expect(links[0].getAttribute("href")).toBe(folder + "/" + paper.html);
-    expect(links[0].textContent).toBe(paper.title);
+    // With the script, the card opens the explanation; the footer link reads the paper directly.
+    expect(links[0].getAttribute("data-dialog")).toBe("explain-" + paper.slug);
+    expect(el.querySelector(".actions a.read")?.getAttribute("href")).toBe(
+      links[0].getAttribute("href"),
+    );
+    // The card link takes its name from the title, which stays plain text so that it can be selected.
+    expect(doc.getElementById(links[0].getAttribute("aria-labelledby")!)?.textContent).toBe(
+      paper.title,
+    );
     expect(links[1].getAttribute("href")).toBe(folder + "/" + paper.pdf);
+    // The paper and its PDF open in a new tab, so the directory stays where the reader left it.
+    expect(links[1].getAttribute("target")).toBe("_blank");
+    expect(el.querySelector(".actions a.read")?.getAttribute("target")).toBe("_blank");
     expect(links[1].textContent).toBe("PDF");
     expect(links[2].getAttribute("href")).toBe(folder + ".zip");
     expect(links[2].getAttribute("download")).toBe(paper.slug + ".zip");
     expect(links[2].textContent).toBe("ZIP");
+    // The BibTeX button downloads the citation that the archive itself carries.
+    expect(links[3].textContent).toBe("BibTeX");
+    expect(links[3].getAttribute("href")).toBe(folder + "/" + paper.citation);
+    expect(links[3].getAttribute("download")).toBe(paper.slug + ".bib");
+    expect(readFileSync("docs/" + folder + "/" + paper.citation, "utf8")).toContain("@");
     expect(hash("docs/" + folder + ".zip")).toBe(paper.sha256);
     expect(readFileSync("docs/" + folder + "/" + paper.html, "utf8")).toContain(paper.title);
     expect(
@@ -145,7 +178,7 @@ test("average badges and About use the same timed cohort", () => {
   }
   const section = doc.querySelector("#about-dialog .research-session")!;
   expect(section.querySelector(".session-date")?.textContent).toBe("METRICS");
-  expect(section.querySelector("h3")?.textContent).toBe("Efficient AI Research In Numbers");
+  expect(section.querySelector("h3")?.textContent).toBe("Cognitevo in numbers");
   expect(Array.from(section.querySelectorAll(".session-facts dd"), (el) => el.textContent)).toEqual(
     ["3", "12h 28m", "4h 09m"],
   );
@@ -172,9 +205,79 @@ test("average badges and About use the same timed cohort", () => {
   );
 });
 
+test("each card asks its everyday question above the title and labels the result as the proven answer", () => {
+  for (const p of catalog) {
+    const title = doc.querySelector("#paper-" + p.slug + " .card-title")!;
+    const badge = title.previousElementSibling!;
+    expect(badge.className).toBe("badge goal");
+    // The user asked for the title of the plain-language explanation here.
+    const question = explainers[p.slug as keyof typeof explainers].question;
+    expect(badge.textContent).toBe(question);
+    expect(doc.getElementById("explain-" + p.slug + "-title")?.textContent).toBe(question);
+    const result = doc.querySelector("#paper-" + p.slug + " .card-description")!;
+    const heading = result.previousElementSibling!;
+    expect(heading.matches("h3.solution")).toBe(true);
+    expect(heading.textContent).toBe("Proven answer:");
+    expect(heading.querySelector("use")!.getAttribute("href")).toBe("#i-CircleCheck");
+    expect(result.textContent).toBe(p.summary);
+  }
+});
+
+test("each illustration names the FMR version that the paper's AI disclosure states", () => {
+  for (const p of catalog) {
+    const note = doc.querySelector("#paper-" + p.slug + " .card-media .version")!;
+    expect(note.textContent).toBe("FMR v" + p.revisions[0]!.fmrVersion);
+    const paper = readFileSync("docs/papers/" + p.slug + "/" + p.html, "utf8");
+    expect(paper).toContain(
+      "Formal Metaframework for Reasoning (FMR) v" + p.revisions[0]!.fmrVersion + " ",
+    );
+    // Where the current edition's disclosure names the FMR version of its revision, the history agrees. Revision 3
+    // names none; its version, v0.5.46, comes from the author.
+    const named = paper.match(/with v(\d+\.\d+\.\d+) for proof review/);
+    if (named) expect(p.revisions.at(-1)!.fmrVersion).toBe(named[1]!);
+  }
+});
+
+test("the 404 page forwards every file name of an earlier revision to the current file", () => {
+  const page = readFileSync("docs/404.html", "utf8");
+  const moved = JSON.parse(page.match(/const moved = (\{.*\});/)![1]!);
+  for (const p of catalog)
+    for (const [from, to] of Object.entries(p.moved)) {
+      expect(moved[`/papers/${p.slug}/${from}`]).toBe(`/papers/${p.slug}/${to}`);
+      expect(existsSync(`docs/papers/${p.slug}/${to}`)).toBe(true);
+      expect(existsSync(`docs/papers/${p.slug}/${from}`)).toBe(false);
+    }
+});
+
+test("each card lists its revisions in a collapsed timeline and names the current one beside its date", () => {
+  for (const p of catalog) {
+    const card = doc.querySelector("#paper-" + p.slug)!;
+    const history = card.querySelector("details.revisions")!;
+    expect(history.hasAttribute("open")).toBe(false);
+    expect(history.querySelector("summary")!.textContent).toBe("Revision history");
+    const items = [...history.querySelectorAll("ol.timeline > li.timeline-item")];
+    expect(items).toHaveLength(p.revisions.length);
+    for (const [i, r] of p.revisions.entries()) {
+      expect(items[i]!.querySelector(".timeline-title")!.textContent).toBe(
+        "Rev. " + (i + 1) + " · FMR v" + r.fmrVersion,
+      );
+      expect(items[i]!.querySelector(".timeline-description")!.textContent).toBe(r.note);
+      expect(items[i]!.querySelector("time")!.getAttribute("datetime")).toBe(r.date);
+    }
+    expect(items.at(-1)!.querySelector(".timeline-dot")!.getAttribute("data-variant")).toBe(
+      "active",
+    );
+    expect(p.revisions.at(-1)!.date).toBe(p.date);
+    const revision = card.querySelector(".meta .edition .revision")!;
+    expect(revision.textContent).toBe("Rev. " + p.revisions.length);
+    expect(revision.nextElementSibling!.getAttribute("datetime")).toBe(p.date);
+    expect(card.querySelector(".card-footer .revision")).toBeNull();
+  }
+});
+
 test("source panels distinguish the two documented cases from the independent optimization result", () => {
   expect(doc.querySelectorAll(".source-dialog")).toHaveLength(3);
-  expect(Object.keys(origins.sources)).toHaveLength(9);
+  expect(Object.keys(origins.sources)).toHaveLength(13);
   expect(JSON.parse(readFileSync("docs/problem-origins.json", "utf8"))).toEqual(origins);
   const items = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!)
     .mainEntity.itemListElement;
@@ -184,9 +287,7 @@ test("source panels distinguish the two documented cases from the independent op
     expect(panel.querySelector("p")!.textContent).toBe(p.problem);
     const heading = panel.querySelector("h3")!.textContent;
     expect(heading).toBe(
-      p.slug === "binary-probes"
-        ? "Original optimization potential"
-        : "Answering an open math problem",
+      p.slug === "binary-probes" ? "Problem statement:" : "Open problem statement:",
     );
     expect(doc.querySelector("#paper-" + p.slug + " .subject use")!.getAttribute("href")).toBe(
       "#i-Exclamation",
@@ -199,6 +300,7 @@ test("source panels distinguish the two documented cases from the independent op
     const dialog = doc.getElementById(id)!;
     expect(dialog.textContent).not.toContain(String.fromCharCode(96));
     expect(dialog.querySelector("h3")!.textContent).toBe(p.title);
+    expect(dialog.querySelector(".research-link")!.getAttribute("target")).toBe("_blank");
     expect(dialog.querySelector(".research-link")!.getAttribute("href")).toBe(
       origin.files.questionInPaper,
     );
@@ -208,7 +310,8 @@ test("source panels distinguish the two documented cases from the independent op
     for (const [j, ref] of origin.references.entries()) {
       const src = origins.sources[ref.source as keyof typeof origins.sources];
       expect(refs[j].querySelector("h4 a")!.getAttribute("href")).toBe(src.url);
-      expect(refs[j].textContent).toContain(src.locator);
+      // A reference may cite another part of a shared source than the source record names.
+      expect(refs[j].textContent).toContain((ref as { locator?: string }).locator ?? src.locator);
       for (const author of src.authors) expect(refs[j].textContent).toContain(author);
       if (src.doiUrl) expect(refs[j].querySelector(".doi")!.getAttribute("href")).toBe(src.doiUrl);
     }
@@ -238,4 +341,121 @@ test("the hosted mirror has exactly the same bytes as GitHub Pages", () => {
   const files = list("docs");
   expect(list("dist")).toEqual(files);
   for (const file of files) expect(hash("docs/" + file)).toBe(hash("dist/" + file));
+});
+
+test("each paper has a plain-language explanation that names other papers by title", () => {
+  const titles = new Map(catalog.map((p) => [p.slug, p.title]));
+  for (const paper of catalog) {
+    const modal = doc.getElementById("explain-" + paper.slug)!;
+    expect(modal.tagName).toBe("DIALOG");
+    expect(modal.querySelector(".dialog-title")?.textContent).toMatch(/\?$/);
+    expect(modal.querySelector(".dialog-titles .badge")?.textContent).toBe("In everyday language");
+    // Vertical steps on the left, one figure per step on the right, the first step current.
+    const steps = modal.querySelectorAll(".steps[data-orientation=vertical] > .step");
+    const figures = modal.querySelectorAll(".explain-figure");
+    expect(steps.length).toBeGreaterThanOrEqual(5);
+    expect(figures).toHaveLength(steps.length);
+    expect(steps[0]!.getAttribute("aria-current")).toBe("step");
+    for (const [i, figure] of Array.from(figures).entries()) {
+      expect(figure.querySelector("img")?.getAttribute("src")).toBe(
+        `assets/explain/${paper.slug}-${i + 1}.svg`,
+      );
+      expect(figure.querySelector("figcaption")?.textContent?.trim()).toBeTruthy();
+    }
+    // The explanation repeats the card's buttons, with a share popover of its own.
+    const card = doc.getElementById("paper-" + paper.slug)!;
+    const hrefs = (el: typeof card) =>
+      Array.from(el.querySelectorAll(".actions a[href]"), (a) => a.getAttribute("href"));
+    expect(hrefs(modal)).toEqual(hrefs(card));
+    const share = modal.querySelector(".actions button.share")!.getAttribute("popovertarget")!;
+    expect(modal.querySelector("#" + share)?.matches(".share-popover")).toBe(true);
+    expect(doc.querySelectorAll("#" + share)).toHaveLength(1);
+    const text = modal.textContent!;
+    // The user asked for references by paper name, not by position in the list.
+    expect(text).not.toMatch(
+      /\b(first|second|third|previous|earlier|before) (problem|investigation|paper)\b/i,
+    );
+    expect(text).not.toContain("{paper:");
+    for (const link of modal.querySelectorAll("p a[data-dialog]")) {
+      const slug = link.getAttribute("data-dialog")!.replace("explain-", "");
+      expect(link.textContent).toBe(`“${titles.get(slug)}”`);
+      expect(link.getAttribute("href")).toBe("#explain-" + slug);
+    }
+  }
+  expect(
+    doc.querySelectorAll('#explain-binary-probes p a[data-dialog="explain-singer-c59"]'),
+  ).toHaveLength(1);
+});
+
+test("About names the first three preprints, links each to its explanation and lists contents for every section", () => {
+  const about = doc.getElementById("about-dialog")!;
+  const text = about.textContent!;
+  expect(text).toContain("My first three published research preprints");
+  expect(text).not.toContain("Cogitevo");
+  // One sentence per paper, with links that open its explanation and the paper itself.
+  for (const paper of catalog) {
+    const head = about.querySelector(`#about-paper-${paper.slug}`)!;
+    expect(head.textContent).toContain(explainers[paper.slug as keyof typeof explainers].question);
+    const links = head.nextElementSibling!.nextElementSibling!.querySelectorAll("a");
+    expect(links[0]!.getAttribute("data-dialog")).toBe("explain-" + paper.slug);
+    expect(links[1]!.getAttribute("href")).toBe(`papers/${paper.slug}/${paper.html}`);
+  }
+  // Five direct applications in five different fields, each opening the last step of its paper's explanation. The
+  // network result is basic research and names none.
+  const items = about.querySelectorAll(".about-applications li");
+  expect(items).toHaveLength(5);
+  const fields = Array.from(items, (li) => li.querySelector("strong")!.textContent);
+  expect(new Set(fields).size).toBe(5);
+  for (const li of items) {
+    const link = li.querySelector("a[data-dialog]")!;
+    expect(link.getAttribute("data-dialog")).not.toBe("explain-ramsey-c4");
+    const steps = doc.querySelectorAll(`#${link.getAttribute("data-dialog")} .step`).length;
+    expect(link.getAttribute("data-dialog-step")).toBe(String(steps - 1));
+  }
+  // The contents are built from the headings, so every entry has a target in the dialog.
+  const entries = about.querySelectorAll(".paper-toc a[data-about-section]");
+  expect(entries.length).toBeGreaterThanOrEqual(10);
+  for (const a of entries) {
+    const id = a.getAttribute("href")!.slice(1);
+    expect(about.querySelector("#" + id)).not.toBeNull();
+    expect(id).toBe("about-" + a.getAttribute("data-about-section"));
+  }
+});
+
+test("the last step of every explanation is about real-life applications, each named by its field", () => {
+  const counts = { "singer-c59": 3, "ramsey-c4": 0, "binary-probes": 2 };
+  for (const paper of catalog) {
+    const steps = doc.querySelectorAll(`#explain-${paper.slug} .step`);
+    const last = steps[steps.length - 1]!;
+    expect(last.querySelector(".step-title")?.textContent).toBe("Real-life applications");
+    expect(last.querySelectorAll("li strong")).toHaveLength(
+      counts[paper.slug as keyof typeof counts],
+    );
+  }
+});
+
+test("the hero layers the golden section, the flower and its spiral about one pole", () => {
+  const view = (name: string) =>
+    readFileSync(`docs/assets/golden-${name}.svg`, "utf8")
+      .match(/viewBox="([^"]+)"/)![1]!
+      .split(" ")
+      .map(Number);
+  const [, , width, height] = view("section");
+  expect(doc.querySelector(".hero .golden")?.getAttribute("aria-hidden")).toBe("true");
+  for (const name of ["section", "flower", "hole"]) {
+    const image = doc.querySelector(".hero .golden img.golden-" + name)!;
+    expect(image.getAttribute("alt")).toBe("");
+    expect(image.getAttribute("src")).toBe(`assets/golden-${name}.svg`);
+    if (name === "section") continue;
+    // The user asked for the flower's centre on the pole: each square layer is centred on the section's centre, and
+    // takes its share of the section's width on the page.
+    const [x, y, side, tall] = view(name);
+    expect(side).toBe(tall!);
+    expect(x! + side! / 2).toBeCloseTo(width! / 2, 1);
+    expect(y! + side! / 2).toBeCloseTo(height! / 2, 1);
+    expect(parseFloat(image.getAttribute("style")!.replace("width:", ""))).toBeCloseTo(
+      (100 * side!) / width!,
+      2,
+    );
+  }
 });

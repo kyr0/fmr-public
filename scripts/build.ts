@@ -13,9 +13,12 @@ import symbols from "../src/icons.json";
 import papers from "../src/papers.json";
 import { bundle, componentStyles, notices } from "./bundle.ts";
 import { heroMotion, illustrations } from "./art.ts";
-import { session, averageBadge, formatTime, sessionSection } from "./session.ts";
+import { session, averageBadge, formatTime } from "./session.ts";
+import { aboutDialog } from "./about.ts";
+import { explainFigures } from "./explain-art.ts";
+import { explainDialog, explanationQuestion } from "./explainers.ts";
 import { citations, originFor, problemPanel, referenceKeywords, sourceDialog } from "./origins.ts";
-import { dialog, esc, icon, shortDate } from "./markup.ts";
+import { esc, icon, shortDate } from "./markup.ts";
 import origins from "../src/origins.json";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
@@ -28,26 +31,37 @@ const report = Bun.spawnSync(["python3", "scripts/papers.py", "--extract"], {
 if (report.exitCode !== 0) throw new Error("Paper verification failed");
 mkdirSync("docs/assets", { recursive: true });
 cpSync("assets", "docs/assets", { recursive: true });
-illustrations();
+const golden = illustrations();
+const figures = explainFigures();
 const [initial, main] = await Promise.all([bundle("src/theme-init.ts"), bundle("src/main.ts")]);
 
 const catalog = papers.map((p) => {
   const root = "papers/" + p.slug;
-  if (!isDomain(p.domain) || !existsSync("docs/assets/" + p.slug + ".svg"))
-    throw new Error("Invalid domain or missing art for " + p.slug);
+  const revisionsValid =
+    p.revisions.length > 0 &&
+    p.revisions.at(-1)!.date === p.date &&
+    p.revisions.every(
+      (r) =>
+        /^\d{4}-\d\d-\d\d$/.test(r.date) && /^\d+\.\d+\.\d+$/.test(r.fmrVersion) && r.note.trim(),
+    );
+  if (!isDomain(p.domain) || !revisionsValid || !existsSync("docs/assets/" + p.slug + ".svg"))
+    throw new Error("Invalid domain, revisions or missing art for " + p.slug);
+  // The badge above the title asks the question of the plain-language explanation.
+  const goal = explanationQuestion(p.slug);
   return {
     ...p,
-    keywords: [p.keywords, p.problem, referenceKeywords(originFor(p.slug))].join(" "),
+    goal,
+    keywords: [p.keywords, goal, p.problem, referenceKeywords(originFor(p.slug))].join(" "),
     problemType: originFor(p.slug).originType,
     label: domains[p.domain],
     html: root + "/" + p.html,
     pdf: root + "/" + p.pdf,
     zip: root + ".zip",
-    citation: root + "/citation.bib",
+    citation: root + "/" + p.citation,
     supplement: root + "/supplement/README.md",
   };
 });
-const brand = `<a href="./index.html" class="brand" aria-label="FMR home"><img width="46" height="41" src="assets/mark.svg" alt="">FMR</a>`;
+const brand = `<a href="./index.html" class="brand" aria-label="Cognitevo home"><img width="52" height="41" src="assets/cognitevo-logo.svg" alt="">Cognitevo</a>`;
 const count = catalog.length;
 const filter = (group: Group, label: string) =>
   `<button type="button" class="btn filter" data-variant="outline" aria-pressed="${group === "all"}" data-group="${group}" aria-controls="catalog">${group === "all" ? esc(label) + `<span class="count">${count}</span>` : `<span class="swatch"></span>${esc(label)}`}</button>`;
@@ -66,28 +80,142 @@ function paperStats(p: (typeof catalog)[number]) {
  title="${label}" aria-label="${label}. View metrics" aria-haspopup="dialog" aria-controls="about-dialog">${value}</button><span class="average no-js" title="${label}">${value}</span>`;
 }
 
+// The defuss-shadcn share popover. The link opens the card in the directory, whose page carries the preview tags that
+// the manuscripts lack. The browser opens the popover from popovertarget; the page script copies and offers the native
+// share sheet. Without JavaScript the link stays selectable in its field.
+const networks = {
+  x: '<path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L.8 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20Z"/>',
+  linkedin:
+    '<path d="M5 3.5A2.5 2.5 0 1 1 5 8.5 2.5 2.5 0 0 1 5 3.5ZM3 10h4v11H3V10Zm7 0h3.8v1.6h.1c.5-1 1.8-1.9 3.6-1.9 3.9 0 4.5 2.5 4.5 5.8V21h-4v-4.9c0-1.2 0-2.7-1.7-2.7s-2 1.3-2 2.6v5h-4V10Z"/>', // Bluesky, WhatsApp and Telegram: Simple Icons 16.30.0, CC0-1.0 (assets/Simple-Icons-LICENSE.txt).
+  bluesky:
+    '<path d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/>',
+  whatsapp:
+    '<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>',
+  telegram:
+    '<path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>',
+};
+function sharePopover(p: (typeof catalog)[number], title: string, id: string) {
+  // A deep link: the directory opens the paper's explanation, and its preview tags describe the site.
+  const url = site + "?paper=" + p.slug;
+  const e = encodeURIComponent;
+  // LinkedIn's offsite share takes only a link; its post composer, Bluesky and WhatsApp take the whole text.
+  const text = p.title + "\n" + url;
+  const logo = (path: string) =>
+    `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">${path}</svg>`;
+  const intent = (href: string, label: string, body: string) =>
+    `<li><a class="btn" data-variant="outline" data-size="icon-sm" href="${href}" target="_blank" rel="noopener" aria-label="${label}">${body}</a></li>`;
+  const copy = `data-share="copy" data-url="${url}"`;
+  const button = `<button type="button" class="badge share" data-variant="outline" popovertarget="${id}" aria-label="Share ${title}">${icon("Share")}<span>Share</span></button>`;
+  const popover = `<div class="popover share-popover" id="${id}" popover data-side="top" data-align="end">
+          <div class="popover-header"><p class="popover-title">Share this paper</p><p class="popover-description">The link opens its explanation in everyday language.</p></div>
+          <div class="popover-content">
+            <div class="mk-share-links-url"><input class="input" data-size="sm" readonly value="${url}" aria-label="Link to ${title}"><button type="button" class="btn js-only" data-size="sm" ${copy}>${icon("Copy")}Copy</button></div>
+            <div class="mk-share-links" role="group" aria-label="Share ${title}">
+              <span class="mk-share-links-label">Share</span>
+              <ul class="mk-share-links-list">
+                ${intent(`https://x.com/intent/post?url=${e(url)}&amp;text=${e(p.title)}`, "Share on X", logo(networks.x))}
+                ${intent(`https://www.linkedin.com/feed/?shareActive=true&amp;text=${e(text)}`, "Share on LinkedIn", logo(networks.linkedin))}
+                ${intent(`https://bsky.app/intent/compose?text=${e(text)}`, "Share on Bluesky", logo(networks.bluesky))}
+                ${intent(`https://wa.me/?text=${e(text)}`, "Share on WhatsApp", logo(networks.whatsapp))}
+                ${intent(`https://t.me/share/url?url=${e(url)}&amp;text=${e(p.title)}`, "Share on Telegram", logo(networks.telegram))}
+                <li><a class="btn" data-variant="outline" data-size="icon-sm" href="mailto:?subject=${e(p.title)}&amp;body=${e(p.title + "\n" + url)}" aria-label="Share by email">${icon("Mail")}</a></li>
+                <li hidden data-native><button type="button" class="btn" data-variant="outline" data-size="icon-sm" data-share="native" data-url="${url}" data-title="${esc(p.title)}" aria-label="More ways to share">${icon("Share")}</button></li>
+              </ul>
+            </div>
+            <output class="mk-share-links-status"></output>
+          </div>
+        </div>`;
+  return { button, popover };
+}
+
+// The newest revision is the edition the card links to, so its dot is active.
+function revisionHistory(revisions: { date: string; fmrVersion: string; note: string }[]) {
+  const items = revisions.map(
+    (r, i) => `<li class="timeline-item">
+          <div class="timeline-dot"${i === revisions.length - 1 ? ' data-variant="active"' : ""}></div>
+          <div class="timeline-content">
+            <p class="timeline-title">Rev. ${i + 1} · FMR v${r.fmrVersion}</p>
+            <p class="timeline-description">${esc(r.note)}</p>
+            <time class="timeline-time" datetime="${r.date}">${shortDate(r.date)}</time>
+          </div>
+        </li>`,
+  );
+  return `<details class="collapsible revisions" data-variant="ghost" data-marker="arrow">
+        <summary class="collapsible-trigger">${icon("History")}Revision history</summary>
+        <div class="collapsible-content"><ol class="timeline" data-density="compact">
+        ${items.join("\n        ")}
+        </ol></div>
+      </details>`;
+}
+
+// The golden section, the flower and the spiral at its centre are layers that turn about the pole, so the browser
+// turns finished images instead of drawing a frame. The two square layers take their share of the full width.
+function goldenLayers() {
+  const [w, h] = golden.size;
+  const square = (name: string, half: number) =>
+    `<img class="golden-${name}" src="assets/golden-${name}.svg" alt="" width="${2 * half}" height="${2 * half}" style="width:${((200 * half) / w).toFixed(3)}%">`;
+  // The halo behind the head reaches just past the longest petals, as a share of the section's width and height.
+  const halo = `--halo-x:${((100 * golden.halo) / w).toFixed(2)}%;--halo-y:${((100 * golden.halo) / h).toFixed(2)}%`;
+  return `<div class="golden" aria-hidden="true" style="${halo}">
+        <img class="golden-section" src="assets/golden-section.svg" alt="" width="${w}" height="${h}">
+        ${square("flower", golden.flower)}
+        ${square("hole", golden.hole)}
+      </div>`;
+}
+
+// The card and its explanation share these buttons, so the paper is one click away in both.
+function actions(p: (typeof catalog)[number], shareId: string) {
+  const title = esc(p.title);
+  const share = sharePopover(p, title, shareId);
+  return `<div class="card-footer actions">
+        <a class="read" href="${p.html}" target="_blank" rel="noopener" aria-label="Read paper: ${title}, opens in a new tab">${icon("BookOpen")}<span>Read<span class="more"> paper</span></span></a>
+        <a class="badge" data-variant="outline" aria-label="Open PDF of ${title}, opens in a new tab" title="Open PDF · ${fileSize(p.pdf)}" href="${p.pdf}" target="_blank" rel="noopener">${icon("FileText")}PDF</a>
+        <a class="badge" data-variant="outline" aria-label="Download ZIP of ${title}" title="Download complete ZIP · ${fileSize(p.zip)}" href="${p.zip}" download="${p.slug}.zip">${icon("FileArchive")}ZIP</a>
+        <a class="badge" data-variant="outline" aria-label="Download BibTeX of ${title}" title="Download the BibTeX citation" href="${p.citation}" download="${p.slug}.bib">${icon("Quote")}BibTeX</a>
+        ${share.button}
+      </div>
+      ${share.popover}`;
+}
+
 function card(p: (typeof catalog)[number]) {
   const title = esc(p.title);
   const displayTitle = title.replace(/\b[a-zA-Z]+-[a-zA-Z]+\b/g, '<span class="term">$&</span>');
   return `<li class="card paper" data-domain="${p.domain}" data-author="${esc(p.author)}" data-keywords="${esc(p.keywords)}" id="paper-${p.slug}">
     <span class="ribbon">Preprint</span>
-    <div class="card-media texture" aria-hidden="true"><img src="assets/${p.slug}.svg" width="400" height="160" alt=""></div>
+    <div class="card-media texture"><img src="assets/${p.slug}.svg" width="400" height="160" alt=""><span class="version">FMR v${p.revisions[0]!.fmrVersion}</span></div>
     <div class="card-body">
-      <div class="meta"><span class="subject">${icon("Exclamation")}${esc(p.label)}</span><time datetime="${p.date}">${shortDate(p.date)}</time>${paperStats(p)}</div>
-      <h2 class="card-title"><a class="title-link" href="${p.html}">${displayTitle}</a></h2>
+      <div class="card-main">
+      <div class="meta"><span class="subject">${icon("Exclamation")}${esc(p.label)}</span><span class="edition"><span class="revision">Rev. ${p.revisions.length}</span><time datetime="${p.date}">${shortDate(p.date)}</time></span>${paperStats(p)}</div>
+      <span class="badge goal">${esc(p.goal)}</span>
+      <h2 class="card-title" id="title-${p.slug}">${displayTitle}</h2>
+      <a class="title-link" href="${p.html}" aria-labelledby="title-${p.slug}" data-dialog="explain-${p.slug}"></a>
       ${problemPanel(p.slug, p.problem)}
+      <h3 class="solution">${icon("CircleCheck")}Proven answer:</h3>
       <p class="card-description">${esc(p.summary)}</p>
-      <div class="card-footer actions">
-        <span class="read" aria-hidden="true">${icon("BookOpen")}Read paper</span>
-        <a class="badge" data-variant="outline" aria-label="Open PDF of ${title}" title="Open PDF · ${fileSize(p.pdf)}" href="${p.pdf}">${icon("FileText")}PDF</a>
-        <a class="badge" data-variant="outline" aria-label="Download ZIP of ${title}" title="Download complete ZIP · ${fileSize(p.zip)}" href="${p.zip}" download="${p.slug}.zip">${icon("FileArchive")}ZIP</a>
+      </div>
+      <div class="card-end">
+      ${revisionHistory(p.revisions)}
+      ${actions(p, "share-" + p.slug)}
       </div>
     </div>
   </li>`;
 }
 
 const paperLicense = "https://creativecommons.org/licenses/by/4.0/";
-const host = "fmr.aron-homberg.de";
+// The hero card invites mathematicians to review, champion or propose research. About states the full terms.
+// The address appears only inside mailto links, each with a subject that names the request.
+const mailto = (subject: string) =>
+  `mailto:info@aron-homberg.de?subject=${encodeURIComponent("Cognitevo: " + subject)}`;
+const involve = `<aside class="involve" aria-labelledby="involve-title">
+          <h2 id="involve-title">Get involved</h2>
+          <ul>
+            <li><strong>Review a paper.</strong> I welcome feedback from the math community and, if you wish, publish your review here.</li>
+            <li><strong>Champion a preprint.</strong> Verify it, write a professional review of two or more pages, and publish it as primary author with my written consent; I stay second author.</li>
+            <li><strong>Research with FMR.</strong> We work on a topic in your field using FMR. You will be the primary author.</li>
+          </ul>
+          <p class="involve-foot"><a href="${mailto("Get involved")}">Email me</a><a href="#about-involved" data-dialog="about-dialog" data-section="involved">Details</a></p>
+        </aside>`;
+const host = "cognitevo.aron-homberg.de";
 const site = `https://${host}/`;
 const framework = "Formal Metaframework for Reasoning (FMR)";
 const summary =
@@ -138,6 +266,7 @@ const jsonLD = JSON.stringify({
         about: p.label,
         description: p.summary,
         creativeWorkStatus: "Preprint",
+        version: p.revisions.length,
         license: paperLicense,
         citation: citations(originFor(p.slug)),
         encoding: { "@type": "MediaObject", encodingFormat: "application/pdf", contentUrl: p.pdf },
@@ -161,7 +290,7 @@ const html = `<!doctype html>
     .map(([property, content]) => `<meta property="${property}" content="${esc(content)}">`)
     .join("\n  ")}
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="icon" type="image/svg+xml" href="assets/cognitevo-logo.svg">
   <link rel="alternate" type="application/json" title="Paper catalog" href="papers.json">
   <link rel="alternate" type="application/json" title="Problem origins" href="problem-origins.json">
   <script>${initial}</script>
@@ -181,8 +310,8 @@ const html = `<!doctype html>
       ${brand}
       <nav aria-label="Main">
         <a class="selected" href="#papers" aria-current="page">Papers</a>
-        <button id="about" type="button" class="js-only" aria-haspopup="dialog" aria-controls="about-dialog">About FMR</button>
-        <a href="#about-dialog" class="no-js">About FMR</a>
+        <button id="about" type="button" class="js-only" aria-haspopup="dialog" aria-controls="about-dialog" aria-label="About Cognitevo">About<span class="more"> Cognitevo</span></button>
+        <a href="#about-dialog" class="no-js" aria-label="About Cognitevo">About<span class="more"> Cognitevo</span></a>
         <span class="separator js-only" aria-hidden="true"></span>
         <button type="button" class="btn square js-only" id="theme" data-variant="ghost" data-size="icon" aria-label="Use dark theme" title="Use dark theme">${icon("Moon", "moon")}${icon("Sun", "sun")}</button>
       </nav>
@@ -192,8 +321,9 @@ const html = `<!doctype html>
     <div class="stage">
     <div class="hero texture">
       <div class="spectrum" aria-hidden="true"><img src="assets/spectrum.svg" alt="" width="1000" height="370" fetchpriority="high"></div>
+      ${goldenLayers()}
       <div class="wrap intro">
-        <p class="eyebrow">Formal Metaframework for Reasoning</p>
+        <p class="eyebrow">Results of the Formal Metaframework for Reasoning (FMR)</p>
         <h1>Public Papers</h1>
         <form id="finder" role="search" class="js-only">
           ${icon("Search")}
@@ -201,6 +331,7 @@ const html = `<!doctype html>
           <kbd id="shortcut" aria-hidden="true" class="kbd">/</kbd>
           <button type="button" id="clear" hidden aria-label="Clear search">${icon("X")}</button>
         </form>
+        ${involve}
       </div>
     </div>
     ${heroMotion()}
@@ -231,8 +362,9 @@ const html = `<!doctype html>
       </div>
     </section>
   </main>
-  ${dialog("about-dialog", "About FMR", read("src/about.html").trim() + "\n" + sessionSection())}
+  ${aboutDialog(catalog)}
   ${catalog.map((p) => sourceDialog(p.slug, p.domain)).join("\n")}
+  ${catalog.map((p) => explainDialog(p, catalog, actions(p, "share-explain-" + p.slug), figures)).join("\n")}
   <footer class="wrap bar">
     <span>© ${Math.max(...catalog.map((p) => Number(p.date.slice(0, 4))))} Aron Homberg · Papers licensed under <a href="${paperLicense}" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a></span>
     <nav aria-label="Footer"><a href="citations.bib" download>Export BibTeX</a><a href="#top">Back to top</a></nav>
@@ -243,6 +375,41 @@ const html = `<!doctype html>
 
 out(".nojekyll", "");
 out("CNAME", host + "\n");
+// VERIFIED: (scripts/check-browser.ts) GitHub Pages answers a missing path with 404.html, and so does scripts/serve.ts.
+// A revision may rename its files, so this page forwards the names of earlier revisions to the current files. Links
+// shared before the update keep working without copies of old files beside the sealed paper folders.
+const moved = Object.fromEntries(
+  papers.flatMap((p) =>
+    Object.entries(p.moved).map(([from, to]) => [
+      `/papers/${p.slug}/${from}`,
+      `/papers/${p.slug}/${to}`,
+    ]),
+  ),
+);
+out(
+  "404.html",
+  `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Not found | Cognitevo</title>
+<script>
+const moved = ${JSON.stringify(moved)};
+const from = Object.keys(moved).find((path) => location.pathname.endsWith(path));
+if (from) location.replace(location.pathname.slice(0, -from.length) + moved[from] + location.search + location.hash);
+</script>
+</head>
+<body>
+<main>
+<h1>Page not found</h1>
+<p><a href="/">Back to the papers</a></p>
+</main>
+</body>
+</html>
+`,
+);
 out("index.html", html);
 out("style.css", componentStyles() + "\n" + read("src/style.css"));
 out("directory.js", main + "\n");
@@ -272,7 +439,7 @@ out(
     catalog
       .map(
         (p) =>
-          `- [${p.title}](${p.html}) — ${p.author}, ${p.date} (preprint). ${p.problem} ${p.summary} [PDF](${p.pdf}) · [ZIP](${p.zip}) · [BibTeX](${p.citation})`,
+          `- [${p.title}](${p.html}) — ${p.author}, ${p.date} (preprint, rev. ${p.revisions.length}). ${p.problem} ${p.summary} [PDF](${p.pdf}) · [ZIP](${p.zip}) · [BibTeX](${p.citation})`,
       )
       .join("\n") +
     `\n\n[Research metrics](session.json) · ${formatTime(session.meanSeconds)} average research time per paper. [Problem statements and references](problem-origins.json)\n\nThe papers are licensed under [CC BY 4.0](${paperLicense}).\n`,

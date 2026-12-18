@@ -1,5 +1,6 @@
 """Reproduce the order-59 checks in temporary build directories."""
 import argparse
+import re, json
 import os
 from pathlib import Path
 import subprocess
@@ -8,8 +9,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 PYTHON = [sys.executable, "-B"]
-DEFAULT = ("derive", "examples", "enumerate", "independent", "python", "last", "z3", "history", "lean")
-OPTIONS = DEFAULT + ("conditional", "comparisons", "native")
+DEFAULT = ("derive", "examples", "enumerate", "independent", "python", "last", "z3", "history", "smaller", "bounds", "structure", "singer")
+OPTIONS = DEFAULT + ("conditional", "comparisons", "native", "lean", "field", "baseline", "scan", "score")
 
 
 def run(argv, capture=False):
@@ -45,6 +46,44 @@ def check(mode):
     print(f"\n[{mode}]", flush=True)
     if mode == "lean":
         run([*PYTHON, "kernel/verify.py"])
+    elif mode in {"singer", "field"}:
+        run([*PYTHON, "kernel/derived.py", mode])
+    elif mode == "score":
+        # Separate arithmetic comparison. It is not a dependency of the maximum.
+        src = ROOT/"multiplier"/"Score59.lean"
+        tile = re.search(r'def tile : List Nat :=\s*(\[[0-9,\s]+\])', src.read_text())
+        if not tile or json.loads(tile[1]) != json.loads((ROOT/"data/derivation.json").read_text())["C59"]:
+            raise ValueError("Score tile mismatch")
+        with tempfile.TemporaryDirectory() as tmp:
+            dst = Path(tmp)/src.name
+            dst.write_bytes(src.read_bytes())
+            text = subprocess.check_output(["lean", "-j1", "-DElab.async=false",
+                                            "-DwarningAsError=true", dst.name],
+                                           cwd=tmp, env=dict(os.environ,LEAN_PATH=tmp), text=True)
+        reported = set()
+        for line in text.splitlines():
+            m = re.fullmatch(r"'C59Score\.(\w+)' depends on axioms: \[(.*)\]", line)
+            if not m or not set(m[2].split(', ')) <= {"propext","Quot.sound","Classical.choice"}:
+                raise ValueError(line)
+            reported.add(m[1])
+        if reported != {"distance_eq","sizes","ranking"}:
+            raise ValueError("Incomplete audit")
+        print(text)
+    elif mode == "smaller":
+        compare(run([*PYTHON, "smaller/smaller_orders.py"], capture=True), "smaller/smaller_orders.jsonl")
+    elif mode == "bounds":
+        run([*PYTHON, "-I", "-S", "bounds/check.py"])
+    elif mode == "baseline":
+        run([*PYTHON, "baseline/verify.py"])
+    elif mode == "structure":
+        compare(run([*PYTHON, "multiplier/structure.py"], capture=True), "multiplier/structure.json")
+        run([*PYTHON, "multiplier/verify.py"])
+    elif mode == "scan":
+        with tempfile.TemporaryDirectory() as tmp:
+            binary = Path(tmp).resolve()/"scan"
+            run([os.environ.get("CXX", "c++"), "-std=c++20", "-O3", "-march=native",
+                 "multiplier/scan.cpp", "-o", binary])
+            compare(run([binary], capture=True), "multiplier/scan.txt")
     elif mode in {"native", "conditional"}:
         args = ["--conditional"] if mode == "conditional" else []
         run([*PYTHON, "lean/replay.py", *args])

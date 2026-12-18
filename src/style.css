@@ -305,6 +305,73 @@ nav #about:hover {
 .spectrum img {
   mask-image: linear-gradient(90deg, transparent 0%, #0004 11%, black 26%);
 }
+/* The golden section with the sunflower at its pole, which is always the centre of the hero: every layer is centred
+   on the pole. The build sets the halo radii as shares of the section's width and height, a circle because the layers
+   keep their proportions. */
+.golden {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 190%;
+  aspect-ratio: 2422 / 1527;
+  translate: -50% -50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse var(--halo-x) var(--halo-y) at 50% 50%,
+    #ffffffb8,
+    #ffffff80 60%,
+    transparent
+  );
+}
+.golden img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: auto;
+  translate: -50% -50%;
+}
+.golden .golden-section {
+  width: 100%;
+}
+/* The golden section stands still. The flower turns slowly left, and the spiral at its centre turns right, which
+   reads as an endless flow into the centre. Each turning layer is a finished image that the compositor turns. */
+@media (prefers-reduced-motion: no-preference) {
+  .golden :is(.golden-flower, .golden-hole) {
+    will-change: rotate;
+    animation: golden-turn linear infinite;
+  }
+  .golden .golden-flower {
+    animation-duration: 480s;
+    animation-direction: reverse;
+  }
+  .golden .golden-hole {
+    animation-duration: 14s;
+  }
+}
+@keyframes golden-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+[data-theme="dark"] .golden {
+  background: radial-gradient(
+    ellipse var(--halo-x) var(--halo-y) at 50% 50%,
+    #161b2cc4,
+    #161b2c8a 60%,
+    transparent
+  );
+  filter: brightness(1.5) saturate(0.9);
+}
+@media (max-width: 1000px) {
+  .golden {
+    height: 150%;
+  }
+}
+@media (max-width: 700px) {
+  .golden {
+    height: 130%;
+  }
+}
 /* A layer of its own, so a frame never repaints the artwork below. Off screen the browser skips it entirely. */
 .stage {
   position: relative;
@@ -314,6 +381,11 @@ nav #about:hover {
   pointer-events: none;
   content-visibility: auto;
   will-change: transform;
+}
+/* The rings lie outside .hero, while the artwork stops above its 1px bottom border. The same bottom edge keeps every
+   ring centred on its dot. */
+.stage > .motion {
+  bottom: 1px;
 }
 .pulses g {
   stroke-width: 1.35;
@@ -335,9 +407,10 @@ nav #about:hover {
 [data-theme="dark"] .motion circle {
   stroke: #fff;
 }
+/* Each pulse starts with its head at 5% of the path, left of the visible area, so it enters through the faded edge. */
 @keyframes travel {
   from {
-    stroke-dashoffset: calc(var(--lead, 0px) - 10px);
+    stroke-dashoffset: calc(var(--lead, 0px) + 12px);
   }
   to {
     stroke-dashoffset: calc(var(--lead, 0px) - 100px);
@@ -369,6 +442,91 @@ nav #about:hover {
   align-items: flex-start;
   min-height: clamp(18rem, 22.6vw, 22rem);
   padding-block: 2.5rem;
+}
+/* The invitation is a translucent card over the artwork beside the title. Without room beside the title it follows
+   the search. Its background is plain alpha: a backdrop blur would be recomputed on every frame of the hero motion. */
+.involve {
+  margin-top: 1.75rem;
+  width: min(100%, 30rem);
+  padding: 1.05rem 1.2rem 0.95rem;
+  border: 1px solid #ffffffc0;
+  border-radius: 1rem;
+  background: #ffffffb8;
+  box-shadow: 0 12px 32px -16px #2032664d;
+  color: var(--body);
+  font-size: 0.84375rem;
+  line-height: 1.45;
+}
+.involve h2 {
+  font: 400 0.75rem/1.4 var(--font-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #40455b;
+}
+.involve ul {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.involve strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.involve-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #20326622;
+  font-weight: 560;
+}
+.involve-foot a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 0.2em;
+}
+.involve-foot a:hover {
+  text-decoration-color: currentColor;
+}
+[data-theme="dark"] .involve {
+  border-color: #ffffff1f;
+  background: #10121cb8;
+  box-shadow: 0 12px 32px -16px #000a;
+}
+[data-theme="dark"] .involve h2 {
+  color: var(--body);
+}
+[data-theme="dark"] .involve-foot {
+  border-top-color: #ffffff1f;
+}
+@media (min-width: 1000px) {
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20.5rem;
+    grid-template-rows: 1fr auto auto auto 1fr;
+    column-gap: 3rem;
+    justify-items: start;
+  }
+  .intro > .eyebrow {
+    grid-area: 2 / 1;
+  }
+  .intro > h1 {
+    grid-area: 3 / 1;
+  }
+  .intro > #finder {
+    grid-area: 4 / 1;
+  }
+  .involve {
+    grid-area: 1 / 2 / -1;
+    align-self: center;
+    width: 100%;
+    margin: 0;
+  }
 }
 .eyebrow {
   font-family: var(--font-mono);
@@ -578,6 +736,7 @@ h1 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
   list-style: none;
+  container: catalog / inline-size;
 }
 .paper {
   --pad: clamp(1.25rem, 2.1vw, 1.7rem);
@@ -617,17 +776,17 @@ h1 {
   background-position: center;
   opacity: 0.16;
 }
-[data-domain="combinatorics"] .card-media {
+[data-domain="combinatorics"] :is(.card-media, .explain-art) {
   background:
     radial-gradient(ellipse at 63% 14%, #edfbff, transparent 60%),
     linear-gradient(115deg, #abc9ff, #d6e7ff 55%, #b5d7ff);
 }
-[data-domain="graph-theory"] .card-media {
+[data-domain="graph-theory"] :is(.card-media, .explain-art) {
   background:
     radial-gradient(ellipse at 47% 50%, #faeeff, transparent 69%),
     linear-gradient(115deg, #c8b7ff, #ead1fc 55%, #ffbadf);
 }
-[data-domain="information-theory"] .card-media {
+[data-domain="information-theory"] :is(.card-media, .explain-art) {
   background:
     radial-gradient(ellipse at 59% 43%, #fff8df, transparent 70%),
     linear-gradient(115deg, #ffc6a9, #ffe4b9 55%, #ffdb75);
@@ -635,8 +794,25 @@ h1 {
 .card-media.texture::after {
   opacity: 0.082;
 }
-[data-theme="dark"] .card-media {
-  filter: brightness(0.85);
+.version {
+  position: absolute;
+  z-index: 2;
+  top: 0.7rem;
+  right: 0.7rem;
+  padding: 0.3rem 0.45rem;
+  border: 1px solid rgb(255 255 255 / 0.65);
+  border-radius: 0.375rem;
+  background: rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(3px);
+  color: color-mix(in srgb, var(--spot) 50%, #10121c);
+  font: 500 0.625rem/1 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+/* In dark mode the light illustration panels turn dark: inverted lightness with the hues kept. The version note turns
+   dark with them; the ribbon takes the same filter again, which cancels it, so it keeps its own colors. */
+[data-theme="dark"] :is(.card-media, .explain-art),
+[data-theme="dark"] .card-media .ribbon {
+  filter: invert(1) hue-rotate(180deg);
 }
 .ribbon {
   position: absolute;
@@ -691,8 +867,37 @@ time {
   margin: 0.9rem 0 0.58rem;
   text-wrap: balance;
 }
+.goal {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--hue) 28%, transparent);
+  background: color-mix(in srgb, var(--hue) 4%, transparent);
+  color: var(--hue);
+  padding: 0.32rem 0.7rem;
+  border-radius: 0.875rem;
+  font: 500 0.6875rem/1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: normal;
+}
 .term {
   white-space: nowrap;
+}
+/* With the script, the card text sits above the card link so that it can be selected; a click on it still opens the
+   explanation. Without the script, the link covers the title as it covers the rest of the card. */
+.js :is(.card-title, .card-main .meta, .card-main .goal, .problem, .solution, .card-description) {
+  cursor: pointer;
+}
+.js .card-title {
+  position: relative;
+  z-index: 3;
+}
+/* The footer area lies above the card link, so a click there opens nothing. */
+.card-end {
+  position: relative;
+  z-index: 3;
 }
 .title-link::after {
   content: "";
@@ -728,7 +933,22 @@ time {
   white-space: nowrap;
   min-height: 1.6rem;
 }
-.average::before {
+.edition {
+  display: inline-flex;
+  align-items: center;
+  column-gap: inherit;
+}
+.edition time {
+  display: inline-flex;
+  align-items: center;
+}
+.revision {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.average::before,
+.edition time::before {
   content: "";
   display: block;
   height: 0.92rem;
@@ -753,7 +973,8 @@ button.average:hover {
 [data-theme="dark"] .problem {
   background: color-mix(in srgb, var(--spot) 8%, var(--paper));
 }
-.problem h3 {
+.problem h3,
+.solution {
   display: flex;
   align-items: center;
   gap: 0.45rem;
@@ -762,9 +983,28 @@ button.average:hover {
   font: 610 0.91rem/1.35 var(--font-sans);
   letter-spacing: -0.017em;
 }
-.problem h3 .icon {
+.solution {
+  margin-bottom: 0.4rem;
+}
+.problem h3 .icon,
+.solution .icon {
   width: 1.1rem;
   height: 1.1rem;
+}
+/* The date of the problem statement stands at the top right, beside the heading. */
+.problem-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.2rem 0.8rem;
+}
+.problem-head time {
+  color: var(--body);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 .problem p {
   margin-top: 0.5rem;
@@ -790,6 +1030,12 @@ button.average:hover {
 }
 .origin-credit {
   gap: 0.22rem 0.42rem;
+}
+/* The separator belongs to the institution, so a line never ends on it. In a narrow card the institution takes its
+   own line without one. */
+.origin-credit .institution::before {
+  content: "·" / "";
+  margin-right: 0.42rem;
 }
 .origin-credit .attribution,
 .sources-link {
@@ -833,7 +1079,14 @@ button.average:hover {
   .paper .meta {
     column-gap: 0.6rem;
   }
-  .average::before {
+  .origin-credit .institution {
+    flex-basis: 100%;
+  }
+  .origin-credit .institution::before {
+    content: none;
+  }
+  .average::before,
+  .edition time::before {
     margin-right: 0.27rem;
   }
   .problem {
@@ -847,6 +1100,9 @@ button.average:hover {
   .paper .meta {
     column-gap: 0.45rem;
   }
+  .goal {
+    letter-spacing: 0.02em;
+  }
   .problem {
     padding: 0.88rem;
   }
@@ -859,11 +1115,13 @@ button.average:hover {
   .sources-link .icon {
     display: none;
   }
-  .problem h3 {
+  .problem h3,
+  .solution {
     font-size: 0.875rem;
   }
 }
-@container (max-width: 21rem) {
+/* With the revision beside the date, the meta line needs about 23rem; narrower cards put the date on a second row. */
+@container (max-width: 26rem) {
   .paper .meta {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -880,13 +1138,121 @@ button.average:hover {
   .average::before {
     display: none;
   }
-  .paper .meta time {
+  .paper .meta .edition {
     grid-row: 2;
     grid-column: 1/-1;
   }
+  .edition time::before {
+    margin-right: 0.45rem;
+  }
+}
+/* The five footer entries need about 31rem on one line. Narrower, Read paper takes its own line above the buttons;
+   narrower still, Share drops its label and then the buttons their icons. */
+@container (max-width: 31.5rem) {
+  .card-footer.actions {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+  .card-footer .read {
+    flex-basis: 100%;
+  }
+}
+@container (max-width: 21rem) {
   .card-title {
     margin-top: 0.6rem;
   }
+  .share span {
+    display: none;
+  }
+}
+@container (max-width: 19.5rem) {
+  .actions a.badge .icon {
+    display: none;
+  }
+}
+/* The history opens below its heading. Free space in a card collects above the footer, never above the heading. */
+.card-end {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.card-end > .card-footer {
+  margin-top: auto;
+}
+/* The title link covers the card. Text sits above it so that it can be selected and copied; the artwork and the free
+   space still open the paper. */
+.card-main .meta,
+.card-main .goal,
+.problem,
+.solution,
+.card-description {
+  position: relative;
+  z-index: 3;
+}
+.share-popover {
+  box-shadow: var(--lift);
+  color: var(--ink);
+}
+.share-popover .popover-title {
+  font-weight: 600;
+}
+.share-popover .popover-description {
+  margin-top: 0.15rem;
+  font-size: 0.8125rem;
+  color: var(--body);
+}
+.share-popover .popover-content {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.8rem;
+}
+.share-popover .mk-share-links-status:empty {
+  display: none;
+}
+.share-popover .mk-share-links-status {
+  font-size: 0.8125rem;
+  color: var(--hue, var(--body));
+}
+.revisions {
+  position: relative;
+  z-index: 3;
+  margin: 0 0 0.85rem;
+  border: 0;
+  border-radius: 0;
+}
+.revisions .collapsible-trigger {
+  width: fit-content;
+  padding: 0.2rem 0;
+  gap: 0.45rem;
+  color: var(--hue);
+  font: 610 0.91rem/1.35 var(--font-sans);
+  letter-spacing: -0.017em;
+}
+.revisions .collapsible-trigger:hover {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+.revisions .collapsible-trigger .icon {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+.revisions .collapsible-content {
+  padding: 0.7rem 0 0.15rem 0.25rem;
+  color: var(--body);
+  font-size: 0.875rem;
+}
+.revisions .timeline-dot[data-variant="active"] {
+  background: var(--hue);
+}
+.revisions .timeline-title {
+  font: 600 0.8125rem/1.4 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.revisions .timeline-time {
+  font-size: 0.78rem;
+  color: var(--soft);
 }
 .card-footer.actions {
   margin-top: auto;
@@ -894,7 +1260,10 @@ button.average:hover {
   border-top: 1px solid var(--line);
   gap: 0.5rem;
 }
+/* The footer link opens the paper directly; the rest of the card opens its explanation. */
 .read {
+  position: relative;
+  z-index: 3;
   margin-right: auto;
   gap: 0.48rem;
   font-size: 0.90625rem;
@@ -927,6 +1296,10 @@ button.average:hover {
   background: var(--tone);
   border-color: var(--soft);
 }
+.actions .read:hover {
+  color: var(--hue);
+  background: none;
+}
 @media (hover: hover) {
   .paper:hover {
     border-color: color-mix(in srgb, var(--hue) 36%, var(--line));
@@ -935,9 +1308,6 @@ button.average:hover {
   }
   .paper:hover .card-media img {
     transform: scale(1.035);
-  }
-  .paper:has(.title-link:hover) .read {
-    color: var(--hue);
   }
 }
 #catalog[data-mode="list"] {
@@ -957,6 +1327,49 @@ button.average:hover {
     inset: 0;
   }
 }
+/* Cards side by side share three subgrid rows: artwork, content, then history and footer. The history headings line up,
+   and an open history grows the shared last row instead of taking space from above its heading. A size container
+   cannot be a subgrid, so these cards drop theirs. Their rule for widths up to 28rem follows from the catalog instead:
+   two such cards and the gap of about 1rem between them. Narrower rules cannot apply, as each card is at least 26rem
+   wide here. */
+@media (min-width: 941px) {
+  #catalog[data-mode="grid"] .paper:not(:nth-child(odd):last-child:not(:only-child)) {
+    container-type: normal;
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  #catalog[data-mode="grid"] .paper:not(:nth-child(odd):last-child:not(:only-child)) .card-body {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  @container catalog (max-width: 57rem) {
+    #catalog[data-mode="grid"] .paper:not(:nth-child(odd):last-child:not(:only-child)) .meta {
+      column-gap: 0.6rem;
+    }
+    #catalog[data-mode="grid"]
+      .paper:not(:nth-child(odd):last-child:not(:only-child))
+      .average::before,
+    #catalog[data-mode="grid"]
+      .paper:not(:nth-child(odd):last-child:not(:only-child))
+      .edition
+      time::before {
+      margin-right: 0.27rem;
+    }
+    #catalog[data-mode="grid"] .paper:not(:nth-child(odd):last-child:not(:only-child)) .problem {
+      padding: 0.91rem 1rem 0.7rem;
+    }
+    #catalog[data-mode="grid"]
+      .paper:not(:nth-child(odd):last-child:not(:only-child))
+      .problem-bottom {
+      column-gap: 0.46rem;
+    }
+  }
+}
 #catalog[data-mode="list"] .paper {
   display: grid;
   grid-template-columns: minmax(15rem, 27%) minmax(0, 1fr);
@@ -970,6 +1383,12 @@ button.average:hover {
 }
 #catalog[data-mode="list"] .card-title {
   margin: 0.65rem 0 0.35rem;
+}
+#catalog .goal + .card-title {
+  margin-top: 0.55rem;
+}
+#catalog[data-mode="list"] .goal {
+  margin-top: 0.7rem;
 }
 #catalog[data-mode="list"] .card-description {
   padding-bottom: 1rem;
@@ -1062,7 +1481,7 @@ dialog.dialog {
   letter-spacing: -0.035em;
   margin: 0.25rem 0 0;
 }
-.dialog-content p {
+.dialog-content p:not(.typeset > p) {
   margin-top: 0.8rem;
   font-size: 1rem;
   line-height: 1.53;
@@ -1073,8 +1492,152 @@ dialog.dialog {
   font-weight: 620;
   color: var(--ink);
 }
-.dialog[data-view="metrics"] .dialog-content > p {
+/* About Cognitevo: a wide dialog with the text in a reading column and the defuss-shadcn paper contents beside it. The
+   contents stick while the dialog scrolls; headings stop below the sticky title. The metrics view shows only the
+   numbers. */
+dialog.about-dialog {
+  width: calc(100vw - 2rem);
+  max-width: 72rem;
+}
+dialog.about-dialog[data-view="metrics"] {
+  max-width: 44rem;
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 16rem;
+  column-gap: 3rem;
+  align-items: start;
+  margin-top: 0.75rem;
+}
+/* The page's rule that lays out every nav as a flex row outranks the component's layered grid, so it is restated. */
+.about-layout .paper-toc {
+  display: grid;
+  align-content: start;
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 5.5rem;
+  max-height: calc(100dvh - 9rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.about-layout .paper-toc > ol {
+  columns: auto;
+}
+.about-layout .paper-toc a {
+  color: var(--body);
+}
+.about-layout .paper-toc a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+}
+.about-layout .paper-toc .paper-num {
+  font-family: var(--font-mono);
+  color: var(--blue);
+}
+.about-body {
+  --typeset-measure: 46rem;
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 1.02rem;
+  color: var(--body);
+}
+.about-body > :is(p, ul, blockquote) {
+  margin-block: 0 0.9em;
+}
+.about-body :is(h3, h4)[id],
+.about-body .research-session {
+  scroll-margin-top: 6rem;
+}
+.about-body > h3 {
+  margin: 2.4rem 0 0.8rem;
+  font: 460 1.6rem/1.2 var(--font-serif);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.about-body > h3:first-child {
+  margin-top: 0.3rem;
+}
+.about-body > h4 {
+  margin: 1.7rem 0 0.5rem;
+  font: 600 1.08rem/1.35 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.about-body .about-pull {
+  margin-block: 1.1em;
+  font: 460 1.24rem/1.35 var(--font-serif);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+.about-body ul {
+  padding-inline-start: 1.25rem;
+}
+.about-body li + li {
+  margin-top: 0.35rem;
+}
+.about-body li::marker {
+  color: var(--blue);
+}
+.about-body .table-container {
+  margin-block: 1.2em;
+}
+.about-body .table-head {
+  white-space: normal;
+}
+.about-body .table th[scope="row"] {
+  font-weight: 600;
+  color: var(--ink);
+  text-align: start;
+}
+.about-body .about-note {
+  font-size: 0.88rem;
+  font-style: italic;
+}
+.about-body .about-links {
+  font-size: 0.92rem;
+}
+.about-body .about-signature {
+  margin-top: 2rem;
+  font: italic 460 1.15rem/1.3 var(--font-serif);
+  color: var(--ink);
+}
+.about-body .link {
+  color: var(--blue);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.22em;
+}
+.about-body .link:hover {
+  text-decoration-color: currentColor;
+}
+.about-body .research-session {
+  margin-top: 2.6rem;
+}
+.dialog[data-view="metrics"] .about-layout {
+  display: block;
+}
+.dialog[data-view="metrics"] :is(.paper-toc, .about-body > :not(.research-session)) {
   display: none;
+}
+@media (max-width: 900px) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .about-layout .paper-toc {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+    max-height: none;
+    margin-bottom: 1.5rem;
+  }
+  .about-layout .paper-toc > ol {
+    columns: 2 13rem;
+  }
+  .about-body {
+    grid-row: auto;
+  }
 }
 .research-session {
   border-top: 1px solid var(--line);
@@ -1171,6 +1734,213 @@ dialog.dialog {
 .source-body a:hover,
 .back-to-papers:hover {
   text-decoration-color: currentColor;
+}
+/* A paper's explanation: a wide dialog with the defuss-shadcn vertical steps on the left and one figure per step on
+   the right. The dialog keeps its height, so the steps scroll inside it while the figure and the buttons stay. */
+dialog.explain-dialog {
+  width: calc(100vw - 2rem);
+  max-width: 70rem;
+  height: min(48rem, calc(100dvh - 2rem));
+  overflow: hidden;
+}
+.explain-dialog .dialog-content {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding-bottom: 0;
+}
+.dialog-titles {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+}
+.dialog-titles .goal {
+  margin-top: 0.4rem;
+}
+.explain-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
+  column-gap: 2.25rem;
+  row-gap: 0.9rem;
+  min-height: 0;
+  padding-top: 0.9rem;
+}
+.explain-steps {
+  --_accent: var(--hue);
+  --_accent-fg: #fff;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.2rem 0.6rem 1rem 0.15rem;
+}
+.explain-steps .step-title {
+  padding: 0.3rem 0 0;
+  border: 0;
+  background: none;
+  font: 600 0.98rem/1.35 var(--font-sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-align: start;
+  cursor: pointer;
+}
+.explain-steps .step:not([aria-current="step"]) .step-title {
+  color: var(--body);
+  font-weight: 520;
+}
+.explain-steps .step-title:hover {
+  color: var(--hue);
+}
+.explain-steps .step-indicator {
+  flex: none;
+  cursor: pointer;
+}
+.js .explain-steps .step:not([aria-current="step"]) .step-description {
+  display: none;
+}
+/* The typeset block sets leading, spacing and orphan control. The page's unlayered reset outranks its paragraph
+   spacing, and the page's rule that links inherit their color outranks the layered link color, so both are restated. */
+.explain-body {
+  --typeset-measure: none;
+  margin-top: 0.6rem;
+  font-size: 0.98rem;
+  color: var(--body);
+}
+.explain-body > :is(p, ul) {
+  margin-block: 0 0.85em;
+}
+.explain-body > :last-child {
+  margin-block-end: 0;
+}
+.explain-body .question {
+  margin-block: 0.9em 0.7em;
+  font: 460 1.16rem/1.3 var(--font-serif);
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.explain-body .result {
+  margin-block: 1em;
+  padding: 0.75rem 0.95rem;
+  border-inline-start: 3px solid var(--hue);
+  border-radius: 0 0.6rem 0.6rem 0;
+  background: color-mix(in srgb, var(--hue) 6%, var(--paper));
+  color: var(--ink);
+}
+.explain-body ul {
+  padding-inline-start: 1.2rem;
+}
+.explain-body li + li {
+  margin-top: 0.3rem;
+}
+.explain-body li::marker {
+  color: var(--hue);
+}
+.explain-body .table-container {
+  margin-block: 0.9em;
+}
+.explain-body .table-head {
+  white-space: normal;
+}
+.explain-body .link {
+  color: var(--blue);
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: 0.22em;
+}
+.explain-body .link:hover {
+  text-decoration-color: currentColor;
+}
+.explain-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 0;
+  padding-bottom: 0.4rem;
+}
+.explain-figure {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.js .explain-figure[hidden] {
+  display: none;
+}
+.explain-art {
+  --pad: clamp(0.75rem, 2.5vw, 1.5rem);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 0.9rem;
+  overflow: hidden;
+}
+/* The figure fills the panel inside its padding and keeps its proportions, whatever the panel's shape. */
+.explain-art img {
+  position: absolute;
+  inset: var(--pad);
+  width: calc(100% - 2 * var(--pad));
+  height: calc(100% - 2 * var(--pad));
+  object-fit: contain;
+}
+.explain-figure figcaption {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--body);
+  text-wrap: pretty;
+}
+/* The navigation spans both columns: Back starts at the steps' left edge, Next step ends at the figure's right edge. */
+.explain-nav {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+}
+.explain-nav .icon {
+  width: 1rem;
+  height: 1rem;
+}
+.explain-count {
+  font: 500 0.76rem/1 var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--body);
+}
+/* A container of its own, so the footer drops its labels at the same widths as on a card. */
+.explain-actions {
+  container-type: inline-size;
+  padding-bottom: var(--inset);
+}
+@media (max-width: 760px) {
+  dialog.explain-dialog {
+    width: calc(100vw - 1rem);
+    height: calc(100dvh - 1rem);
+  }
+  .explain-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0.75rem;
+    padding-top: 0.6rem;
+  }
+  .explain-nav {
+    padding-bottom: 0.6rem;
+  }
+  .explain-stage {
+    order: -1;
+    gap: 0.55rem;
+    padding: 0;
+  }
+  .explain-art {
+    flex: none;
+    height: 24dvh;
+  }
+  .explain-figure figcaption {
+    font-size: 0.8rem;
+  }
 }
 .research-link,
 .back-to-papers {
@@ -1274,7 +2044,8 @@ dialog.dialog {
     padding: 0.94rem;
   }
 }
-html:not(.js) dialog.dialog:target {
+/* A link to a section inside a dialog keeps the dialog shown. */
+html:not(.js) dialog.dialog:is(:target, :has(:target)) {
   display: block;
   position: static;
   transform: none;
@@ -1469,8 +2240,9 @@ html:not(.js) dialog.dialog:target {
       radial-gradient(ellipse 50% 45% at 63% 90%, #ff91c188, transparent),
       linear-gradient(158deg, #fff, #eaf1ff 49%, #e0dbff 70%, #ffe4a0 92%);
   }
+  /* The surface below the title keeps its proportions, so its height follows the width: 118% of it over 2.7. */
   .intro {
-    padding-block: 2.25rem 9.75rem;
+    padding-block: 2.25rem 32.8vw;
     min-height: 0;
   }
   .eyebrow {
@@ -1487,7 +2259,8 @@ html:not(.js) dialog.dialog:target {
   .spectrum,
   .motion {
     inset: auto 0 0 -18%;
-    height: 9.7rem;
+    height: auto;
+    aspect-ratio: 1000 / 370;
   }
   .spectrum img {
     mask-image: linear-gradient(0deg, #000 79%, transparent);
@@ -1589,11 +2362,7 @@ html:not(.js) dialog.dialog:target {
     letter-spacing: 0.04em;
   }
   .intro {
-    padding-block: 2rem 8.75rem;
-  }
-  .spectrum,
-  .motion {
-    height: 8.8rem;
+    padding-block: 2rem 32.8vw;
   }
   .btn.filter {
     font-size: 0.81rem;
@@ -1611,6 +2380,12 @@ html:not(.js) dialog.dialog:target {
   }
   .card-body {
     padding: 1.1rem;
+  }
+}
+/* Beside the longer brand, the About entry keeps only its first word on phones; its name stays whole. */
+@media (max-width: 520px) {
+  .masthead nav .more {
+    display: none;
   }
 }
 @media (max-width: 370px) {
@@ -1688,6 +2463,7 @@ html:not(.js) dialog.dialog:target {
   .js-only,
   .spectrum,
   .motion,
+  .golden,
   .ribbon,
   .card-media,
   .texture:after,

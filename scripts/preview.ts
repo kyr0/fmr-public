@@ -28,8 +28,8 @@ h1 { margin: 12px 0 16px -5px; font: 430 124px/1.04 Fraunces; font-variation-set
 footer { position: relative; margin-top: auto; font: 400 21px/1 Mono; color: #2b2f40; }
 </style></head><body>
 <img class="wave" src="assets/spectrum.svg" alt="">
-<div class="brand"><img src="assets/mark.svg" width="62" height="55" alt="">FMR</div>
-<p class="eyebrow">Formal Metaframework for Reasoning</p>
+<div class="brand"><img src="assets/cognitevo-logo.svg" width="70" height="55" alt="">Cognitevo</div>
+<p class="eyebrow">Results of the Formal Metaframework for Reasoning (FMR)</p>
 <h1>Public Papers</h1>
 <p class="subtitle">Research preprints with proofs and verification code</p>
 <footer>Aron Homberg</footer>
@@ -45,6 +45,48 @@ try {
   const path = fileURLToPath(new URL("assets/preview.jpg", root));
   await page.screenshot({ path, type: "jpeg", quality: 90 });
   console.log(`Rendered ${path}`);
+
+  // The README header is the directory's own hero, still and in the light theme, with the brand above the title in
+  // place of the search, the navigation and the papers.
+  const hero = await browser.newPage({
+    viewport: { width: 1600, height: 900 },
+    deviceScaleFactor: 2,
+    reducedMotion: "reduce",
+  });
+  await hero.goto(new URL("docs/index.html", root).href);
+  await hero.evaluate(async () => {
+    document.documentElement.dataset.theme = "light";
+    document.querySelector(".masthead")?.remove();
+    document.querySelector("#finder")?.remove();
+    document.querySelector(".involve")?.remove();
+    document.querySelector(".motion")?.remove();
+    const intro = document.querySelector<HTMLElement>(".intro")!;
+    // Without the card the title column is the whole hero, as on narrow screens.
+    intro.style.display = "flex";
+    const logo = document.createElement("div");
+    logo.className = "brand";
+    logo.innerHTML = `<img src="assets/cognitevo-logo.svg" width="66" height="52" alt="">Cognitevo`;
+    logo.style.cssText =
+      "font-size:2.6rem;gap:.8rem;margin-bottom:1.4rem;display:flex;align-items:center";
+    intro.prepend(logo);
+    intro
+      .querySelector("h1")!
+      .insertAdjacentHTML(
+        "afterend",
+        `<p style="font-size:1.35rem;color:#353a4c;letter-spacing:-.014em;margin-top:.2rem">Research preprints with proofs and verification code</p>`,
+      );
+    await document.fonts.ready;
+  });
+  const header = fileURLToPath(new URL("assets/readme-header.jpg", root));
+  // The hero's bottom border separates it from the papers on the page; the image leaves it out.
+  const box = (await hero.locator(".stage").boundingBox())!;
+  await hero.screenshot({
+    path: header,
+    type: "jpeg",
+    quality: 88,
+    clip: { x: box.x, y: box.y, width: box.width, height: box.height - 1 },
+  });
+  console.log(`Rendered ${header}`);
 } finally {
   await browser.close();
 }

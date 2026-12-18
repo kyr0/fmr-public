@@ -129,19 +129,18 @@ test("The TypeScript entry binds theme, view, dialog and keyboard controls", asy
   expect(dialog.open).toBe(true);
   expect(dialog.dataset.view).toBe("metrics");
   expect(dialog.querySelector("h2")?.textContent).toBe("Research metrics");
-  expect(dialog.querySelector("#session-title")?.textContent).toBe(
-    "Efficient AI Research In Numbers",
-  );
+  expect(dialog.querySelector("#session-title")?.textContent).toBe("Cognitevo in numbers");
   dialog.close();
   document.querySelector("button#about")!.dispatchEvent(new browser.MouseEvent("click"));
   expect(dialog.open).toBe(true);
   expect(dialog.dataset.view).toBe("about");
-  expect(dialog.querySelector("h2")?.textContent).toBe("About FMR");
+  expect(dialog.querySelector("h2")?.textContent).toBe("About Cognitevo");
   expect(dialog.querySelector("#measurement")).toBeNull();
   expect(dialog.scrollTop).toBe(0);
   dialog.close();
   for (const [query, slug] of [
-    ["Krcadinac", "singer-c59"],
+    ["Tabak", "singer-c59"],
+    ["Krcadinac", "singer-c59 ramsey-c4"],
     ["Chen", "ramsey-c4"],
     ["Hamming", "binary-probes"],
     ["10.1142/S0129054190000023", "binary-probes"],
@@ -149,12 +148,15 @@ test("The TypeScript entry binds theme, view, dialog and keyboard controls", asy
     field.value = query;
     field.dispatchEvent(new browser.Event("input"));
     await browser.happyDOM.waitUntilComplete();
-    expect(Array.from(document.querySelectorAll(".paper"), (p) => p.id)).toEqual(["paper-" + slug]);
+    // A source shared by several papers finds all of them.
+    expect(Array.from(document.querySelectorAll(".paper"), (p) => p.id)).toEqual(
+      slug.split(" ").map((s) => "paper-" + s),
+    );
     document
       .querySelector(".paper .sources-link .icon")!
       .dispatchEvent(new browser.MouseEvent("click", { bubbles: true }));
     const sourceDialog = document.querySelector("dialog[open]")!;
-    expect(sourceDialog.id).toBe("sources-" + slug);
+    expect(sourceDialog.id).toBe("sources-" + slug.split(" ")[0]);
     expect(sourceDialog.querySelector(".references li")).not.toBeNull();
     sourceDialog.dispatchEvent(new browser.MouseEvent("click"));
     expect(document.querySelector("dialog[open]")).toBeNull();
@@ -167,7 +169,8 @@ test("The TypeScript entry binds theme, view, dialog and keyboard controls", asy
     .querySelector("#finder")!
     .dispatchEvent(new browser.Event("submit", { cancelable: true }));
   await browser.happyDOM.waitUntilComplete();
-  expect(document.activeElement?.textContent).toContain("Ramsey");
+  const name = document.activeElement?.getAttribute("aria-labelledby");
+  expect(document.getElementById(name ?? "")?.textContent).toContain("Ramsey");
 });
 
 test("The local-file path cancels stale work and leaves the address untouched", async () => {

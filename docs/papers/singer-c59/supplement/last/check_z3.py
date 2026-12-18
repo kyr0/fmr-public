@@ -15,10 +15,10 @@ def require(test, message):
         raise ValueError(message)
 
 
-# Paper · “Independent checks”. The unknown is a set of indices shared
+# Paper · “A local check with Z3”. The unknown is a set of indices shared
 # by all three prefixes. The 24 shifts in each prefix are already fixed.
 # The calculation starts at the last extension. Completeness of the three
-# prefixes belongs to “Exhaustion and the extremal classes”, Table 2.
+# prefixes belongs to “Exhaustion and the extremal classes”, Table 4.
 def verify(case, record):
     tile = literal_eval(re.search(r'def C59 : List Nat := (\[.*?\])', LEAN.read_text(encoding='utf-8'), re.S)[1])
     require(len(set(tile)) == len(tile) == 20, 'tile size')

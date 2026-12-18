@@ -2,10 +2,13 @@ import { createRouter, type PreparedView } from "defuss-dom-router";
 import { filterUrl, readFilters, type Filters } from "./catalog.ts";
 
 type Prepare = (state: Filters, signal: AbortSignal) => Promise<PreparedView>;
+type Sync = (search: string) => void;
 
 // Opening the Pages build from disk has no HTTP origin or History API routing.
 // The same prepare/commit path still handles searches and domain changes.
-export function createNavigation(prepare: Prepare) {
+// VERIFIED: (scripts/check-browser.ts) after every commit, sync opens or closes the dialog that the address names, so
+// deep links, Back and Forward work.
+export function createNavigation(prepare: Prepare, sync: Sync = () => {}) {
   let state = readFilters(location.search);
   let fileRequest: AbortController | undefined;
   async function renderFile() {
@@ -14,7 +17,10 @@ export function createNavigation(prepare: Prepare) {
     fileRequest = request;
     try {
       const view = await prepare(state, request.signal);
-      if (!request.signal.aborted) await view.commit();
+      if (!request.signal.aborted) {
+        await view.commit();
+        sync(location.search);
+      }
     } catch (error) {
       if (!request.signal.aborted) throw error;
     }
@@ -31,9 +37,15 @@ export function createNavigation(prepare: Prepare) {
             { id: "index", path: "/index.html" },
           ],
           scroll: "manual",
-          prepare: ({ to, signal }) => {
+          prepare: async ({ to, signal }) => {
             state = readFilters(to.search);
-            return prepare(state, signal);
+            const view = await prepare(state, signal);
+            return {
+              async commit() {
+                await view.commit();
+                sync(to.search);
+              },
+            };
           },
           onError: (error) => console.error("Directory navigation failed", error.code),
         });
@@ -43,5 +55,9 @@ export function createNavigation(prepare: Prepare) {
     if (!router) return renderFile();
     return router.navigate(filterUrl(location.href, state), { replace });
   }
-  return { ready, navigate };
+  // From disk the address cannot change, so dialogs open without a deep link.
+  function go(href: string, replace: boolean) {
+    return router ? router.navigate(href, { replace }) : Promise.resolve();
+  }
+  return { ready, navigate, go, routed: router !== undefined };
 }

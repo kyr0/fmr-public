@@ -14,6 +14,7 @@ interface Source {
   doi: string | null;
   doiUrl: string | null;
   doiStatus?: string;
+  institution?: string;
 }
 
 function source(id: string): Source {
@@ -63,27 +64,28 @@ export function citations(o: Origin) {
     };
   });
 }
+// The credit names who stated the problem and their institution; its date stands beside the panel's heading.
 function attribution(o: Origin) {
   if (o.primaryProblemSource) {
     const s = source(o.primaryProblemSource);
     const name = s.authors[0] + (s.authors.length > 1 ? " et al." : "");
-    return `${link(s.url, name, "attribution")}<span aria-hidden="true">·</span>${date(s.date, true)}`;
+    const where = s.institution ? `<span class="institution">${esc(s.institution)}</span>` : "";
+    return { credit: link(s.url, name, "attribution") + where, when: date(s.date, true) };
   }
   if (!o.precursor) throw Error("Expected an original formulation");
-  return `${esc(o.precursor.author)} <span aria-hidden="true">·</span>${date(o.precursor.date, true)}`;
+  return { credit: esc(o.precursor.author), when: date(o.precursor.date, true) };
 }
 
 export function problemPanel(slug: string, question: string) {
   const o = originFor(slug);
-  const title = o.primaryProblemSource
-    ? "Answering an open math problem"
-    : "Original optimization potential";
+  const title = o.primaryProblemSource ? "Open problem statement:" : "Problem statement:";
   const action = `${icon("Layers")}Sources <span class="source-count">${o.references.length}</span>`;
+  const { credit, when } = attribution(o);
   return `<div class="problem">
-    <h3>${icon(o.primaryProblemSource ? "Question" : "Zap")}${title}</h3>
+    <div class="problem-head"><h3>${icon(o.primaryProblemSource ? "Question" : "Zap")}${title}</h3>${when}</div>
     <p>${esc(question)}</p>
     <div class="problem-bottom">
-      <div class="origin-credit">${attribution(o)}</div>
+      <div class="origin-credit">${credit}</div>
       <button type="button" class="sources-link js-only" data-dialog="sources-${slug}" aria-haspopup="dialog"
         aria-controls="sources-${slug}" aria-label="Sources and context for ${esc(o.title)}">${action}</button>
       <a class="sources-link no-js" href="#sources-${slug}">${action}</a>
@@ -99,14 +101,16 @@ function referenceItem(ref: Reference) {
   const verb =
     s.dateType === "presentation"
       ? "Presented"
-      : s.dateType.startsWith("arXiv")
-        ? "Submitted"
-        : "Published";
+      : s.dateType === "manuscript"
+        ? "Written"
+        : s.dateType.startsWith("arXiv")
+          ? "Submitted"
+          : "Published";
   return `<li>
    <div class="ref-byline"><span>${esc(ref.role)}</span> <span>${verb} ${date(s.date)}</span></div>
    <h4>${link(s.url, s.title)}</h4>
    <p class="authors">${esc(authors)}</p>
-   <p class="locator">${esc(s.venue)} · ${esc(s.locator)}</p>
+   <p class="locator">${esc(s.venue)} · ${esc((ref as { locator?: string }).locator ?? s.locator)}</p>
    <p>${esc(ref.description)}</p>
    ${doi}${status}
  </li>`;
@@ -126,7 +130,7 @@ export function sourceDialog(slug: string, domain: string) {
      <p>${esc(o.originNote)}</p>
      <h4>Result in this preprint</h4>
      <p>${esc(o.answer)} ${esc(o.scope)}</p>
-     <a class="research-link" href="${esc(o.files.questionInPaper)}">${icon("FileText")}View the question in the paper (PDF)</a>
+     <a class="research-link" href="${esc(o.files.questionInPaper)}" target="_blank" rel="noopener">${icon("FileText")}View the question in the paper (PDF)</a>
    </div>
    <h3>${o.primaryProblemSource ? "Sources" : "Related work"}</h3>
    <ul class="references">${o.references.map(referenceItem).join("")}</ul>

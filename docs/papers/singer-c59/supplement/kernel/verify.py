@@ -80,6 +80,16 @@ def main():
     args=parser.parse_args()
     require(args.jobs>0,"Use a positive number of parallel workers")
     start=time.monotonic()
+    # Optional new directory for inspection and separate derived-tile replay.
+    # Require it to be fresh. No earlier compiled module is trusted on entry.
+    target=os.environ.get("C59_SAVE_BUILD")
+    if target:
+        path=Path(target).resolve()
+        path.mkdir()
+        prepare(path)
+        build(path,args.jobs)
+        print("Finished in %.1f seconds."%(time.monotonic()-start))
+        return
     with tempfile.TemporaryDirectory(prefix="singer-proof-") as directory:
         work=Path(directory).resolve()
         prepare(work)

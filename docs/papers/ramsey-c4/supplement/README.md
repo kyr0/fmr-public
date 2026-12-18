@@ -31,20 +31,45 @@ the Python package `z3-solver==5.5.0.0` (Z3 5.5.0). With Lean 4.19.0 on the
 executable search path, run the following from this directory.
 
 ```sh
-python -m pip install z3-solver==5.5.0.0
-python replay.py
+python3 -m pip install z3-solver==5.5.0.0
+python3 replay.py
 ```
 
 The second command compiles all seven Lean files in a fresh temporary directory,
 treats warnings as errors, checks the axiom reports for eleven named results and
 runs the finite example. It requires no network access. The only permitted axiom
 dependencies are `propext`, `Classical.choice` and `Quot.sound`. Run
-`python example.py` to check the numerical instance alone.
+`python3 example.py` to check the numerical instance alone.
 
 The reports in [replay.py](replay.py) describe logical dependencies.
 Hypotheses such as `Singer.BaseSinger` are arguments of theorems and will
 not appear in an axiom report. Python and Z3 run after Lean and supply
 no assumptions to it.
+
+### Measured replay
+
+One clean replay of the commands after installation succeeded in **5.55 s**
+on Linux 6.18.64 x86-64, AMD EPYC 9V45, with nine logical CPUs visible
+and 9.73 GiB of reported RAM. Lean reported release commit
+`6caaee842e94`. All seven modules and eleven axiom checks passed, followed
+by both finite examples. Linux reported **517,988 KiB** (about 506 MiB)
+as the largest child peak resident set size. This is a per-process high
+water mark, not a simultaneous total. The run used fresh module outputs,
+without flushing the operating system cache. Timing excludes installation.
+
+To measure wall time and peak child memory on Linux from this directory, run
+
+```sh
+python3 - <<'PYTHON'
+import resource
+import subprocess
+import time
+start = time.perf_counter()
+subprocess.run(["python3", "replay.py"], check=True)
+print("elapsed seconds", time.perf_counter() - start)
+print("peak KiB", resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss)
+PYTHON
+```
 
 ## How the proofs fit together
 
@@ -86,8 +111,10 @@ $5^{2e}$ in `Singer.fixed_ratio` therefore remains constant as $n$ varies.
   internal degree at most $d$ and an internal common neighbor for every
   distinct nonadjacent pair in that color. The paper supplies these premises
   from the seed count, containment after extending the graph and
-  Füredi's theorem with its equality case, as stated in
-  [Attwa et al., Theorem 4.1 and Proposition 4.2, pp. 17–18](https://arxiv.org/pdf/2612.23273v1#page=17).
+  [Füredi (1996), Theorem 1, p. 2](https://www.renyi.hu/~furedi/PUBS3/furedi_148_C4-free_JCTB1996.pdf#page=2)
+  for the upper bound and [Füredi (1988), Theorem 3, p. 3](https://www.renyi.hu/~furedi/PUBS3/furedi_148c_C4from1988.pdf#page=3)
+  for the classification when $q>25$. All our blocks have $q\ge125$.
+  The common-neighbor implication is [Attwa et al., Proposition 4.2, pp. 17–18](https://arxiv.org/pdf/2612.23273v1#page=17).
   For a block of order $q$, take
   $m=(q+1)(N(q)-1)$ and $d$ at least $q+1$.
 - Under these premises Lean proves equality for each color and at most two
@@ -100,7 +127,11 @@ $5^{2e}$ in `Singer.fixed_ratio` therefore remains constant as $n$ varies.
   Co-criticality implies the required failure even with the old colors fixed.
   To see why the implication is one-way, take a path of three red edges
   with two colors available. Closing it in red fails, but changing one
-  edge to blue gives an admissible coloring.
+  old edge to blue gives an admissible coloring. In `example.py`,
+  `check_recoloring` enumerates all 16 assignments and finds 14 admissible.
+  The stronger count $r(n-1-\Delta)\le\Delta^3$ in §1 is a paper argument.
+  With the starting vertex fixed, paths for different endpoints are distinct,
+  and paths to the same endpoint in different colors have different first edges.
 - The assembly of a common vertex set, existence of a maximal admissible
   extension, application of the extremal theorem, eventual incompleteness
   and final asymptotic conclusion are arguments in the paper. The Lean files
@@ -141,8 +172,8 @@ $g>1$ with $N$, the query would have the witness $x=N/g$. The query uses
 only modular arithmetic at this order. It cannot establish the trace
 calculation, disjointness of the images or a result at other orders.
 
-The strict inequality $r<3e$ has a direct check at the boundary. If the
-query included exponent 9, the pair $(9,0)$ would admit $x=1$ because
-$5^9-1=124\cdot15751$. Thus a ninth multiplier of this form would be zero.
+The strict inequality $r<3e$ has a direct check at the boundary.
+A separate Z3 query returns `sat` for the pair $(9,0)$ with $x=1$ because
+$5^9-1=124\cdot15751$. Thus a ninth multiplier of this form is zero.
 This tests the exponent range of this construction and leaves open other
 possible choices of nine sets.

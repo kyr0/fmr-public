@@ -16,7 +16,10 @@ test("session totals match the reconstructed 16–17 December exchanges", () => 
     exchanges: 31,
     papers: 3,
     meanSeconds: 14952,
+    fmrVersion: "0.5.38",
+    count: "three",
   });
+  expect(sessionSection()).toContain("using FMR v0.5.38 to produce the first three papers");
   expect(formatTime(session.active)).toBe("12h 28m");
   expect(formatTime(session.meanSeconds, true)).toBe("4h 09m 12s");
   expect(formatTime(3599)).toBe("1h 00m");

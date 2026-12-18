@@ -1,0 +1,240 @@
+{
+  "singer-c59": {
+    "question": "How many times can a pattern fit on a circle?",
+    "steps": [
+      {
+        "title": "A circle and a pattern",
+        "art": "pattern",
+        "caption": "The 20 dots of the pattern C59 on a circle with 1,180 positions.",
+        "blocks": [
+          "Imagine a circle with 1,180 equally spaced positions and a particular pattern containing 20 dots."
+        ]
+      },
+      {
+        "title": "Rotated copies",
+        "art": "copy",
+        "caption": "A copy turned by 13 positions shares no position with the original.",
+        "blocks": [
+          "I can rotate copies of this pattern around the circle. The only rule is that no two dots may occupy the same position.",
+          "How many copies can fit?"
+        ]
+      },
+      {
+        "title": "24 copies",
+        "art": "packing",
+        "caption": "All 1,180 positions in 20 rows of 59. Each color is one of the 24 copies.",
+        "blocks": [
+          "I found an arrangement that accommodates 24 copies.",
+          "Together, they occupy 480 positions."
+        ]
+      },
+      {
+        "title": "700 empty positions",
+        "art": "gap",
+        "caption": "In this arrangement a 25th copy always lands on occupied positions. Even one of the best rotations, by 125, hits 3 of them (crosses).",
+        "blocks": [
+          "There are still 700 empty positions. Why can't I fit another 20 dots?",
+          "Perhaps rearranging everything would allow 25 copies. Or even 30."
+        ]
+      },
+      {
+        "title": "24 is the maximum",
+        "art": "proof",
+        "caption": "The 480 positions of the 24 copies around the circle. The Lean kernel checks both the 24 copies and that 25 cannot fit.",
+        "blocks": [
+          {
+            "result": "With the help of Cognitevo, I proved that 24 is the absolute maximum for this particular pattern, regardless of how cleverly the copies are arranged."
+          },
+          "Anyone can follow the reasoning and check the 24 copies by hand. Ruling out a 25th copy takes a search through about 36 million cases, a job for computers: the Lean proof assistant checks it, and independent programs confirm it."
+        ]
+      },
+      {
+        "title": "Real-life applications",
+        "art": "transfer",
+        "caption": "Direct applications in wireless networks, real-time computing and production scheduling.",
+        "blocks": [
+          "Wherever several users repeat this exact pattern in a shared cycle of 1,180 time slots, each from its own starting slot, the result is their exact capacity:",
+          [
+            "**Wireless networks:** at most 24 sensors that transmit in this pattern can share one radio channel without a single collision.",
+            "**Real-time computing:** at most 24 periodic tasks that need a processor in this pattern can run on one processor without ever competing for it.",
+            "**Production scheduling:** at most 24 machines that need a shared tool in this pattern can use it without ever waiting for each other."
+          ],
+          "In each case, 24 is also reachable: the packing of 24 copies shows how."
+        ]
+      }
+    ],
+    "summary": "I proved that at most 24 rotated copies of one pattern of 20 dots fit on a circle of 1,180 positions without sharing a position, however they are arranged."
+  },
+  "ramsey-c4": {
+    "question": "How efficiently can a network grow?",
+    "steps": [
+      {
+        "title": "Colored connections",
+        "art": "network",
+        "caption": "Six points and 14 connections in two colors.",
+        "blocks": ["Imagine a network of connected points. Each connection has a color."]
+      },
+      {
+        "title": "The rule",
+        "art": "rule",
+        "caption": "A closed loop of four connections in one color breaks the rule. A loop with both colors is allowed.",
+        "blocks": [
+          "The network must follow a particular rule. No four distinct points may form a closed loop of four connections that all share the same color."
+        ]
+      },
+      {
+        "title": "No room left",
+        "art": "full",
+        "caption": "The network follows the rule. With the dashed connection added, every coloring of all 15 connections contains a loop of four in one color.",
+        "blocks": [
+          "Now imagine a network so carefully constructed that adding even one more connection would inevitably break this rule, even if every existing connection could be recolored."
+        ]
+      },
+      {
+        "title": "The busiest point",
+        "art": "busiest",
+        "caption": "Here the four busiest points have 5 connections each.",
+        "blocks": ["How few connections could the busiest point in such a network have?"]
+      },
+      {
+        "title": "Patterns on circles",
+        "art": "singer",
+        "caption": "Three patterns without shared positions on a circle of 31. The paper's construction uses circles of at least 15,751 positions. In each pattern, every distance from 1 to 30 occurs exactly once.",
+        "blocks": [
+          "Surprisingly, a solution involves patterns on circles related to the one in {paper:singer-c59}."
+        ]
+      },
+      {
+        "title": "Cube-root growth",
+        "art": "growth",
+        "caption": "The number of points and its cube root, on logarithmic scales.",
+        "blocks": [
+          {
+            "result": "With the help of Cognitevo, I proved that, for any fixed number of colors from two upward, the smallest achievable number of connections at the busiest point follows a cube-root growth law."
+          },
+          "To appreciate how slowly that grows, consider the following comparison.",
+          {
+            "head": ["Number of points", "Cube root"],
+            "rows": [
+              ["1,000", "10"],
+              ["1,000,000", "100"],
+              ["1,000,000,000", "1,000"]
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Any size",
+        "art": "scale",
+        "caption": "A million times more points raise the cube root a hundredfold.",
+        "blocks": [
+          "Increasing the number of points by a factor of one million increases its cube root by a factor of just one hundred.",
+          "The table illustrates the growth rate. The actual number of connections also depends on the network and the number of colors.",
+          "The discovery establishes a general mathematical principle that applies to arbitrarily large networks of this kind."
+        ]
+      },
+      {
+        "title": "Real-life applications",
+        "art": "transfer",
+        "caption": "Basic research: a precise question about how networks can be built, settled.",
+        "blocks": [
+          "This result is basic research. It settles a precise question about how networks can be built."
+        ]
+      }
+    ],
+    "summary": "I proved that in a network that cannot take one more connection without a one-color loop of four, however its connections are recolored, the busiest point needs a number of connections that grows only like the cube root of the network's size."
+  },
+  "binary-probes": {
+    "question": "What is the cheapest way to discover the truth?",
+    "steps": [
+      {
+        "title": "A pattern on a circle",
+        "art": "pattern",
+        "caption": "The 20 dots of the pattern C59 on a circle with 1,180 positions.",
+        "blocks": [
+          "Imagine a circle with 1,180 positions and a pattern of 20 dots on it. It is the pattern from {paper:singer-c59}."
+        ]
+      },
+      {
+        "title": "Which way?",
+        "art": "direction",
+        "caption": "The pattern turns forward or backward: two known possibilities.",
+        "blocks": [
+          "This time, I can turn the pattern, but I do not know which way it turns.",
+          "Forward or backward: that is the truth I want to discover. But I cannot see the circle as a whole."
+        ]
+      },
+      {
+        "title": "One reading at a time",
+        "art": "sensor",
+        "caption": "Positions −4 to 5 before and after a turn by one. At position 1 the sensor answers yes if the turn went forward and no if it went backward.",
+        "blocks": [
+          "All I have is a sensor that looks at one position and answers yes or no: is a dot there?",
+          "I choose how far to turn the pattern and which position to read. If a forward turn would put a dot there and a backward turn would not, the answer reveals the truth. With perfect answers, one such reading would settle it."
+        ]
+      },
+      {
+        "title": "Three complications",
+        "art": "complications",
+        "caption": "Yes and no may be swapped, up to a fixed number of readings may be wrong, and every reading has a price: 1, plus the number of positions turned, plus the number of the position read.",
+        "blocks": [
+          "There are three complications.",
+          [
+            "The sensor's interpretation of yes and no might be reversed.",
+            "Up to a fixed number of measurements may be wrong.",
+            "Every measurement costs something."
+          ]
+        ]
+      },
+      {
+        "title": "The cheapest pair",
+        "art": "pair",
+        "caption": "Without wrong readings, two suffice. Position 0 without a turn costs 1 and shows a dot either way, which reveals a swap of yes and no. Position 1 after a turn by one costs 3 and differs between the directions.",
+        "blocks": [
+          "Which measurements should I perform, in which order, and how much must I spend to guarantee the correct answer?",
+          {
+            "result": "With the help of Cognitevo, I developed a mathematical strategy that establishes the minimum necessary cost under precisely defined conditions."
+          }
+        ]
+      },
+      {
+        "title": "12 or 10 units",
+        "art": "costs",
+        "caption": "Worst-case cost when one reading may be wrong. A cheapest plan fixed in advance repeats the cheapest pair three times.",
+        "blocks": [
+          "In one example, allowing for a single incorrect measurement, I obtained the following result.",
+          {
+            "head": ["Measurement strategy", "Minimum worst-case cost"],
+            "rows": [
+              ["Decide every measurement in advance", "12 units"],
+              ["Choose each measurement based on previous results", "10 units"]
+            ]
+          },
+          "Both strategies guarantee the correct answer. The adaptive strategy requires 16.7% less budget in the worst case."
+        ]
+      },
+      {
+        "title": "Why adapting helps",
+        "art": "adapt",
+        "caption": "The adaptive strategy of the paper. Each branch follows one sequence of answers, and the figures give its cost. If the first two readings disagree, the one wrong answer has occurred.",
+        "blocks": [
+          "The reason is surprisingly intuitive. If two identical measurements produce different results, I know that the one possible error has already occurred. I can use that knowledge to simplify the remaining investigation.",
+          "I also proved that no cheaper strategy can provide the same guarantee under those conditions."
+        ]
+      },
+      {
+        "title": "Real-life applications",
+        "art": "transfer",
+        "caption": "Direct applications in motion control and digital communications.",
+        "blocks": [
+          "The result applies wherever one of two known situations must be identified with paid yes-or-no tests, when all answers may be inverted alike and up to a fixed number may be wrong:",
+          [
+            "**Motion control:** a motor turns an encoder disc with a pattern of marks, as in this example, and a sensor reads one position. If the motor returns to its start after each test, the result gives the cheapest test turns that still prove which way it turns, even if the sensor's signal is inverted and a reading glitches.",
+            "**Digital communications:** a radio receiver may see every bit inverted, a known ambiguity of the signal's phase, and noise flips a few bits. To tell which of two known messages arrived, the cheapest fixed transmission pairs a known reference symbol with a distinguishing one and repeats the pair three times when one bit may flip."
+          ]
+        ]
+      }
+    ],
+    "summary": "I found the cheapest guaranteed way to tell which way a pattern turns when yes and no may be swapped and a reading may be wrong, and showed that choosing each reading after the previous ones saves 16.7% in one example."
+  }
+}

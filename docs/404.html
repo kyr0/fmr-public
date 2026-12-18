@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Not found | Cognitevo</title>
+<script>
+const moved = {"/papers/singer-c59/Singer-C59-Preprint-be0ac02976.html":"/papers/singer-c59/paper.html","/papers/singer-c59/Singer-C59-Preprint-9878b9d66e.pdf":"/papers/singer-c59/paper.pdf","/papers/ramsey-c4/Ramsey-C4-Preprint-eb3d3755d6.html":"/papers/ramsey-c4/paper.html","/papers/ramsey-c4/Ramsey-C4-Preprint-878a90320d.pdf":"/papers/ramsey-c4/paper.pdf","/papers/binary-probes/Binary-Probes-Preprint-20d6566ac1.html":"/papers/binary-probes/paper.html","/papers/binary-probes/Binary-Probes-Preprint-6f985e77ad.pdf":"/papers/binary-probes/paper.pdf"};
+const from = Object.keys(moved).find((path) => location.pathname.endsWith(path));
+if (from) location.replace(location.pathname.slice(0, -from.length) + moved[from] + location.search + location.hash);
+</script>
+</head>
+<body>
+<main>
+<h1>Page not found</h1>
+<p><a href="/">Back to the papers</a></p>
+</main>
+</body>
+</html>

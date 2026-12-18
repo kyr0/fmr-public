@@ -1,5 +1,7 @@
 import { expect, test } from "bun:test";
 import {
+  dialogUrl,
+  readDialog,
   readFilters,
   filterUrl,
   resultLabel,
@@ -60,4 +62,33 @@ test("unknown domains and unbounded queries are sanitized", () => {
   expect(readFilters("?domain=__proto__&q=a%0Ab%0Dc")).toEqual({ group: "all", query: "abc" });
   expect(readFilters("?domain=toString&q=" + "a".repeat(9000)).query).toHaveLength(queryLimit);
   expect(isDomain(undefined)).toBe(false);
+});
+
+test("deep links name one dialog and round-trip through the address", () => {
+  const start = "https://example.test/fmr/?q=c59&domain=combinatorics";
+  const links = [
+    { kind: "paper", slug: "ramsey-c4", step: 3 },
+    { kind: "paper", slug: "singer-c59", step: 1 },
+    { kind: "sources", slug: "binary-probes" },
+    { kind: "about", section: "" },
+    { kind: "about", section: "metrics" },
+    { kind: "about", section: "goal" },
+  ] as const;
+  for (const link of links) {
+    const href = dialogUrl(start, link);
+    expect(readDialog(new URL(href).search)).toEqual(link);
+    // The filters stay, and closing the dialog restores the address.
+    expect(readFilters(new URL(href).search)).toEqual({ group: "combinatorics", query: "c59" });
+    expect(dialogUrl(href, undefined)).toBe(start);
+  }
+  expect(dialogUrl(start, { kind: "about", section: "" })).toEndWith("&about");
+  expect(readDialog("?about=%3Cb%3E")).toEqual({ kind: "about", section: "" });
+  expect(dialogUrl(start, { kind: "paper", slug: "singer-c59", step: 1 })).not.toContain("step");
+  expect(readDialog("?paper=../x")).toBeUndefined();
+  expect(readDialog("?paper=singer-c59&step=0")).toEqual({
+    kind: "paper",
+    slug: "singer-c59",
+    step: 1,
+  });
+  expect(readDialog("?q=c59")).toBeUndefined();
 });

@@ -1,0 +1,18 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Can an adaptive experiment with two independent polarity blocks correct a positive number of substitutions more cheaply than the best experiment confined to either block?",
+      "basis": "Theorem 2 permits any number of blocks. The two lower bounds in Theorem 3 concern repeated readings in a single block.",
+      "significance": "A strict saving would show that selecting a block before the first reply can waste part of the budget.",
+      "test": "Try one allowed error and two blocks with class prices 4 and 1 in the first, 3 and 2 in the second. Equation (8) gives budgets of 13 and 12. Search for a tree costing at most 11 over both states and all four polarity assignments. Failure would settle only this instance."
+    },
+    {
+      "id": "Q2",
+      "question": "For which probe prices and error allowances can two batches of readings attain the optimal adaptive cost in one block?",
+      "basis": "A batch fixes all its probes before any of its replies arrive. Only the second batch may depend on the first batch’s replies. Theorem 3 allows a new choice after every reply.",
+      "significance": "Equality would let an instrument attain the same worst-case cost with just one opportunity to change its schedule.",
+      "test": "Start with two allowed errors in the cyclic example. For each first batch costing at most 16, check whether every feasible reply sequence admits a fixed second batch within the remaining budget that separates the two states."
+    }
+  ]
+}

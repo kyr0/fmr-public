@@ -5,9 +5,9 @@
       "id": "singer-c59",
       "citeKey": "Homberg2026Singer59",
       "title": "The maximum packing of the Singer tile C59 is 24",
-      "subtitle": "A proof with coincident projections and a classification of the extremal shift sets",
+      "subtitle": "Coincident projections and the classification of maximum packings",
       "author": "Aron Homberg",
-      "preprintDate": "2026-12-17",
+      "preprintDate": "2026-12-18",
       "doi": null,
       "originType": "Follow-up to a documented open case",
       "question": "A pattern marks 20 of the 1,180 positions on a circle. Can 25 rotated copies fit without sharing a mark, or is 24 the most?",
@@ -15,7 +15,7 @@
       "sourceQuestion": "Can 59 classical Singer sets of 60 marks each cover all 3,540 nonzero positions modulo 3,541 exactly once?",
       "primaryProblemSource": "Krcadinac2024",
       "originNote": "Vedran Krčadinac listed the order-59 tiling as unresolved. The stronger question about fitting 25 copies appears on page 3 of the research note Disjunkte Singer-Differenzmengen, dated 16 December 2026.",
-      "scope": "This rules out a full classical tiling via the reduction in §2 and Tabak’s normalization theorem. The bound of 24 applies to normalized partial packings only.",
+      "scope": "This rules out a full classical tiling via the reduction in §3 and Tabak’s normalization theorem. The bound of 24 applies to normalized partial packings only.",
       "references": [
         {
           "source": "Krcadinac2024",
@@ -25,7 +25,7 @@
         {
           "source": "Custic2015",
           "role": "Method",
-          "description": "Converts multiplication of difference sets to shifts in a smaller cyclic group. The numerical example uses order 17."
+          "description": "Converts multiplication of difference sets to shifts in a smaller cyclic group. It gives tilings at orders 2, 5 and 8 and a maximum of 14 copies at order 17."
         },
         {
           "source": "Tabak2018",
@@ -40,20 +40,20 @@
       ],
       "files": {
         "pdf": {
-          "path": "papers/singer-c59/Singer-C59-Preprint-9878b9d66e.pdf",
-          "sha256": "9878b9d66ef05d956f95e8cb46dd8bf8fe5c63f0e621915794250b39954f2c96"
+          "path": "papers/singer-c59/paper.pdf",
+          "sha256": "ef3096cd30c255f0098008413b3be54c80ea22423f8da1487f3df9211dfdeff3"
         },
         "html": {
-          "path": "papers/singer-c59/Singer-C59-Preprint-be0ac02976.html",
-          "sha256": "be0ac02976adddc8c7549ce75f400c89aea97adb33be3c6ad32e8845499ca92b"
+          "path": "papers/singer-c59/paper.html",
+          "sha256": "97153a9386acf72d694127cfd75a490407331b1d470d0720ef0919507f6208a1"
         },
         "zip": {
           "path": "papers/singer-c59.zip",
-          "sha256": "5f4c7997a894243895ed6989e93fcf63632e63576e80cf1c510346e5ad80dab1"
+          "sha256": "ed9d8595d87fc2f406bb56e338fc8d0535e3bf6162d5c865b6f85d667f81ac1e"
         },
-        "questionInPaper": "papers/singer-c59/Singer-C59-Preprint-9878b9d66e.pdf#page=2"
+        "questionInPaper": "papers/singer-c59/paper.pdf#page=2"
       },
-      "resultLocator": "§1 for the maximum, §2 for the reduction, §§4–6 for the upper bound and verification",
+      "resultLocator": "§2 for the maximum, §3 for the reduction, §§6 and 8 for the upper bound and §9 for verification",
       "formulation": {
         "author": null,
         "title": "Disjunkte Singer-Differenzmengen",
@@ -70,15 +70,15 @@
       "title": "The minimum maximum degree of multicolor Ramsey co-critical graphs for the four-cycle",
       "subtitle": "Disjoint Singer sets and a cube-root bound for every fixed number of colors",
       "author": "Aron Homberg",
-      "preprintDate": "2026-12-17",
+      "preprintDate": "2026-12-18",
       "doi": null,
       "originType": "Explicit published question and graph application",
       "question": "In a Singer pattern, each nonzero clockwise distance between marks occurs exactly once. For any chosen number of these patterns, three or more, are there infinitely many circle sizes where they fit without sharing a mark?",
-      "answer": "Theorem 2 answers both questions affirmatively. Theorem 1 establishes the matching degree bound Θᵣ(n¹ᐟ³) for every fixed number of colors r ≥ 2.",
+      "answer": "Theorem 2 answers Question 3 of Attwa et al. affirmatively. Theorem 1 establishes the matching degree bound Θᵣ(n¹ᐟ³) for every fixed number of colors r ≥ 2.",
       "sourceQuestion": "For every fixed integer r ≥ 3, do infinitely many prime powers q admit r pairwise disjoint Singer difference sets modulo q² + q + 1?",
       "primaryProblemSource": "Attwa2026",
       "originNote": "Chen, Zhang and Zhang asked for one suitable prime power in March 2025. Attwa, Bishnoi, Fabian and Spiegel asked for infinitely many in December 2026.",
-      "scope": "The two-color case was already known.",
+      "scope": "Attwa et al. proved the two-color upper bound.",
       "references": [
         {
           "source": "Attwa2026",
@@ -94,25 +94,41 @@
           "source": "Singer1938",
           "role": "Construction",
           "description": "Defines the underlying family of difference sets."
+        },
+        {
+          "source": "Custic2015",
+          "role": "Earlier construction",
+          "locator": "§5, (8) and Examples 14–16",
+          "description": "Gives the trace formula and disjoint Singer sets that cover the nonzero positions at orders 2, 5 and 8."
+        },
+        {
+          "source": "Furedi1996",
+          "role": "Edge bound",
+          "description": "Bounds the number of edges of a four-cycle-free graph, the count in (9)."
+        },
+        {
+          "source": "Furedi1988",
+          "role": "Extremal structure",
+          "description": "For orders above 25, a four-cycle-free graph with the most edges is a polarity graph of a projective plane."
         }
       ],
       "files": {
         "pdf": {
-          "path": "papers/ramsey-c4/Ramsey-C4-Preprint-878a90320d.pdf",
-          "sha256": "878a90320d4b45ba8a1e4e412b03d66d7c14f21c09ab33fb2b39aadac0842c89"
+          "path": "papers/ramsey-c4/paper.pdf",
+          "sha256": "889839f0f1c773dde205af51768010868385c643293839fe2fadaa44fd7750fa"
         },
         "html": {
-          "path": "papers/ramsey-c4/Ramsey-C4-Preprint-eb3d3755d6.html",
-          "sha256": "eb3d3755d66cb8a9b8ed6ccf4dbdb8b625dbb18176dcf4dbc996fa2379d46827"
+          "path": "papers/ramsey-c4/paper.html",
+          "sha256": "1e6ecffa4a0b4dcd407b0aa3f9acfb00b3a4d9a61636705e0ba763babaf2f155"
         },
         "zip": {
           "path": "papers/ramsey-c4.zip",
-          "sha256": "d55f239784e3a9e39d5f13c6bdd258a8a99aa888e2bd338bd6e5a885a4798ed3"
+          "sha256": "3eaa1f72f14fc2a9f4e011ca83f310dfd32ec19c2f32aa21a930ad726080fa6c"
         },
-        "questionInPaper": "papers/ramsey-c4/Ramsey-C4-Preprint-878a90320d.pdf#page=3"
+        "questionInPaper": "papers/ramsey-c4/paper.pdf#page=3"
       },
       "graphQuestion": "A network can be colored without a single-color loop through four distinct vertices, but adding any missing link forces one even after recoloring. How few neighbors can its busiest vertex have?",
-      "resultLocator": "Theorem 2 in §§2–3 for the disjoint sets and Theorem 1 in §§1 and 4–6 for the degree bound"
+      "resultLocator": "Theorem 2 in §§2–3 for the disjoint sets and Theorem 1 in §§1 and 4–6 for the degree bound; §7 poses two open questions"
     },
     {
       "id": "binary-probes",
@@ -120,15 +136,15 @@
       "title": "Minimum-cost binary identification with unknown polarity",
       "subtitle": "Optimal probe pairs and the value of adaptation under adversarial errors",
       "author": "Aron Homberg",
-      "preprintDate": "2026-12-17",
+      "preprintDate": "2026-12-18",
       "doi": null,
       "originType": "Generalization of a calibration problem",
-      "question": "A sensor may swap yes and no, and a few individual readings may also be wrong. What is the cheapest way to tell two possibilities apart if each test has its own price?",
-      "answer": "When every reading is right, the cheapest guarantee is a pair of tests under the same reversal. One has a known true answer and serves as a reference, and the other tells the two possibilities apart. If up to e readings can be wrong, the cheapest fixed list repeats this pair 2e + 1 times.",
+      "question": "Which of two known situations is true, for example which way a pattern on a circle turns? Every yes-or-no test has a price, yes and no may be swapped without our knowing, and a few answers may be wrong. What is the cheapest way to reach a guaranteed correct decision?",
+      "answer": "When every answer is right, the cheapest guarantee is a pair of tests affected by the same swap of yes and no. One has a known true answer and serves as a reference, and the other tells the two possibilities apart. If up to e answers can be wrong, a cheapest fixed list repeats this pair 2e + 1 times.",
       "sourceQuestion": null,
       "primaryProblemSource": null,
       "originNote": "This question grew out of the calibration problem in Aron Homberg’s research draft Disjoint Singer difference sets (16 December 2026, §7, Conditional result 6). Historical priority for this exact optimization problem remains unconfirmed.",
-      "scope": "This holds for any number of test groups with separate reversals. For a single group, §§4–5 also give the exact cost when each test can depend on earlier replies.",
+      "scope": "This holds for any number of test groups, each with its own possible swap. For a single group, §§4–5 also give the exact cost when each test can depend on earlier answers.",
       "references": [
         {
           "source": "Maharjan2022",
@@ -144,22 +160,32 @@
           "source": "Hamming1950",
           "role": "Distance criterion",
           "description": "Explains how much separation is needed to correct errors in a fixed list."
+        },
+        {
+          "source": "Dagan2021",
+          "role": "Related search game",
+          "description": "Also permits a bounded number of lies, but minimizes the expected number of questions to find a hidden element instead of a worst-case price."
+        },
+        {
+          "source": "Lenz2023",
+          "role": "Related codes",
+          "description": "Requires the same separation for different function values. Its encoder appends redundancy to a message; here the available probes determine the possible answer words."
         }
       ],
       "files": {
         "pdf": {
-          "path": "papers/binary-probes/Binary-Probes-Preprint-6f985e77ad.pdf",
-          "sha256": "6f985e77adbc629754bddb4d6d1beab896dc45138922a1f00ba3d594acdd76c9"
+          "path": "papers/binary-probes/paper.pdf",
+          "sha256": "b571ebfc146a670797bf2616fbdaae66cb826efe3e930fc63470d8a2b1125fcd"
         },
         "html": {
-          "path": "papers/binary-probes/Binary-Probes-Preprint-20d6566ac1.html",
-          "sha256": "20d6566ac1152fcd24a8216a93bac50dee0fbf1b47b19c9b2dcc7f9611f848fb"
+          "path": "papers/binary-probes/paper.html",
+          "sha256": "c84b1948c9a3b2d1efb81199db6de4a1416823887ee44777d192c5ac1470a61f"
         },
         "zip": {
           "path": "papers/binary-probes.zip",
-          "sha256": "b1106e3c8257b788678ac041524aa32ec97823a40cdc047ab406d71d9b4b6b9a"
+          "sha256": "a64403f215db985aa0b27443ce9f638514d6e29e87d406b3351f46fdfd343cca"
         },
-        "questionInPaper": "papers/binary-probes/Binary-Probes-Preprint-6f985e77ad.pdf#page=2"
+        "questionInPaper": "papers/binary-probes/paper.pdf#page=2"
       },
       "precursor": {
         "author": "Aron Homberg",
@@ -177,6 +203,7 @@
     "Krcadinac2024": {
       "title": "Mosaics of projective planes",
       "authors": ["Vedran Krčadinac"],
+      "institution": "University of Zagreb",
       "date": "2024-09-19",
       "dateType": "presentation",
       "venue": "5th Croatian Combinatorial Days, Zagreb",
@@ -235,6 +262,7 @@
     "Attwa2026": {
       "title": "Maximum degree of Ramsey co-critical graphs",
       "authors": ["Yamaan Attwa", "Anurag Bishnoi", "David Fabian", "Christoph Spiegel"],
+      "institution": "Freie Universität Berlin",
       "date": "2026-12-14",
       "dateType": "arXiv v1 submission",
       "venue": "arXiv:2612.23273v1 [math.CO]",
@@ -279,6 +307,51 @@
       "doiUrl": "https://doi.org/10.4230/LIPIcs.FSTTCS.2022.26",
       "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol250-fsttcs2022/LIPIcs.FSTTCS.2022.26/LIPIcs.FSTTCS.2022.26.pdf#page=2",
       "recordUrl": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2022.26"
+    },
+    "Dagan2021": {
+      "title": "The Entropy of Lies: Playing Twenty Questions with a Liar",
+      "authors": ["Yuval Dagan", "Yuval Filmus", "Daniel Kane", "Shay Moran"],
+      "date": "2021-02-04",
+      "dateType": "publication",
+      "venue": "12th Innovations in Theoretical Computer Science Conference (ITCS 2021), LIPIcs 185, 1:1–1:16",
+      "locator": "§2, p. 1:7",
+      "doi": "10.4230/LIPIcs.ITCS.2021.1",
+      "doiUrl": "https://doi.org/10.4230/LIPIcs.ITCS.2021.1",
+      "url": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2021.1"
+    },
+    "Lenz2023": {
+      "title": "Function-Correcting Codes",
+      "authors": ["Andreas Lenz", "Rawad Bitar", "Antonia Wachter-Zeh", "Eitan Yaakobi"],
+      "date": "2023-09",
+      "dateType": "publication",
+      "venue": "IEEE Transactions on Information Theory 69(9), 5604–5618",
+      "locator": "Definition 1",
+      "doi": "10.1109/TIT.2023.3279768",
+      "doiUrl": "https://doi.org/10.1109/TIT.2023.3279768",
+      "url": "https://doi.org/10.1109/TIT.2023.3279768"
+    },
+    "Furedi1988": {
+      "title": "Quadrilateral-free graphs with maximum number of edges",
+      "authors": ["Zoltán Füredi"],
+      "date": "1988",
+      "dateType": "manuscript",
+      "venue": "Manuscript, revised 1990",
+      "locator": "Theorem 3, p. 3",
+      "doi": null,
+      "doiUrl": null,
+      "url": "https://www.renyi.hu/%7Efuredi/PUBS3/furedi_148c_C4from1988.pdf",
+      "doiStatus": "No DOI for the manuscript"
+    },
+    "Furedi1996": {
+      "title": "On the Number of Edges of Quadrilateral-Free Graphs",
+      "authors": ["Zoltán Füredi"],
+      "date": "1996-09",
+      "dateType": "publication",
+      "venue": "Journal of Combinatorial Theory, Series B 68(1), 1–6",
+      "locator": "Theorem 1, p. 2",
+      "doi": "10.1006/jctb.1996.0052",
+      "doiUrl": "https://doi.org/10.1006/jctb.1996.0052",
+      "url": "https://doi.org/10.1006/jctb.1996.0052"
     }
   }
 }

@@ -1,0 +1,18 @@
+{
+  "questions": [
+    {
+      "id": "Q1",
+      "question": "Does one absolute constant times the cube root of rn bound M(r,n) from above for every r of at least two and all sufficiently large n depending on r?",
+      "basis": "Section 1 counts a separate path for each color and each nonneighbor distinct from the starting vertex. For fixed r, this forces at least the cube root of rn up to a factor tending to one. The coefficient in (14) grows much faster with r.",
+      "significance": "A positive answer would determine the dependence on the number of colors up to an absolute factor.",
+      "test": "Test the block method first. By (9), a block of order q already has average degree at least rq. A matching construction using these blocks would thus need smaller orders and control of the total degree across blocks stronger than (10)."
+    },
+    {
+      "id": "Q2",
+      "question": "For each fixed r of at least three, do r pairwise disjoint Singer sets exist at every sufficiently large prime order?",
+      "basis": "Theorem 2 uses prime powers with exponents divisible by three. At a prime order, raising field elements to the characteristic gives an action on labels whose cube is the identity.",
+      "significance": "A positive answer would allow the use of prime orders in the multicolor block construction of Section 6.",
+      "test": "At prime orders congruent to two modulo three, start with three sets. The multipliers in (7), with p taken equal to q, stop after two because the third is zero. Test other invertible multipliers and translations. Ruling out just this formula cannot exclude such a packing."
+    }
+  ]
+}

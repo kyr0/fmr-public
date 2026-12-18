@@ -6,13 +6,14 @@ as an assumption by Lean. Run directly or through replay.py.
 """
 
 from collections import Counter
+from itertools import product
 from math import prod
 
 import z3
 
 Q = 125
 N = Q * Q + Q + 1
-R = 8  # Color count r here. The paper's ratio R in (5) is unused.
+COLORS = 8  # The paper uses r for this count and R for a ratio.
 C = 12  # 2 + 2u in the encoding a + 5b + 25c for a + bu + cu^2
 
 
@@ -98,6 +99,19 @@ def check_perfect(d):
     check(all(counts[k] == 1 for k in range(1, N)), "non-unique or missing difference")
 
 
+def check_recoloring():
+    # §1, “The degree problem”. In cyclic edge order, closing the red
+    # three-edge path in red fails. Test whether any coloring of the four
+    # edges works once we can change colors. This is a distinction between
+    # quantifiers, not an instance of the asymptotic construction.
+    admissible = [edges for edges in product(("red", "blue"), repeat=4)
+                  if len(set(edges)) > 1]
+    check(("red",) * 4 not in admissible, "monochromatic cycle admitted")
+    check(len(admissible) == 14 and ("blue", "red", "red", "red") in admissible,
+          "incorrect enumeration of two-color cycles")
+    print("C4   14 of 16 colorings admissible   all-red insertion fails")
+
+
 def check_z3():
     # §3, “Invertibility”. A residue a is a unit modulo N iff there is
     # no nonzero x with ax = 0. For a nonunit take x = N/gcd(a,N).
@@ -110,21 +124,29 @@ def check_z3():
     # (8 cases). For j > 0 it is m_j − m_i (28 cases). One disjunction
     # suffices because the question is whether *any* pair has a witness.
     solver.add(z3.Or([(5**i - 5**j) * x % N == 0
-                      for i in range(1, R + 1) for j in range(i)]))
+                      for i in range(1, COLORS + 1) for j in range(i)]))
     # Only unsat excludes witnesses for all 36 pairs. This query has no
     # trace set or graph. The Python checks below test the actual images.
     check(solver.check() == z3.unsat, "multiplier collision test failed")
     print(f"Z3 {z3.get_version_string()}   multiplier collision unsat   36 exponent pairs")
+    # Keep the domain and change the exponent range. At 3e = 9,
+    # p^9 = 1 (mod N), so even the residue 1 witnesses a collision.
+    # This checks the strict endpoint in (4), not optimality among all sets.
+    boundary = z3.Solver()
+    boundary.add(0 < x, x < N, x == 1, (5**(COLORS + 1) - 1) * x % N == 0)
+    check(boundary.check() == z3.sat, "expected collision at exponent 9")
+    print("Z3   boundary pair (9,0) sat   x=1")
 
 
 def run():
+    check_recoloring()
     check_z3()
     d = trace_set()
     check_perfect(d)
     # These are the two additional hypotheses of Sidon.disjoint.
     check(0 not in d and {5 * x % N for x in d} == d, "base conditions failed")
     used = set()
-    factors = [(1 - 5**i) % N for i in range(1, R + 1)]
+    factors = [(1 - 5**i) % N for i in range(1, COLORS + 1)]
     # Equation (9). Bijective doubling gives exactly one loop among
     # the N ordered pairs of each sum. The final print uses this identity.
     check(len({2 * x % N for x in range(N)}) == N, "doubling is not bijective")
@@ -135,8 +157,8 @@ def run():
         check_perfect(image)
         check(image.isdisjoint(used), "shared residue")
         used.update(image)
-    print(f"q={Q}   N={N}   r={R}   multipliers={factors}")
-    print(f"{R} disjoint images   {Q+1} marks per image   {N-1} differences each")
+    print(f"q={Q}   N={N}   r={COLORS}   multipliers={factors}")
+    print(f"{COLORS} disjoint images   {Q+1} marks per image   {N-1} differences each")
     print(f"{(Q+1)*(N-1)//2} undirected edges per color by the sum rule")
 
 

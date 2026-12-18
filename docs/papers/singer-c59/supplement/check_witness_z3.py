@@ -6,7 +6,7 @@ import z3
 ROOT = Path(__file__).resolve().parent
 
 
-# Paper · “The packing problem” and “Independent checks”.
+# Paper · “The packing problem” and “A local check with Z3”.
 # Each variable is fixed to a supplied shift. SAT confirms this particular
 # packing. A failed trial with different fixed values rejects only that trial.
 # The upper bound needs a separate search over all possible choices.

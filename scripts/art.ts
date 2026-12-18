@@ -1,7 +1,21 @@
 /** Line art for the directory. The logo and hero are decorative. The three paper figures draw data from the papers. */
 import { crc32, deflateSync } from "node:zlib";
 import { writeFileSync } from "node:fs";
-import { block, nextTest, packing, prices } from "./figures.ts";
+import {
+  block,
+  centreRate,
+  floret,
+  goldenAngle,
+  goldenSpiral,
+  goldenSquares,
+  neighbours,
+  nextTest,
+  packing,
+  phi,
+  prices,
+  quarterArc,
+  spiralRate,
+} from "./figures.ts";
 
 const tau = Math.PI * 2;
 const series = (length: number, draw: (i: number) => string) =>
@@ -29,44 +43,24 @@ function spectrum(width: number) {
   <stop offset=".85" stop-color="#ff8d0f"/><stop offset="1" stop-color="#f6bd03"/></linearGradient>`;
 }
 
-function logo() {
-  const ink = series(11, (i) => {
-    const t = i / 10;
-    const c = [
-      "#2264fa",
-      "#314cfa",
-      "#543ff2",
-      "#793cf6",
-      "#a238e8",
-      "#cc2fc4",
-      "#ea379c",
-      "#fc4a70",
-      "#ff6f3a",
-      "#ff9410",
-      "#fac006",
-    ][i];
-    return `<ellipse rx="9" ry="21" transform="translate(${f(16 + 24 * t)},25) rotate(${f(32 - 64 * t)})" stroke="${c}" stroke-width="2.15"/>`;
-  });
-  return svg(56, 50, ink);
-}
-
 // Control rows of one continuous ruled surface. Hermite interpolation moves
-// the two crests with depth, with a folded saddle between them.
+// the two crests with depth, with a folded saddle between them. Every row starts flat on the bottom edge (y = 370), so
+// the first hill rises from the ground.
 const sections = [
   [
-    -130, 333, 124, 410, 189, 78, 368, 78, 473, 78, 508, 248, 606, 248, 746, 248, 790, 105, 908,
-    105, 1019, 105, 1080, 180, 1180, 200,
+    40, 370, 170, 370, 189, 78, 368, 78, 473, 78, 508, 248, 606, 248, 746, 248, 790, 105, 908, 105,
+    1019, 105, 1080, 180, 1180, 200,
   ],
   [
-    -130, 331, 106, 470, 224, 153, 383, 149, 489, 146, 510, 272, 616, 276, 714, 280, 742, 62, 832,
-    62, 939, 62, 941, 294, 1180, 215,
+    60, 370, 180, 370, 224, 153, 383, 149, 489, 146, 510, 272, 616, 276, 714, 280, 742, 62, 832, 62,
+    939, 62, 941, 294, 1180, 215,
   ],
   [
-    -130, 371, 139, 395, 254, 245, 328, 245, 423, 245, 467, 327, 536, 307, 616, 284, 639, 39, 732,
-    39, 849, 39, 805, 359, 1180, 256,
+    80, 370, 190, 370, 254, 245, 328, 245, 423, 245, 467, 327, 536, 307, 616, 284, 639, 39, 732, 39,
+    849, 39, 805, 359, 1180, 256,
   ],
   [
-    -130, 385, 208, 375, 241, 330, 337, 330, 491, 330, 492, 290, 518, 259, 574, 192, 611, 116, 705,
+    100, 370, 200, 370, 241, 330, 337, 330, 491, 330, 492, 290, 518, 259, 574, 192, 611, 116, 705,
     116, 826, 116, 836, 395, 1180, 293,
   ],
 ];
@@ -149,7 +143,7 @@ function waveform() {
     <g stroke="url(#s)" stroke-width=".64" stroke-opacity=".46">${cross}</g>
     <g stroke="#373955" stroke-opacity=".56" stroke-width="1.1">${reg}</g>
     ${guide}`,
-    "none",
+    "xMaxYMax meet",
   );
 }
 
@@ -166,11 +160,12 @@ export function heroMotion() {
   // aligns them, which lets one animated offset on the group move them all. The head has round caps, which would draw
   // that gap's empty first dash as a stray dot, so it leads by its own offset instead.
   const dashes = Array.from({ length: 5 }, (_, i) => f(trail * ((i + 1) / 5) ** 1.7));
+  // The pulses travel 112% of their path, so these periods keep the speed they had over 90%.
   const pulses = [
-    [0.05, 30, -6],
-    [0.32, 37, -27],
-    [0.58, 33, -17],
-    [0.88, 41, -2],
+    [0.05, 37, -7],
+    [0.32, 46, -34],
+    [0.58, 41, -21],
+    [0.88, 51, -2],
   ]
     .map(([depth, seconds, delay]) => {
       const path = (dash: string) =>
@@ -186,9 +181,159 @@ export function heroMotion() {
       return `<circle cx="${f(x)}" cy="${f(y)}" r="5" stroke="${guideColors[i]}" style="animation-delay:${i * 4}s"/>`;
     })
     .join("");
-  // The artwork fades in from the left. This gradient gives the pulses the same edge without animating their opacity.
-  const edge = `<linearGradient id="pulse" gradientUnits="userSpaceOnUse" x1="120" x2="340"><stop stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>`;
-  return `<div class="motion" aria-hidden="true"><svg viewBox="0 0 1000 370" preserveAspectRatio="none" fill="none" focusable="false"><defs>${edge}</defs><g class="pulses" stroke="url(#pulse)">${pulses}</g>${rings}</svg></div>`;
+  // The artwork fades in from the left. This gradient gives the pulses the same edge and fades them out before the
+  // right edge, without animating their opacity: each pulse appears and disappears where it is transparent.
+  const edge = `<linearGradient id="pulse" gradientUnits="userSpaceOnUse" x1="120" x2="1000"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".25" stop-color="#fff"/><stop offset=".7" stop-color="#fff"/><stop offset=".98" stop-color="#fff" stop-opacity="0"/></linearGradient>`;
+  return `<div class="motion" aria-hidden="true"><svg viewBox="0 0 1000 370" preserveAspectRatio="xMaxYMax meet" fill="none" focusable="false"><defs>${edge}</defs><g class="pulses" stroke="url(#pulse)">${pulses}</g>${rings}</svg></div>`;
+}
+
+// Hero: the golden section with a sunflower head at its pole. Squares cut from a golden rectangle, their quarter arcs,
+// and dashed through the same junctions the logarithmic spiral r = a·e^(bθ) with b = ln φ / (π/2). The head inside
+// follows Vogel's model: floret n sits at n golden angles and radius c·√n, joined to its two nearest later florets,
+// and the next 34 positions carry the petals, which reach φ times the radius of the head. At the centre the golden
+// spiral itself continues. One image keeps both on one coordinate system, and its view box is centred on the pole, so
+// the page can place and mirror it about that point. Strokes keep their screen width at every scale.
+function goldenFlower() {
+  const height = 1000;
+  const width = height * phi;
+  const { squares, pole } = goldenSquares(height, 4);
+  const tip = 220;
+  const head = tip / phi;
+  const count = 520;
+  const first = 24;
+  const c = head / Math.sqrt(count);
+  const centre = c * Math.sqrt(first - 0.5);
+  // The petals start at the head and reach twice as far beyond it as the tip circle of 220 units; every second petal
+  // around the head is smaller by the factor φ. Petal i sits at i golden angles, so neighbours alternate by angle.
+  const petalBase = head + c * 0.6;
+  const petalTip = petalBase + 2 * (tip - petalBase);
+  const start = quarterArc(squares[0]!)[0];
+  const r0 = Math.hypot(start[0] - pole[0], start[1] - pole[1]);
+  const turn = (r: number) => Math.log(r0 / r) / spiralRate;
+  const spiralPath = (from: number, to: number, steps: number, rate = spiralRate) =>
+    series(
+      steps + 1,
+      (i) =>
+        (i ? "L" : "M") + xy(goldenSpiral(start, pole, from + ((to - from) * i) / steps, rate)),
+    );
+  const cuts = squares.map(
+    ({ x, y, size }) => `<path d="M${f(x)},${f(y)}h${f(size)}v${f(size)}h${f(-size)}Z"/>`,
+  );
+  const arcs = squares.map((square) => {
+    const [from, to] = quarterArc(square);
+    const r = f(square.size);
+    return `<path d="M${xy(from)}A${r},${r} 0 0 1 ${xy(to)}"/>`;
+  });
+  // The diagonals meet at the pole; they stop at the petals.
+  const towards = (corner: Point) => {
+    const [dx, dy] = [pole[0] - corner[0], pole[1] - corner[1]];
+    const k = 1 - petalTip / Math.hypot(dx, dy);
+    return `<path d="M${xy(corner)}L${xy([corner[0] + k * dx, corner[1] + k * dy])}"/>`;
+  };
+  const diagonals = [
+    [0, 0],
+    [width, height],
+    [width, 0],
+    [height, height],
+  ].map((p) => towards(p as Point));
+  const corners: Point[] = [
+    [0, 0],
+    [width, 0],
+    [0, height],
+    [width, height],
+  ];
+  const reg = corners.map(([x, y]) => `<path d="M${f(x - 22)},${f(y)}h44m-22,-22v44"/>`).join("");
+  const at = (n: number): Point => {
+    const [x, y] = floret(n, c);
+    return [pole[0] + x, pole[1] + y];
+  };
+  const links = neighbours(first, count, c)
+    .map(([a, b]) => `M${xy(at(a))}L${xy(at(b))}`)
+    .join("");
+  const seeds = series(count - first, (i) => dot(at(first + i), f(c * 0.2), "url(#h)"));
+  const angle = (i: number) => ((count + 1 + i) * goldenAngle) % tau;
+  const byAngle = Array.from({ length: 34 }, (_, i) => i).sort((a, b) => angle(a) - angle(b));
+  const petals = series(34, (i) => {
+    const t = angle(i);
+    const scale = byAngle.indexOf(i) % 2 ? 1 / phi : 1;
+    const outer = petalBase + 2 * (tip - petalBase) * scale;
+    const mid = (petalBase + outer) / 2;
+    const side = 2 * petalBase * (tau / 34) * 0.62 * scale;
+    const along = (r: number, s: number): Point => [
+      pole[0] + r * Math.cos(t) - s * Math.sin(t),
+      pole[1] + r * Math.sin(t) + s * Math.cos(t),
+    ];
+    return `<path d="M${xy(along(petalBase, 0))}Q${xy(along(mid, side))} ${xy(along(outer, 0))}Q${xy(along(mid, -side))} ${xy(along(petalBase, 0))}Z"/>`;
+  });
+  // A dot marks where each petal joins the head, on the circle through all 34 joins. They are drawn like the marked
+  // points on the waves, a filled disc in a white ring, in the waves' violet for long petals and crimson for short ones.
+  const joins = series(34, (i) => {
+    const t = angle(i);
+    return dot(
+      [pole[0] + petalBase * Math.cos(t), pole[1] + petalBase * Math.sin(t)],
+      7,
+      byAngle.indexOf(i) % 2 ? guideColors[1]! : guideColors[0]!,
+      "white",
+      1.4,
+    );
+  });
+  const ink = `<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="0" x2="${f(width)}" y1="0" y2="0">
+  <stop stop-color="#2983ff"/><stop offset=".45" stop-color="#075eff"/><stop offset=".8" stop-color="#5932ef"/>
+  <stop offset="1" stop-color="#a033e6"/></linearGradient>
+  <radialGradient id="h" gradientUnits="userSpaceOnUse" cx="${f(pole[0])}" cy="${f(pole[1])}" r="${tip}">
+  <stop stop-color="#f42b99"/><stop offset=".3" stop-color="#a033e6"/><stop offset=".6" stop-color="#5932ef"/>
+  <stop offset=".64" stop-color="#ff8d0f"/><stop offset="1" stop-color="#f6bd03"/></radialGradient>
+  <radialGradient id="p" gradientUnits="userSpaceOnUse" cx="${f(pole[0])}" cy="${f(pole[1])}" r="${f(petalTip)}">
+  <stop offset="${f(petalBase / petalTip)}" stop-color="#ff8d0f"/><stop offset="1" stop-color="#f6bd03"/></radialGradient>`;
+  // Half the view box on each side of the pole: to the left edge of the rectangle and to its farther horizontal edge.
+  const across = pole[0] + 40;
+  const down = Math.max(pole[1], height - pole[1]) + 40;
+  // Three layers share the coordinates and turn about the pole on the page: the golden section, the flower, and the
+  // spiral at its centre. The flower and the spiral crop their view boxes to squares around the pole.
+  const layer = (half: number | undefined, body: string) => {
+    const [w, h] = half ? [2 * half, 2 * half] : [2 * across, 2 * down];
+    const view = half
+      ? `${f(across - half)} ${f(down - half)} ${f(w)} ${f(w)}`
+      : `0 0 ${f(w)} ${f(h)}`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" width="${f(w)}" height="${f(h)}" fill="none"><defs>${ink}</defs><g transform="translate(${f(across - pole[0])},${f(down + pole[1])}) scale(1,-1)">${body}</g></svg>`.replace(
+      /<(path|circle) /g,
+      '<$1 vector-effect="non-scaling-stroke" ',
+    );
+  };
+  const flowerHalf = petalTip + 24;
+  // The spiral runs past the centre circle and fades out before it, and inwards until its turns are far below a pixel.
+  // A logarithmic spiral that turns looks as if it were scaled, so turning it shows an endless flow into the centre.
+  const outer = centre * 1.2;
+  const fade = `<radialGradient id="f" gradientUnits="userSpaceOnUse" cx="${f(pole[0])}" cy="${f(pole[1])}" r="${f(outer)}">
+  <stop offset=".62" stop-color="#fff"/><stop offset=".86" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  <mask id="m" maskUnits="userSpaceOnUse" x="${f(pole[0] - outer)}" y="${f(pole[1] - outer)}" width="${f(2 * outer)}" height="${f(2 * outer)}"><circle cx="${f(pole[0])}" cy="${f(pole[1])}" r="${f(outer)}" fill="url(#f)"/></mask>`;
+  return {
+    size: [f(2 * across), f(2 * down)] as Point,
+    flower: flowerHalf,
+    halo: petalTip + 11,
+    hole: outer,
+    section: layer(
+      undefined,
+      `<g stroke="url(#g)" stroke-width=".8" stroke-opacity=".34">${cuts.join("")}</g>
+    <g stroke="#424967" stroke-opacity=".3" stroke-width=".7" stroke-dasharray="3 4">${diagonals.join("")}</g>
+    <g stroke="url(#g)" stroke-width="1.25" stroke-opacity=".72">${arcs.join("")}</g>
+    <path d="${spiralPath(0, turn(head), 600)}" stroke="#5932ef" stroke-opacity=".55" stroke-width=".9" stroke-dasharray="2 5"/>
+    <g stroke="#373955" stroke-opacity=".5" stroke-width=".9">${reg}</g>`,
+    ),
+    flowerSvg: layer(
+      flowerHalf,
+      `<g fill="url(#p)" fill-opacity=".05" stroke="url(#p)" stroke-width=".8" stroke-opacity=".7">${petals}</g>
+    <circle cx="${f(pole[0])}" cy="${f(pole[1])}" r="${f(petalBase)}" stroke="url(#h)" stroke-width=".7" stroke-opacity=".45"/>
+    <path d="${links}" stroke="url(#h)" stroke-width=".6" stroke-opacity=".5"/>
+    <g fill-opacity=".75">${seeds}</g>
+    <circle cx="${f(pole[0])}" cy="${f(pole[1])}" r="${f(centre)}" stroke="#cb295f" stroke-width=".7" stroke-opacity=".4" stroke-dasharray="2 4"/>
+    ${joins}`,
+    ),
+    holeSvg: layer(
+      outer,
+      `${fade}<path mask="url(#m)" d="${spiralPath(Math.log(r0 / outer) / centreRate, Math.log(r0 / 0.2) / centreRate, 1600, centreRate)}" stroke="#cb295f" stroke-width=".9" stroke-opacity=".8"/>`,
+    ),
+  };
 }
 
 function guideMarks() {
@@ -331,9 +476,12 @@ function grain() {
   ]);
 }
 export function illustrations() {
+  const golden = goldenFlower();
   const figures: Record<string, string> = {
-    mark: logo(),
     spectrum: waveform(),
+    "golden-section": golden.section,
+    "golden-flower": golden.flowerSvg,
+    "golden-hole": golden.holeSvg,
     "singer-c59": singer(),
     "ramsey-c4": ramsey(),
     "binary-probes": probes(),
@@ -341,4 +489,5 @@ export function illustrations() {
   for (const [file, body] of Object.entries(figures))
     writeFileSync("docs/assets/" + file + ".svg", body + "\n");
   writeFileSync("docs/assets/grain.png", grain());
+  return { size: golden.size, flower: golden.flower, hole: golden.hole, halo: golden.halo };
 }

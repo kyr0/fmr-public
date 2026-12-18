@@ -16,7 +16,7 @@ function readCard(element: HTMLLIElement): Card {
     domain,
     keywords,
     author,
-    title: df$(element).find(".title-link").text(),
+    title: df$(element).find(".card-title").text(),
     summary: df$(element).find(".card-description").text(),
     date: element.querySelector("time")!.dateTime,
     html: element.outerHTML,

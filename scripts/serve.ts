@@ -15,7 +15,15 @@ export function siteHandler(root = resolve(import.meta.dir, "../docs")) {
     if (request.method !== "GET" && request.method !== "HEAD")
       return new Response("Method not allowed", { status: 405 });
     const file = paths.get(new URL(request.url).pathname);
-    if (!file) return new Response("Not found", { status: 404 });
+    // VERIFIED: (tests/serve.test.ts) like GitHub Pages, a missing path gets the site's 404 page when it has one, with
+    // status 404.
+    if (!file)
+      return paths.has("/404.html")
+        ? new Response(Bun.file(join(root, "404.html")), {
+            status: 404,
+            headers: { "Content-Type": "text/html;charset=utf-8", "Cache-Control": "no-cache" },
+          })
+        : new Response("Not found", { status: 404 });
     const blob = Bun.file(join(root, file));
     const headers = new Headers({
       "Cache-Control": "no-cache",

@@ -1,0 +1,30 @@
+{
+  "command": [
+    "python3",
+    "run.py",
+    "singer"
+  ],
+  "os": "Linux",
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "python": "3.12.16",
+  "affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "jobs": "7",
+  "elapsed_s": 431.0079,
+  "user_s": 2650.3561,
+  "system_s": 43.3722,
+  "max_individual_kib": 595092,
+  "sampled_group_bytes": 4131164160,
+  "samples": 4252,
+  "interval_s": 0.1
+}

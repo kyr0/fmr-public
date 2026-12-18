@@ -18,12 +18,19 @@ export function shortDate(value: string) {
   return [day, months[month - 1], year].filter(Boolean).join(" ");
 }
 
-export function dialog(id: string, heading: string, body: string, cls = "") {
+export function dialog(
+  id: string,
+  heading: string,
+  body: string,
+  cls = "",
+  { badge = "", domain = "" } = {},
+) {
   const titleId = id === "about-dialog" ? "about-title" : id + "-title";
-  return `<dialog id="${id}" class="dialog ${cls}" aria-labelledby="${titleId}">
+  const title = `<h2 class="dialog-title" id="${titleId}">${esc(heading)}</h2>`;
+  return `<dialog id="${id}" class="dialog ${cls}" aria-labelledby="${titleId}"${domain ? ` data-domain="${esc(domain)}"` : ""}>
     <article class="dialog-content">
       <header class="dialog-heading">
-        <h2 class="dialog-title" id="${titleId}">${esc(heading)}</h2>
+        ${badge ? `<div class="dialog-titles"><span class="badge goal">${esc(badge)}</span>${title}</div>` : title}
         <form method="dialog" class="js-only"><button type="submit" class="btn square" data-variant="ghost" data-size="icon" aria-label="Close" autofocus>${icon("X")}</button></form>
       </header>
       ${body}

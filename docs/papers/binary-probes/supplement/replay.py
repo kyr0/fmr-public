@@ -100,6 +100,40 @@ def feasible(u, v, errors, budget):
     return win((0, 0, 0, 0), budget)
 
 
+def cyclic_feasible(n, marks, errors, budget):
+    """§6, Table 2. Search the raw shared-polarity problem directly.
+
+    Move each mark, then read the requested cell. A world is a direction
+    and a persistent mask. Only the direction must be determined at a leaf.
+    No pair bound, vote normalization or cheapest-class pruning is used.
+    """
+    worlds = [(direction, mask) for direction in (-1, 1) for mask in (0, 1)]
+    probes = []
+    for b in range(min(n, budget)):
+        occupied = [{(z + direction*b) % n for z in marks} for direction, _ in worlds]
+        for t in range(min(n, budget-b)):
+            answers = tuple((t in cells) ^ mask
+                            for cells, (_, mask) in zip(occupied, worlds))
+            probes.append((1 + b + t, answers))
+    probes.sort()
+
+    @functools.lru_cache(None)
+    def win(money, remaining):
+        # A negative allowance rules out one world. Worlds never reenter.
+        if max(remaining[:2]) < 0 or max(remaining[2:]) < 0:
+            return True
+        for fee, answers in probes:
+            if fee > money:
+                break
+            if all(win(money-fee, tuple(max(-1, r-(answer != received))
+                                        for r, answer in zip(remaining, answers)))
+                   for received in (0, 1)):
+                return True
+        return False
+
+    return win(budget, (errors,)*4)
+
+
 def check_data(directory):
     data = json.loads((directory / "instance.json").read_text(encoding="utf-8"))
     n, marks = data["modulus"], set(data["marks"])
@@ -140,11 +174,17 @@ def check_data(directory):
                 and len(set(raw(b, t))) == 1 and len(set(raw(a, w))) == 2
                 and 2 + b + t + a + w == pair["price"] == floor, f"Wrong {label} pair")
     print(f"Enumerated {n*n} probes. Shared minimum {shared}. Cell minimum {cell}")
+    require([row["errors"] for row in data["budgets"]] == list(range(4)),
+            "Expected the four error allowances of Table 2")
     for row in data["budgets"]:
         e = row["errors"]
         require(row["shared_static"] == (2*e+1)*shared and
                 row["cell_static"] == (2*e+1)*cell and
                 row["shared_adaptive"] == 6*e+4, f"Wrong budget {row}")
+        k = row["shared_adaptive"]
+        require(cyclic_feasible(n, marks, e, k) and
+                not cyclic_feasible(n, marks, e, k-1), f"Raw cyclic search failed {row}")
+    print("Checked all four shared adaptive budgets directly from shifted marks and masks")
     # §5, (8). Each claimed optimum must win. One unit less must fail.
     # The formula supplies test budgets only. It never prunes the search.
     tested = 0

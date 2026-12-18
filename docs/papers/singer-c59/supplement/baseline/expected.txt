@@ -1,0 +1,1 @@
+vertices=853 edges=259728 target=24 cap=35967460 root_colors=129 nodes=35967460 branches=35967460 placements=1874116957 root_done=0 answer=UNKNOWN

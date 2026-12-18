@@ -53,7 +53,7 @@ directory are ignored. A failed check exits with a nonzero status.
 | Lean | 70 named theorems audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
 | Z3 | 8 queries, including 2 satisfiable witnesses and 6 unsatisfiable counterexample searches. |
 | Python | 1,392,400 probes enumerated. Shared minimum 4, cell minimum 5. |
-| Python | 60 adaptive optima tested at the proposed budget and at one unit less. |
+| Python | 60 normalized optima and four raw cyclic optima tested at the proposed budget and at one unit less. |
 
 ## From probe lists to distances
 
@@ -209,9 +209,58 @@ search keeps four separate mismatch counts, one per possible pair of hidden
 bits. It tries both query types and requires success on both replies at the
 remaining budget. The search uses neither the deficit recurrence nor a
 prescribed query order. It tests all 1 ≤ V ≤ U ≤ 5 with 0 ≤ e ≤ 3.
-Each predicted budget must win and one unit less must fail. The search
+Each predicted budget must win and one unit less must fail. This normalized search
 shares the two-bit reduction with the theorem. The paper and the Lean
 proof cover zero prices. The search requires strictly decreasing budgets.
 The Lean axiom audit checks dependencies of the listed declarations.
 Interpreting those statements in the probe model requires the reductions
 above.
+
+## Direct search on the marked circle
+
+For each shared adaptive budget in Table 2, `cyclic_feasible` tries the
+claimed cost and one unit less. It moves the marks themselves by the
+commanded signed shift and tests the designated cell. This uses a different
+calculation from tracing the target cell back to its source. For each of
+the four possible combinations of direction and shared polarity, the
+search tracks the remaining number of errors. A mismatch spends one error
+for that combination. A negative allowance excludes it permanently.
+
+A leaf is safe when at most one direction remains possible. Otherwise
+each affordable probe is tried, requiring success for both replies. Since
+every cyclic probe costs at least one, induction on the remaining money
+justifies the recursion. The search uses the supplied marks, fees and
+adversarial error model. It does not use either bit normalization or the
+vote recursion. For zero through three errors it accepts 4, 10, 16 and
+22 and rejects 3, 9, 15 and 21, respectively. These finite checks test the
+reduction on this instance. They do not prove it for other inputs.
+
+Table 1 also permits a polarity per shift. The shift-one pair (1,0) and
+(1,1) costs five. A cheaper mixed pair would require the price-one
+reference (0,0), but shift zero never distinguishes the directions. This
+additional example follows by hand from Theorem 1 and the price bound
+`Circle.split_floor`. The per-shift minimum is not a separate Lean or Z3
+claim. Nor does the search compute a multi-block adaptive optimum.
+
+## Measured replay
+
+One clean replay used Linux 6.18.64 x86-64 on a virtual machine reporting
+an AMD EPYC 9V45 processor, nine available logical CPUs and 10,206,448 KiB
+of total memory. The executables were Python 3.12.16, Lean 4.19.0 (commit
+6caaee842e94, release build) and 64-bit Z3 5.5.0. Run the following in a
+clean copy of the supplement with those executables on the search path.
+
+```sh
+python3 - <<'PY'
+import resource, subprocess, time
+start = time.perf_counter()
+subprocess.run(["python3", "replay.py", "all"], check=True)
+print(time.perf_counter() - start, "s",
+      resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss, "KiB")
+PY
+```
+
+All checks passed in 10.32 seconds of elapsed time. Linux reported
+538,988 KiB of peak resident memory for the largest process in the child
+tree. This is a single measurement, without installation time or a
+controlled cache state. The memory figure does not sum concurrent peaks.
