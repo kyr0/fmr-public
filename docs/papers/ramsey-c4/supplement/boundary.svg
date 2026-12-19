@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 178" role="img" aria-labelledby="boundary-title boundary-desc">
+<title id="boundary-title">Two ways that a third neighbor forces a four-cycle</title>
+<desc id="boundary-desc">Each dotted box encloses a block. The outside vertex is x. On the left a and b are nonadjacent and share z. On the right a, b and c form a triangle. Thick edges trace a cycle. The thin diagonals are additional edges of the same color.</desc>
+<g fill="currentColor" font-family="system-ui,sans-serif" text-anchor="middle" font-size="17" font-weight="600">
+<text x="169" y="21">A  ·  Nonadjacent pair</text><text x="508" y="21">B  ·  Triangle</text>
+<g stroke="currentColor" fill="none" stroke-width="1.5" stroke-dasharray="4 5" opacity=".68">
+<rect x="101" y="34" width="211" height="138" rx="14"/><rect x="440" y="34" width="211" height="138" rx="14"/>
+</g>
+<g stroke="currentColor" stroke-width="4" fill="none" stroke-linejoin="round">
+<path d="M47 103 154 58 266 103 154 148Z"/>
+<path d="M386 103 493 58 605 103 493 148Z"/>
+<path d="M386 103H605M493 58V148" stroke-width="1.6"/>
+</g>
+<g stroke="currentColor" stroke-width="2.2" fill="var(--background,white)">
+<circle cx="47" cy="103" r="15"/><circle cx="154" cy="58" r="15"/><circle cx="266" cy="103" r="15"/><circle cx="154" cy="148" r="15"/>
+<circle cx="386" cy="103" r="15"/><circle cx="493" cy="58" r="15"/><circle cx="605" cy="103" r="15"/><circle cx="493" cy="148" r="15"/>
+</g>
+<g font-family="Georgia,serif" font-size="22" font-style="italic">
+<text x="47" y="109">x</text><text x="154" y="64">a</text><text x="266" y="109">z</text><text x="154" y="154">b</text>
+<text x="386" y="109">x</text><text x="493" y="64">a</text><text x="605" y="109">b</text><text x="493" y="154">c</text>
+</g></g></svg>

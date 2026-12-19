@@ -29,14 +29,9 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T07:52:57Z s=85d60d5e FINDING src/style.css|.about-layout .paper-toc learn=none: display grid is restated with a comment; checked on screenshots at 1440 and 390 px
 2026-12-18T08:09:59Z s=85d60d5e FINDING src/style.css|.masthead nav .more learn=none: below 520 px the About entry shows its first word and keeps its full name as aria-label; checked on a 360 px screenshot
 2026-12-18T08:09:59Z s=85d60d5e FINDING scripts/explain-art.ts|transfers labels learn=none: a label longer than 16 characters breaks at the space nearest its middle; checked on screenshots of both application figures
-2026-12-18T08:24:02Z s=85d60d5e FAIL env.example
-2026-12-18T08:25:31Z s=85d60d5e DONE fp=78e79585580f cov=83.7% paths=ARCH.md,docs/404.html,docs/directory.js,docs/index.html(+90)
 2026-12-18T08:25:31Z s=85d60d5e FINDING scripts/papers.py|citation check learn=none: the check ignores BibTeX braces; python3 scripts/papers.py verifies all three revision-3 archives
 2026-12-18T08:25:31Z s=85d60d5e FINDING src/style.css|.origin-credit .institution learn=none: the separator is generated before the institution, which takes its own line without it in narrow cards; checked on 360 and 1280 px screenshots
 2026-12-18T08:25:31Z s=85d60d5e FINDING src/explainers.json|binary-probes applications learn=none: removed; motion control and digital communications remain, each checked against the revision-3 model
-2026-12-18T08:26:39Z s=85d60d5e DONE fp=a17b35adad48 cov=83.7% paths=ARCH.md,docs/404.html,docs/directory.js,docs/index.html(+90)
-2026-12-18T08:32:50Z s=85d60d5e FAIL lint
-2026-12-18T08:34:39Z s=85d60d5e DONE fp=e79d542f927f cov=84.2% paths=ARCH.md,docs/404.html,docs/directory.js,docs/index.html(+90)
 2026-12-18T08:34:39Z s=85d60d5e FINDING src/main.ts|About contents marking learn=test: the current section is measured on scrolled frames with a line that slides to the bottom near the end, and a clicked entry stays marked until the reader scrolls
 2026-12-18T08:34:39Z s=85d60d5e FINDING src/style.css|.stage > .motion learn=test: the ring layer ends 1px above the stage bottom; check-browser.ts compares every ring centre with its dot and fails by 1px without the fix
 2026-12-18T08:36:48Z s=85d60d5e DONE fp=28b4e550243f cov=84.2% paths=ARCH.md,docs/404.html,docs/directory.js,docs/index.html(+90)
@@ -106,3 +101,8 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T15:56:12Z s=85d60d5e DONE fp=b67432a99f97 cov=87.0% paths=README.md,docs/index.html,docs/style.css,scripts/build.ts(+4)
 2026-12-18T18:06:00Z s=85d60d5e DONE fp=53508f8a4495 cov=87.0% paths=ARCH.md,docs/index.html,scripts/build.ts,src/about.html(+1)
 2026-12-19T03:01:59Z s=85d60d5e DONE fp=cf99b2fc1d17 cov=87.0% paths=docs/index.html,docs/papers.json,docs/papers/binary-probes/prospect.md,docs/problem-origins.json(+2)
+2026-12-19T06:16:11Z s=85d60d5e FAIL prose,lint
+2026-12-19T06:17:03Z s=85d60d5e DONE fp=d6092d475988 cov=87.3% paths=ARCH.md,docs/index.html,docs/papers.json,docs/papers/binary-probes/START.md(+86)
+2026-12-19T06:36:27Z s=85d60d5e FAIL lint
+2026-12-19T06:37:09Z s=85d60d5e DONE fp=05187ffa85e9 cov=87.0% paths=ARCH.md,docs/index.html,docs/papers.json,docs/papers/binary-probes/START.md(+86)
+2026-12-19T07:09:35Z s=85d60d5e DONE fp=dcb5855010e3 cov=87.0% paths=ARCH.md,docs/index.html,docs/papers.json,docs/papers/binary-probes/START.md(+86)

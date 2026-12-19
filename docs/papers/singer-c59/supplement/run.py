@@ -10,7 +10,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent
 PYTHON = [sys.executable, "-B"]
 DEFAULT = ("derive", "examples", "enumerate", "independent", "python", "last", "z3", "history", "smaller", "bounds", "structure", "singer")
-OPTIONS = DEFAULT + ("conditional", "comparisons", "native", "lean", "field", "baseline", "scan", "score")
+OPTIONS = DEFAULT + ("sweep", "conditional", "comparisons", "native", "lean", "field", "baseline", "scan", "score")
 
 
 def run(argv, capture=False):
@@ -71,6 +71,20 @@ def check(mode):
         print(text)
     elif mode == "smaller":
         compare(run([*PYTHON, "smaller/smaller_orders.py"], capture=True), "smaller/smaller_orders.jsonl")
+        run([*PYTHON, "smaller/verify_sweep.py"])
+        run([*PYTHON, "smaller/crosscheck.py"])
+    elif mode == "sweep":
+        # Rebuild both multiplier traversals and audit each saved level.
+        with tempfile.TemporaryDirectory() as tmp:
+            for name in ("sweep", "independent"):
+                binary = Path(tmp) / name
+                run([os.environ.get("CXX", "c++"), "-std=c++20", "-O3",
+                     "-Wall", "-Wextra", "-pedantic", "smaller/"+name+".cpp", "-o", binary])
+                for suffix in (["17", "41"] if name=="sweep" else [""]):
+                    compare(run([binary]+([suffix] if suffix else []), capture=True),
+                            "smaller/"+name+suffix+".csv")
+        run([*PYTHON, "smaller/verify_sweep.py", "--all"])
+        run([*PYTHON, "smaller/crosscheck.py"])
     elif mode == "bounds":
         run([*PYTHON, "-I", "-S", "bounds/check.py"])
     elif mode == "baseline":
@@ -86,7 +100,7 @@ def check(mode):
             compare(run([binary], capture=True), "multiplier/scan.txt")
     elif mode in {"native", "conditional"}:
         args = ["--conditional"] if mode == "conditional" else []
-        run([*PYTHON, "lean/replay.py", *args])
+        run([*PYTHON, "historical/replay.py", *args])
     elif mode in {"enumerate", "independent", "comparisons"}:
         with tempfile.TemporaryDirectory(prefix="c59-build-") as temp:
             cpp(Path(temp).resolve(), mode)

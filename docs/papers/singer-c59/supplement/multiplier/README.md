@@ -97,8 +97,9 @@ give a lower bound of 71,934,921. This establishes a unique minimum in
 the stated family for target 25, hence precisely $\pm44$ modulo 1180.
 The transcript does not rank the remaining
 multipliers, measure wall time, or establish the best order at target 24.
-Neither transfer to other tiles nor predictive performance on new instances
-has been tested here.
+The [smaller-order study](../smaller/smaller_orders.md) checks the same criterion
+retrospectively for orders 2, 5, 8, 17 and 41. It does not measure prospective
+performance on previously unseen instances.
 
 ## Arithmetic ranking in Lean
 

@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python3",
+    "run.py",
+    "enumerate"
+  ],
+  "os": "Linux",
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.16",
+  "affinity": [
+    8
+  ],
+  "jobs": "1",
+  "elapsed_s": 12.6241,
+  "user_s": 12.0038,
+  "system_s": 0.4626,
+  "max_individual_kib": 150076,
+  "sampled_group_bytes": 165765120,
+  "samples": 125,
+  "interval_s": 0.1
+}

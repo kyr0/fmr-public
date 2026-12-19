@@ -18,7 +18,67 @@ The script checks that the zero indices D have size q + 1, omit 0, sum to zero a
 | 17 | 307 | 2 | 5 | 102 | 6 | 1 | 14 | 343 |
 | 41 | 1,723 | 1 | 3 | 574 | 14 | 83 | 20 | 182,933 |
 
-Each search orders shifts x by (mx modulo n, x) and starts at x = 0. For a target r, the paper's rotation argument gives a translated representative whose entry at each zero-based index i satisfies r(mx modulo n) ≤ ni. The algorithm tries every compatible later shift satisfying this inequality at that index. It passes the entire compatible suffix to each child, since the current inequality need not hold for later entries. The bit masks test intersections of the translated cell sets directly. Each record contains one checked witness, counts by depth starting with the origin, and total prefix counts at targets k and k + 1. The last count by depth for k + 1 is zero. A larger packing would have a subset of size k + 1.
+Each search orders shifts x by (mx modulo n, x) and starts at x = 0. At order 2, the target 3 exceeds the two available shifts. Cardinality suffices for exclusion and the search still counts its root. For a target r no larger than n, the paper's rotation argument gives a translated representative whose entry at each zero-based index i satisfies r(mx modulo n) ≤ ni. The algorithm tries every compatible later shift satisfying this inequality at that index. It passes the entire compatible suffix to each child, since the current inequality need not hold for later entries. The bit masks test intersections of the translated cell sets directly. Each record contains one checked witness, counts by depth starting with the origin, and total prefix counts at targets k and k + 1. The last count by depth for k + 1 is zero. A larger packing would have a subset of size k + 1.
+
+## Comparing every nonzero multiplier up to sign
+
+For the order-41 witness see the fifth record of [smaller_orders.jsonl](smaller_orders.jsonl), field `witness`. With $m=83$ at target 20 its shifts in search order are
+
+```text
+0 249 277 526 188 437 465 140 376 51 79 328 564 239 267 516 178 427 455 130
+```
+
+These cover 280 distinct cells. The comparisons below use target **21** for this tile. The order-17 row above keeps the original $m=1$ replay. The comparison finds a shorter search.
+
+Let $F=(C-C)\setminus\{0\}$ contain distinct directed differences and $P_m(x)=mx\bmod n$. Sum $L(m)=\sum_{d\in F}\min(P_m(d),n-P_m(d))$. Both criteria use $1\le m\le n/2$, including nonunits (35 at order 17 and 167 at order 41). Negating both $m$ and the shifts preserves projections and compatibility. Reordering tied shifts preserves every deadline, giving a bijection of prefixes at each size. The self-negative $n/2$ occurs once.
+
+| Order | Target | $m$ | $L(m)$ | Score rank | Prefixes | Prefix rank |
+|--:|--:|--:|--:|--:|--:|--:|
+| 17 | 15 | 41 | 478 | 1 | 8 | 1 |
+| 17 | 15 | 42 | 576 | 2 | 170 | 7 |
+| 17 | 15 | 21 | 654 | 8 | 33 | 2 |
+| 41 | 21 | 83 | 18,226 | 1 | 182,933 | 1 |
+| 41 | 21 | 257 | 18,266 | 2 | 386,715 | 2 |
+| 41 | 21 | 15 | 18,786 | 3 | 1,146,699 | 3 |
+
+Rank is one plus the number of strictly smaller values. Both winners are unique up to sign. At order 17 the winning counts by size start $1,1,2,1,1,1,1$ and vanish thereafter.
+
+[sweep17.csv](sweep17.csv) gives every size for all 51 representatives. [sweep41.csv](sweep41.csv) gives complete levels through `through_size` for all 287. Each `prefixes` entry sums the supplied levels, including the root. At order 41 the scan starts with sizes 1–4 and adds whole levels until the sum reaches 2,000,000 or size 21 is complete. The target stays fixed at 21. A blank denotes an uncomputed level. The 284 rows marked `lower` reach the threshold at sizes 5–10. Deeper levels can only increase the sum, so these rows establish the first three ranks exactly and leave the remaining costs unordered.
+
+[sweep.cpp](sweep.cpp) discards only shifts conflicting with zero or missing even the last deadline when constructing its initial mask. Each child prefix has a unique parent, recovered by deleting the last entry. Counting eligible bits therefore gives the next level size. Each child inherits the intersection of its parent's full mask with its compatible later shifts. There are no extra gap exclusions or tests of possible completion.
+
+The 64-bit counters suffice. At order 17 there are 71 possible companions of zero, so the count is at most $\sum_{j=0}^{14}\binom{71}{j}<2^{49}$. At order 41 the first four levels contain at most $\sum_{j=0}^3\binom{409}{j}$ prefixes. Each additional level is computed only if the previous sum is below 2,000,000 and each parent has at most 409 children.
+
+## Ties at order 8
+
+At orders 2 and 5 the two criteria have the same unique winner, respectively 1 and 3, with cost one. At order 8 the tile $H=\{0,8,16\}$ is a subgroup. The score vanishes precisely at $m=3,6,9,12$ in the tested range. Their respective costs are $1,4,1,64$. Thus a common minimizer exists even though some score minimizers have higher cost.
+
+For any proper subgroup tile $H$ of size $h$ in $\mathbb Z_n$, the maximum is $n/h$. The score is zero exactly when $H\subseteq\ker P_m$. In that case put $g=\gcd(m,n)$ and $a=g/h$. The kernel has $a$ cosets of $H$. Even at index $a$ the deadline $na/(n/h+1)$ is below $g$, the first positive image point. A prefix can therefore use only kernel shifts, at most one per coset. The origin fixes one coset and each of the others allows omission or any of $h$ shifts. This gives $(1+h)^{a-1}$ prefixes. For a cost of one, $g=h$ is also necessary. Any kernel element outside $H$ could follow zero. If instead the kernel is a proper subgroup of $H$, then $g\le h/2$ passes the first deadline and its preimages lie outside $H$ because $g$ generates the image.
+
+## Replaying the comparison
+
+From the supplement directory run `python3 run.py smaller` for the quick check or `python3 run.py sweep` for the full comparison. Use Python 3.10 or later. The full comparison also requires a C++20 compiler.
+
+The quick check rebuilds the five JSON records. [verify_sweep.py](verify_sweep.py) checks every score and recomputes all exact rows from literal translated cells, plus sizes 1–4 of every lower bound. [crosscheck.py](crosscheck.py) compares the saved traversals through 500,000 prefixes and tests the subgroup formula on 77 parameter pairs.
+
+The full comparison recompiles both C++ programs, compares their outputs byte for byte with the three CSV files, runs `verify_sweep.py --all` to recount every supplied level, then reruns the cross-check. [independent.cpp](independent.cpp) derives both tiles from multiplication matrices and tests literal cell intersections. It visits siblings in shift order while enforcing projection order along each path. Its [independent.csv](independent.csv) records 53 exact totals and 285 lower bounds at 500,000, sufficient to verify both winners and runners-up.
+
+For individual replays from this directory use
+
+```sh
+python3 -B smaller_orders.py > replay.jsonl
+cmp smaller_orders.jsonl replay.jsonl
+c++ -std=c++20 -O3 -Wall -Wextra -pedantic sweep.cpp -o sweep
+c++ -std=c++20 -O3 -Wall -Wextra -pedantic independent.cpp -o independent
+./sweep 17 > replay17.csv
+./sweep 41 > replay41.csv
+./independent > replay-independent.csv
+cmp sweep17.csv replay17.csv
+cmp sweep41.csv replay41.csv
+cmp independent.csv replay-independent.csv
+python3 -B verify_sweep.py --all
+python3 -B crosscheck.py
+```
 
 ## Relation to previous results
 

@@ -52,6 +52,9 @@ const catalog = papers.map((p) => {
     throw new Error("Invalid domain, revisions or missing art for " + p.slug);
   // The badge above the title names the subfield; the explanation asks the guide's question.
   const prospect = prospects.find((x) => x.slug === p.slug)!;
+  // The guide carries the paper's release history; the catalog repeats it so the page can be built from the catalog.
+  if (JSON.stringify(p.revisions) !== JSON.stringify(prospect.revisions))
+    throw new Error("The revisions in src/papers.json differ from the guide of " + p.slug);
   const goal = prospect.question;
   return {
     ...p,

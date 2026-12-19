@@ -3,18 +3,18 @@ import Std
 /-!
 Minimum-cost binary identification with unknown polarity
 §4 The price of adversarial errors, Theorem 3 and (8)
-§5 Optimal adaptive testing in one block · §6 Verification and reproduction
+§5 Optimal adaptive testing in one block · §11 Verification and reproduction
 
 The paper reduces one shared polarity with both probe classes available
 to two bits, p and p XOR s. All four assignments are possible. The aim
 is their XOR. This module starts with the resulting game on absolute vote
-leads. Its only import is Std. The reduction from raw probes and histories
-to this game is given in the paper and the supplement README.
+leads. Its only import is Std. Bridge.lean proves equivalence to actual raw trees, including
+the cost of every feasible path. Example.lean applies it to Table 2.
 
 Read `votes_iff` first. The prices u,v are U,V with v ≤ u. The remaining
-money is k. Absolute leads a,b are the two values of H in §6. The residual
+money is k. Absolute leads a,b are the two values of H in §11. The residual
 allowance r is L after paying both minority counts. Natural subtraction
-truncates at zero, so n = deficit r a and m = deficit r b implement (11).
+truncates at zero, so n = deficit r a and m = deficit r b implement (19).
 `compress` and `expand` relate the lead game Votes to the deficit game Can.
 `budget_iff` solves Can by the lower bounds delay and last, and the upper
 bound first. Induction uses finite strategies, even when a price is zero.
@@ -46,7 +46,7 @@ theorem terminal (r a b : Nat) :
     unfold deficit at h
     cases i <;> cases j <;> simp [viable] at * <;> omega
 
--- §6, (11). A vote for a leader decreases its deficit by one, down to
+-- §11, (19). A vote for a leader decreases its deficit by one, down to
 -- zero. A dissent decreases both r and that lead by one, so only the
 -- other deficit decreases. At a tie both replies are lead updates.
 theorem lead_update (r a : Nat) :

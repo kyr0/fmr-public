@@ -1,0 +1,29 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Compiled Orientation.lean
+Compiled Errors.lean
+Compiled OneBlock.lean
+Compiled Bridge.lean
+Compiled Example.lean
+Audited 87 theorems. Dependencies ['Classical.choice', 'Quot.sound', 'propext']
+Z3 version 5.5.0 - 64 bit
+Validated 11 SMT queries
+Enumerated 1392400 probes. Shared minimum 4. Cell minimum 5. Shift minimum 5
+Checked all four shared adaptive budgets directly from shifted marks and masks
+Checked 60 one-block optima at the claimed budget and one below
+((8, 1), (7, 3))   first block 2   tie backup 1   one-error optimum 23
+((4, 1), (3, 2))   first block 2   tie backup 2   one-error optimum 12
+((8, 1), (7, 3))   two-error optimum 37
+((4, 1), (3, 2))   two-error optimum 19
+Verified 120 additional two-block cases, including zero prices
+U=3, V=1, e=2. Two batches 17, unrestricted 16, fixed 20.
+Two-batch optimum and equality criterion checked in 528 cases.
+U=3, V=2. Batches for unrestricted optimum, e=1 to 6: [2, 2, 3, 3, 4, 4]
+U=2, V=1. Batches for unrestricted optimum, e=1 to 6: [2, 3, 4, 5, 6, 7]
+U=3, V=1. Batches for unrestricted optimum, e=1 to 6: [2, 3, 3, 4, 4, 4]
+Batch recurrence checked at 165 budgets including both endpoints.
+341 weighted cases passed for both the star promise and full recovery
+Checked 640 weighted three-bit cases with a common sensitive input
+Three-bit parity, prices 4,2,1 and two errors, budgets by round cap [35, 27, 24, 23]
+All requested checks passed
+elapsed seconds 17.66292512300015
+peak KiB 541076

@@ -30,6 +30,6 @@ For each candidate and prefix, let \(R\) be the set of prefix indices whose tile
 
 The [certificate](certificate.json) records every minimum set and the number of feasible sets at each size 0 through 24. For the lexicographically first optimum in each case, it gives one failed attempt after removing each chosen position. These examples show that the specific optimum is irredundant. Global minimality follows from the exhaustive counts.
 
-[check_z3.py](check_z3.py) reads the [literal marks](../lean/Singer.lean), checks the [three prefixes](../lean/Leaves.lean) against the transcript and reconstructs every row from directed differences. Z3 rules out index sets smaller than the reported minimum, checks and blocks every listed optimum, then rules out any further model at that size. The Z3 check does not recompute the histograms.
+[check_z3.py](check_z3.py) reads the [literal marks](../lean/Singer.lean), checks the [three prefixes](../historical/Leaves.lean) against the transcript and reconstructs every row from directed differences. Z3 rules out index sets smaller than the reported minimum, checks and blocks every listed optimum, then rules out any further model at that size. The Z3 check does not recompute the histograms.
 
 Run `python3 ../run.py last z3` from this directory. The scope begins with the three supplied lists. Establishing their completeness requires the separate unrestricted enumeration.

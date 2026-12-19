@@ -1,0 +1,10 @@
+<svg id="decision-tree" viewBox="0 0 720 146" role="img" aria-labelledby="dt-title dt-desc" xmlns="http://www.w3.org/2000/svg" width="100%" style="color:inherit">
+<title id="dt-title">One substitution on the marked wheel</title>
+<desc id="dt-desc">Read the direction twice. If the replies match, take up to three reference readings. Otherwise, take one more of each. The costs are at most nine and ten.</desc>
+<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="46" width="188" height="54" rx="6"/><path d="M191 73 H212 V35 H325 M212 73 V111 H325"/><path d="M318 30 L325 35 318 40 M318 106 L325 111 318 116"/>
+<rect x="330" y="5" width="386" height="60" rx="6"/><rect x="330" y="81" width="386" height="60" rx="6"/><path d="M600 6V65 M600 81V141" stroke-width="1"/></g>
+<g font-family="Arial,sans-serif" fill="currentColor" text-anchor="middle" font-size="16"><text x="97" y="68" font-weight="bold">Read (1,1) twice</text><text x="97" y="88">Cost 6</text>
+<text x="267" y="26">Match</text><text x="267" y="102">Split</text>
+<text x="465" y="28" font-weight="bold">Direction reading known</text><text x="465" y="49">Take 2 or 3 reads of (0,0)</text>
+<text x="465" y="104" font-weight="bold">One error spent</text><text x="465" y="125">Read (1,1) and (0,0) once</text>
+<text x="658" y="30">Total</text><text x="658" y="51" font-weight="bold">8 or 9</text><text x="658" y="106">Total</text><text x="658" y="127" font-weight="bold">10</text></g></svg>

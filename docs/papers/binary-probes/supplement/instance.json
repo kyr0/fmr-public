@@ -10,12 +10,13 @@
   ],
   "attaining_pairs": {
     "shared": {"agreement": [0, 0], "disagreement": [1, 1], "price": 4},
-    "per_cell": {"agreement": [0, 1], "disagreement": [1, 1], "price": 5}
+    "per_cell": {"agreement": [0, 1], "disagreement": [1, 1], "price": 5},
+    "per_shift": {"agreement": [1, 0], "disagreement": [1, 1], "price": 5}
   },
   "budgets": [
-    {"errors": 0, "shared_static": 4, "cell_static": 5, "shared_adaptive": 4},
-    {"errors": 1, "shared_static": 12, "cell_static": 15, "shared_adaptive": 10},
-    {"errors": 2, "shared_static": 20, "cell_static": 25, "shared_adaptive": 16},
-    {"errors": 3, "shared_static": 28, "cell_static": 35, "shared_adaptive": 22}
+    {"errors": 0, "shared_static": 4, "cell_static": 5, "shift_static": 5, "shared_adaptive": 4},
+    {"errors": 1, "shared_static": 12, "cell_static": 15, "shift_static": 15, "shared_adaptive": 10},
+    {"errors": 2, "shared_static": 20, "cell_static": 25, "shift_static": 25, "shared_adaptive": 16},
+    {"errors": 3, "shared_static": 28, "cell_static": 35, "shift_static": 35, "shared_adaptive": 22}
   ]
 }

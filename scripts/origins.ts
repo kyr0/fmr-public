@@ -45,7 +45,8 @@ function date(value: string, short = false) {
 export function referenceVerb(dateType: string) {
   if (dateType === "presentation") return "Presented";
   if (dateType === "manuscript") return "Written";
-  return dateType.startsWith("arXiv") ? "Submitted" : "Published";
+  if (dateType === "accessed") return "Accessed";
+  return dateType.startsWith("arXiv") || dateType === "preprint" ? "Submitted" : "Published";
 }
 // Who stated the problem, with their institution and the date, for the panel and the prospect alike.
 export function problemCredit(o: Origin) {
@@ -84,7 +85,9 @@ export function citations(o: Origin) {
   return o.references.map((ref) => {
     const s = source(ref.source);
     return {
-      "@type": s.dateType === "presentation" ? "CreativeWork" : "ScholarlyArticle",
+      "@type": ["presentation", "accessed"].includes(s.dateType)
+        ? "CreativeWork"
+        : "ScholarlyArticle",
       name: s.title,
       author: s.authors.map((name) => ({ "@type": "Person", name })),
       datePublished: s.date,

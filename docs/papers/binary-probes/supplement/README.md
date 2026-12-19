@@ -14,20 +14,17 @@ theorem in the middle column, then read the supporting steps on the right.
 |---|---|---|
 | §1 The observation model, (1)–(4) | [Orientation.lean](Orientation.lean), `Model.decode_pair` | `law` applies the block mask. `delta` and `Mixed` record which responses agree. |
 | §2 The exact noiseless cost, Theorem 1 | [Orientation.lean](Orientation.lean), `Model.adaptive_iff`, `Model.static_iff` | `Model.imitate` and `Tree.same_run` imply `Model.path_pair`. `Model.pair_price` charges the pair. |
-| §§2–3 A cyclic instrument, (5)–(6), Table 1 | [Example.lean](Example.lean), `Circle.shared_budget`, `Circle.cell_budget`, `Circle.independent_impossible` | `forward` and `inverse` prove the geometry. `split_floor` and `zero_floor` exclude cheap disagreements. |
+| §§2–3 A cyclic instrument, (5) and (6), Table 1 | [Example.lean](Example.lean), `Circle.shared_budget`, `Circle.cell_budget`, `Circle.shift_budget`, `Circle.independent_impossible` | `forward` and `inverse` prove the geometry. `split_floor` and `zero_floor` exclude cheap disagreements. |
 | §3 The distance between states, (7) | [Errors.lean](Errors.lean), `Model.corrects_iff_score` | `distance_counts`, `distance_lower`, `distance_attained` compute D. `midpoint` and `triangle` decide when the two states can share a received word. |
 | §4 The price of adversarial errors, Theorem 2 | [Errors.lean](Errors.lean), `Model.robust_static_iff`, `Model.honest_lower` | `score_price` gives the cost bound. `repeat_corrects` attains it for fixed lists. `Follows` keeps an adaptive path intact. |
-| §§4–5 Two unknown bits, Theorem 3, (8)–(9) | [OneBlock.lean](OneBlock.lean), `Game.votes_iff` | The reduction below supplies the starting game. `delay` and `last` give lower bounds. `first` and `finish` give the strategy. |
+| §§4–5 Weighted evaluation of exclusive or, Theorem 3, (8)–(9) | [OneBlock.lean](OneBlock.lean), `Game.votes_iff` | The formal bridge supplies the starting game. `delay` and `last` give lower bounds. `first` and `finish` give the strategy. |
 | §5 One error in the cyclic example, (10) | Arithmetic in the paper | Subtract (8) from the fixed budget. The two differences are 2eV and eU. |
-| §6 Verification and reproduction, (11) | [OneBlock.lean](OneBlock.lean), `Game.terminal`, `Game.compress`, `Game.expand` | A bit is certified when its lead exceeds the residual allowance. The deficit representation preserves the existence of a strategy. |
-| §6 Table 2 and independent checks | [Example.lean](Example.lean), `Circle.shared_errors`, `Circle.cell_errors`, [checks.smt2](checks.smt2), [replay.py](replay.py) | Lean specializes the fixed budgets. The adaptive column substitutes U=3, V=1 into (8). Z3 checks the noiseless example. Python also tests the adaptive formula. |
+| §11 Verification and reproduction, (19) | [OneBlock.lean](OneBlock.lean), `Game.terminal`, `Game.compress`, `Game.expand` | A bit is certified when its lead exceeds the residual allowance. The deficit representation preserves the existence of a strategy. |
+| §§4–5, 11, Theorem 3 in the original model | [Bridge.lean](Bridge.lean), Model.tree_iff_votes, Model.robust_adaptive_iff | Bridge.root identifies feasible transcripts. Bridge.to_votes reduces any winning tree and Bridge.of_votes builds a witness. |
+| §§6–10, Theorems 4–7 | [multiblock.py](multiblock.py), [batches.py](batches.py), [weighted.py](weighted.py) | The paper contains the general proofs. These programs independently check finite cases. |
+| §11 Table 2 and independent checks | [Example.lean](Example.lean), `Circle.shared_errors`, `Circle.cell_errors`, `Circle.shift_errors`, `Circle.shared_adaptive_errors`, [checks.smt2](checks.smt2), [replay.py](replay.py) | Lean specializes both fixed and adaptive budgets. Z3 checks the noiseless example. Python tests the adaptive formula. |
 
-[Errors.lean](Errors.lean) imports [Orientation.lean](Orientation.lean).
-[Example.lean](Example.lean) imports [Errors.lean](Errors.lean).
-[OneBlock.lean](OneBlock.lean) depends only on Lean's bundled standard
-library. [Audit.lean](Audit.lean) imports Example and OneBlock and lists
-the declarations whose axiom dependencies are checked. Neither the solver
-answers nor the Python results enter a Lean proof.
+The five proof modules compile in dependency order. Orientation, Errors and OneBlock use only the packaged Lean libraries and the preceding modules. Bridge imports Errors and OneBlock. Example imports Bridge. [Audit.lean](Audit.lean) checks named declarations after compilation. Solver and Python outputs never enter a Lean proof.
 
 ## Reproduction
 
@@ -44,15 +41,15 @@ python3 replay.py all
 
 The optional argument `lean`, `z3` or `data` runs one component alone.
 The replay copies the sources and data to a fresh temporary directory,
-compiles the four proof modules there, checks the axiom audit and removes
+compiles the five proof modules there, checks the axiom audit and removes
 the temporary files on exit. Existing compiled files in the distribution
 directory are ignored. A failed check exits with a nonzero status.
 
 | Component | Expected result |
 |---|---|
-| Lean | 70 named theorems audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
-| Z3 | 8 queries, including 2 satisfiable witnesses and 6 unsatisfiable counterexample searches. |
-| Python | 1,392,400 probes enumerated. Shared minimum 4, cell minimum 5. |
+| Lean | 87 named theorems audited. Only `propext`, `Classical.choice` and `Quot.sound` occur. |
+| Z3 | 11 queries, including 3 satisfiable witnesses and 8 unsatisfiable counterexample searches. |
+| Python | 1,392,400 probes enumerated. Shared minimum 4, cell and shift minima 5. |
 | Python | 60 normalized optima and four raw cyclic optima tested at the proposed budget and at one unit less. |
 
 ## From probe lists to distances
@@ -104,11 +101,11 @@ of pair values, since each bad pair needs at least one substitution.
 For adaptive trees `honest_lower` gives C(e+1) on every corruption-free
 execution. Reproducing that very word preserves the path. Switching to a
 midpoint word might change later questions. The adaptive optimum for
-several blocks remains outside this result.
+several blocks is a separate question. Theorem 4 resolves it for one error.
 
 ## From probes to the vote game
 
-**The mathematical reduction in §§4 and 6.** Assume one block and both
+**The mathematical reduction in §§4 and 11.** Assume one block and both
 δ classes. With error bit z on the current occurrence, XOR the received
 reply with r₀(x). Equation (1) gives p XOR z on agreements and p XOR s XOR z
 on disagreements. The underlying bits p and p XOR s admit all four
@@ -141,7 +138,9 @@ Conversely, implement those choices while tracking the actual leaders
 for the final output. Infeasible branches can end immediately. This
 justifies the recursion even when queries are free.
 
-**The Lean proof begins with `Game.Votes`.** Its terminal test uses
+**From raw trees to the game.** In Bridge.lean, a budget covers every path feasible for at least one state and polarity with at most e substitutions. ClassMin requires both an attaining probe and a lower bound. The invariant Wins retains the two leaders and the balance for each candidate world. Normalizing a response removes its known baseline without altering which occurrences count as substitutions. The two directions of tree_iff_votes use induction on the finite tree or on the game derivation. They also work with free probes. The theorem robust_adaptive_iff composes this equivalence with the game cost formula.
+
+**Solving the game.** Its terminal test uses
 deviations from the leaders. Here parity `false` means the same parity
 as the leaders, so the final answer itself can be either bit.
 
@@ -168,8 +167,7 @@ at least e+1 readings of each type and e extra readings at price at least V.
 of size 1180. The order of probe coordinates is (shift b, cell t), with
 0 ≤ b,t < 1180. Price is 1+b+t. Forward reads membership of t−b modulo
 1180 and inverse reads membership of t+b modulo 1180. `forward` and
-`inverse` prove the translation identities. `shared_budget` and
-`cell_budget` establish the two noiseless thresholds. `independent_impossible`
+`inverse` prove the translation identities. The three budget theorems establish the noiseless thresholds. `independent_impossible`
 covers a fixed independent mask per distinct probe. Allowing a fresh flip
 on each occurrence also permits every such fixed mask, so impossibility
 continues to hold.
@@ -178,8 +176,9 @@ continues to hold.
 |---|---|---|---:|---|
 | Shared | (0,0) | (1,1) | 4 | replies match |
 | By cell | (0,1) | (1,1) | 5 | replies differ |
+| By shift | (1,0) | (1,1) | 5 | replies differ |
 
-| Substitutions e | Shared static | Shared adaptive | By-cell static |
+| Substitutions e | Shared static | Shared adaptive | Cell or shift, static |
 |---:|---:|---:|---:|
 | 0 | 4 | 4 | 5 |
 | 1 | 12 | 10 | 15 |
@@ -197,10 +196,10 @@ disagreement. Each local query is discarded before the next begins.
 
 | Z3 query | Expected | Meaning for this instance |
 |---|---|---|
-| `shared-below`, `cell-below` | `unsat` | No legal pair costs less than 4 or 5, respectively. |
-| `shared-witness`, `cell-witness` | `sat` | The stated coordinates attain those prices. The common assumptions are consistent. |
+| `shared-below`, `cell-below`, `shift-below` | `unsat` | No legal pair costs less than 4, 5 or 5, respectively. |
+| `shared-witness`, `cell-witness`, `shift-witness` | `sat` | The stated coordinates attain those prices. The common assumptions are consistent. |
 | `singleton-block` | `unsat` | No single probe has both disagreement values. |
-| `shared-decode`, `cell-decode` | `unsat` | Neither stated decoder fails for any state and shared pair polarity. |
+| `shared-decode`, `cell-decode`, `shift-decode` | `unsat` | No stated decoder fails for any state and shared pair polarity. |
 | `arbitrary-pair-decode` | `unsat` | Equation (4) has no counterexample among mixed pairs with common polarity. |
 
 `replay.py data` checks the literal mark lists against each other, scans
@@ -235,17 +234,20 @@ vote recursion. For zero through three errors it accepts 4, 10, 16 and
 22 and rejects 3, 9, 15 and 21, respectively. These finite checks test the
 reduction on this instance. They do not prove it for other inputs.
 
-Table 1 also permits a polarity per shift. The shift-one pair (1,0) and
-(1,1) costs five. A cheaper mixed pair would require the price-one
-reference (0,0), but shift zero never distinguishes the directions. This
-additional example follows by hand from Theorem 1 and the price bound
-`Circle.split_floor`. The per-shift minimum is not a separate Lean or Z3
-claim. Nor does the search compute a multi-block adaptive optimum.
+For polarity by shift, the shift-one pair has coordinates (1,0) and (1,1). A cheaper pair would need the only price-one reference, (0,0). At shift zero the states are indistinguishable. The Lean theorem shift_minimum, two SMT price checks and the exhaustive scan verify the minimum of five. A further SMT check and shift_decode verify the decoder.
+
+## New written results and finite tests
+
+- §6. The hidden worlds in multiblock.py consist of a state and one independent polarity per block. The recursion retains a separate remaining allowance for each world. For one error it checks both price menus and all 120 unordered pairs of blocks with integer prices between zero and four. It also checks two specific two-error menus from §12.
+- §§7–9. The first independent search in batches.py considers all first counts through 2e+1 per bit and every feasible reply tally. More readings of a bit would be unnecessary since majority already recovers it. The second search evaluates finite games with a batch limit on the vote leads. The split and threshold formulas are compared to those optima for 528 price/error triples and 165 budgets respectively. Figure 2 evaluates the recurrence for e from 1 through 16. The 165-budget cross-check covers e through 6.
+- §10. In weighted.py an exact recursion keeps every candidate word and its remaining allowance. It compares 341 price/error cases both for complete recovery and for a center versus its one-bit neighbors. A further 640 cases vary the outputs at all other inputs of a three-bit Boolean function. These finite checks support the examples. They do not prove the general statements.
+- §12. In parity.py the batch search covers three independent bits. The two hidden words that differ only at one unresolved bit require enough readings to separate their residual error budgets. Resolving each bit by majority gives a simultaneous sufficient continuation. The program explores every shorter batch by its attainable vote counts. For prices 4, 2 and 1 with two errors, one through four batches cost 35, 27, 24 and 23 respectively.
+- Each standalone Python script is also invoked by the data replay. No separate program is needed for either SVG.
 
 ## Measured replay
 
 One clean replay used Linux 6.18.64 x86-64 on a virtual machine reporting
-an AMD EPYC 9V45 processor, nine available logical CPUs and 10,206,448 KiB
+an AMD EPYC 9V74 processor, nine available logical CPUs and 10,206,448 KiB
 of total memory. The executables were Python 3.12.16, Lean 4.19.0 (commit
 6caaee842e94, release build) and 64-bit Z3 5.5.0. Run the following in a
 clean copy of the supplement with those executables on the search path.
@@ -260,7 +262,7 @@ print(time.perf_counter() - start, "s",
 PY
 ```
 
-All checks passed in 10.32 seconds of elapsed time. Linux reported
-538,988 KiB of peak resident memory for the largest process in the child
+All checks passed in 17.66 seconds of elapsed time. Linux reported
+541,076 KiB of peak resident memory for the largest process in the child
 tree. This is a single measurement, without installation time or a
 controlled cache state. The memory figure does not sum concurrent peaks.

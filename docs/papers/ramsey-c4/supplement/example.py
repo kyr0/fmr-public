@@ -1,4 +1,4 @@
-"""§4, “Eight colors at order 125”, Table 1 and equation (9).
+"""§4, “Eight colors at order 125”, Table 1, equation (9) and the §9 star.
 
 Python constructs D and checks its eight images directly. Z3 independently
 tests the arithmetic behind (7) for this modulus. Neither result is used
@@ -160,6 +160,14 @@ def run():
     print(f"q={Q}   N={N}   r={COLORS}   multipliers={factors}")
     print(f"{COLORS} disjoint images   {Q+1} marks per image   {N-1} differences each")
     print(f"{(Q+1)*(N-1)//2} undirected edges per color by the sum rule")
+
+    # §9. At a vertex v, the potential neighbor with sum c is c - v.
+    # It is lost exactly for c = 2v. Distinct sums give distinct neighbors.
+    leaves = (Q-COLORS)*(Q+1)+2
+    degrees = Counter(N-1-len(used)+int(2*v % N in used) for v in range(N))
+    check(max(degrees) == leaves-1, "wrong maximum degree in the last color")
+    check((leaves, N+1) == (14744, 15752), "wrong star example")
+    print(f"Complement degrees {dict(degrees)}   star threshold {leaves}   target order {N+1}")
 
 
 if __name__ == "__main__":

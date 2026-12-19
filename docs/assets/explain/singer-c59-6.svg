@@ -1,21 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" role="img" aria-labelledby="singer-c59-6-title singer-c59-6-description" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
-<title id="singer-c59-6-title">6. Check every arrangement</title><desc id="singer-c59-6-description">Bars for 21, 22, 23, 24 and 25 copies with 1,488, 254, 32, 3 and no surviving partial arrangements.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="352" viewBox="0 0 560 352" role="img" aria-labelledby="singer-c59-6-title singer-c59-6-description" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="singer-c59-6-title">Surviving partial arrangements</title><desc id="singer-c59-6-description">At sizes 21, 22, 23, 24 and 25 the search retains 1,488, 254, 32, 3 and 0 prefixes, respectively.</desc>
 <g id="step-6">
-<text x="24" y="28" font-size="13" fill="#13213a" text-anchor="start" font-weight="600">Partial arrangements that survive the search, by number of copies</text>
-<text x="122" y="71" font-size="13" fill="#13213a" text-anchor="end" font-weight="600">21 copies</text>
-<rect x="136" y="54" width="330.00" height="24" rx="4" fill="#1d4ed8"/>
-<text x="476" y="71" font-size="13" fill="#1d4ed8" text-anchor="start" font-weight="700">1,488</text>
-<text x="122" y="111" font-size="13" fill="#13213a" text-anchor="end" font-weight="600">22 copies</text>
-<rect x="136" y="94" width="56.33" height="24" rx="4" fill="#1d4ed8"/>
-<text x="202.331" y="111" font-size="13" fill="#1d4ed8" text-anchor="start" font-weight="700">254</text>
-<text x="122" y="151" font-size="13" fill="#13213a" text-anchor="end" font-weight="600">23 copies</text>
-<rect x="136" y="134" width="7.10" height="24" rx="4" fill="#1d4ed8"/>
-<text x="153.097" y="151" font-size="13" fill="#1d4ed8" text-anchor="start" font-weight="700">32</text>
-<text x="122" y="191" font-size="13" fill="#13213a" text-anchor="end" font-weight="600">24 copies</text>
-<rect x="136" y="174" width="3.00" height="24" rx="4" fill="#1d4ed8"/>
-<text x="149" y="191" font-size="13" fill="#1d4ed8" text-anchor="start" font-weight="700">3</text>
-<text x="122" y="231" font-size="13" fill="#13213a" text-anchor="end" font-weight="600">25 copies</text>
-<text x="146" y="231" font-size="13" fill="#c8102e" text-anchor="start" font-weight="700">none</text>
-<rect x="24" y="258" width="512" height="30" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8"/>
-<text x="280" y="278" font-size="13" fill="#13213a" text-anchor="middle" font-weight="400">35,967,460 partial arrangements checked in total</text>
-</g></svg>
+<text x="25" y="33" font-size="17" fill="#405b70" font-weight="600" text-anchor="start">Copies placed</text>
+<text x="531" y="33" font-size="17" fill="#405b70" font-weight="600" text-anchor="end">Partial arrangements left</text>
+<rect x="18" y="56" width="524" height="38" rx="6" fill="#eff3f8" />
+<text x="38" y="81" font-size="17" fill="#102b40" font-weight="600" text-anchor="start">21 copies</text>
+<text x="519" y="81" font-size="19" fill="#1551d9" font-weight="700" text-anchor="end">1,488</text>
+<rect x="18" y="101" width="524" height="38" rx="6" fill="#e5edfc" />
+<text x="38" y="126" font-size="17" fill="#102b40" font-weight="600" text-anchor="start">22 copies</text>
+<text x="519" y="126" font-size="19" fill="#1551d9" font-weight="700" text-anchor="end">254</text>
+<rect x="18" y="146" width="524" height="38" rx="6" fill="#eff3f8" />
+<text x="38" y="171" font-size="17" fill="#102b40" font-weight="600" text-anchor="start">23 copies</text>
+<text x="519" y="171" font-size="19" fill="#1551d9" font-weight="700" text-anchor="end">32</text>
+<rect x="18" y="191" width="524" height="38" rx="6" fill="#e5edfc" />
+<text x="38" y="216" font-size="17" fill="#102b40" font-weight="600" text-anchor="start">24 copies</text>
+<text x="519" y="216" font-size="19" fill="#1551d9" font-weight="700" text-anchor="end">3</text>
+<rect x="18" y="236" width="524" height="38" rx="6" fill="#fbe5e1" />
+<text x="38" y="261" font-size="17" fill="#102b40" font-weight="600" text-anchor="start">25 copies</text>
+<text x="519" y="261" font-size="19" fill="#b52f3b" font-weight="700" text-anchor="end">0</text>
+<line x1="449" y1="250" x2="459" y2="260" stroke="#b52f3b" stroke-width="2.4" />
+<line x1="449" y1="260" x2="459" y2="250" stroke="#b52f3b" stroke-width="2.4" />
+<rect x="20" y="293" width="520" height="42" rx="8" fill="#fbe5e1" />
+<text x="280.0" y="321" font-size="19" fill="#b52f3b" font-weight="700" text-anchor="middle">No branch reaches 25 copies</text>
+</g>
+</svg>

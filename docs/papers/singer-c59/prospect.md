@@ -6,12 +6,28 @@ subtitle: "Coincident projections and the classification of maximum packings"
 author: "Aron Homberg"
 type: preprint
 domain: combinatorics
-field: Combinatorics
-subfield: "Difference sets"
-date: "2026-12-18"
-revision: 3
+field: "Combinatorics"
+subfield: "Difference sets and cyclic packings"
+date: "2026-12-19"
+revision: 6
 fmr_version_used: "0.5.38"
-prospect_fmr_version: "0.5.48"
+prospect_fmr_version: "0.5.62"
+revision_fmr_version: "0.5.60"
+editorial_fmr_version: "0.5.62"
+ai_tasks:
+  - research
+  - proofs
+  - experiments
+  - writing
+  - review
+  - editing
+proof_status:
+  - claim: "Theorem 1 and its transfer to normalized classical blocks"
+    status: "Formally verified"
+  - claim: "General ordering rule in Theorem 2"
+    status: "Mathematically proved"
+  - claim: "Classification and search comparisons"
+    status: "Computationally supported"
 original_models:
   - "OpenAI GPT-6.3 Astra Pro"
 review_models:
@@ -20,49 +36,48 @@ cover: paper.png
 illustrations:
   - step: 1
     path: supplement/prospect/singer-c59-1.svg
-    sha256: "ad2cd04f046edb1cd3de8d8b6e7c1215ca8c620f1440b270a12959743f0465d8"
+    sha256: "2efe3a4a84f293e2c531577802f8c7342aadaab5eb2219f1e1d18708a0154408"
   - step: 2
     path: supplement/prospect/singer-c59-2.svg
-    sha256: "8f22f350e5677b49220deb1dc3e7bb8e01f5eb1d7734452bed798eb76725c04c"
+    sha256: "fc0bdddb0b9fc1f9dd0db921b5c44e38b1aad8127800f2ee0da40997623baf79"
   - step: 3
     path: supplement/prospect/singer-c59-3.svg
-    sha256: "15ba8dd2974ab40df33d6dd48f2adc5e36312c9a702e4275bdf0d5fc5841f766"
+    sha256: "7bd7540923a2826414943bbf67855e2e5b00804986b4498f65c9a226d7e466e8"
   - step: 4
     path: supplement/prospect/singer-c59-4.svg
-    sha256: "b70a993ac006d84a0231b7de289648612b61c6707fa0d445b41e7644e1b7d57f"
+    sha256: "08ebeb9caa76aaa046927a5e7a879803bbc1404889d2f0314cf0daa3e982ec66"
   - step: 5
     path: supplement/prospect/singer-c59-5.svg
-    sha256: "47d504011ba998b76cf55e8b3c30f4319f16132a6926facf4d9593e6031251df"
+    sha256: "d64356671359abcb5212ef52475e102b2b18be0450d874cf54729c9977f0aac5"
   - step: 6
     path: supplement/prospect/singer-c59-6.svg
-    sha256: "99ea27943ee9498172b0a9eff1bac9ead849cadcb4d90fd21b7e706f3e00044e"
-question: "How many copies of a 20-dot pattern fit around a ring without overlapping?"
-context: "A Singer difference set is a set of marks on a ring of positions in which every distance between two marks occurs exactly once. James Singer constructed such sets in 1938. The Singer tile $C_{59}$ condenses the set of order $59$, with $60$ marks on a ring of $3{,}541$ positions, into $20$ marks on a ring of $1{,}180$. A packing places turned copies of the tile on that ring so that no position is used twice."
+    sha256: "9a571213b3f172a24103db1810bb707e1d0f54e73176d92a43a1acc84efdc6b9"
+question: "If 700 slots are still empty, why can’t we fit 20 more marks?"
+context: "A Singer difference set marks a ring so that each nonzero clockwise offset occurs for exactly one ordered pair of marks. James Singer constructed these sets in 1938. Grouping the $3{,}540$ nonzero positions of the order-$59$ ring into triples turns a normalized block of $60$ marks into the tile $C_{59}$ with $20$ marks on $1{,}180$ slots. How many rotated copies fit without sharing a slot?"
 problem:
   heading: "The packing problem"
-  origin: "In 2024 Vedran Krčadinac listed the covering question for order 59 as open. Each block contains 60 marks on a ring of 3,541 positions. A complete cover would force each pattern to have a label sum divisible by 3,541. Grouping the nonzero positions in triples then turns these patterns into shifts of C59. A cover would need 59 copies, so the maximum of 24 rules it out. The author traces the follow-up question about a 25th copy to page 3 of his research note Disjunkte Singer-Differenzmengen, dated 16 December 2026."
+  origin: "Vedran Krčadinac’s table lists $1{,}180$ normalized Singer blocks for the group of $3{,}541$ positions. The question mark concerns a complete tiling. By Tabak (2018), each block in such a tiling must be normalized, meaning that its labels sum to $0$ modulo $3{,}541$. Section 3 groups the nonzero positions into triples so that normalized classical blocks become rotations of one tile and overlaps are preserved in both directions. A tiling would need $59$ disjoint copies. This paper asks how many actually fit."
   stated_by: "Vedran Krčadinac"
   institution: "University of Zagreb"
   date: "2024-09-19"
   url: "https://www.grad.hr/crocodays/2024/pres_2024/Kr%C4%8Dadinac.pdf#page=43"
-  intro: "Picture a ring of $1{,}180$ positions, like a clock face with $1{,}180$ ticks. A fixed pattern puts dots on $20$ of them. You may turn the pattern to any starting position and place another copy, but no position may get two dots. How many copies fit at once?"
-  statement: "Can $59$ classical Singer blocks of order $59$ cover the $3{,}540$ nonzero positions exactly once?"
-answer: "Exactly $24$ copies fit. They cover $480$ of the $1{,}180$ positions and leave $700$ free, yet no 25th copy fits, however the others are arranged. This rules out a perfect cover, which would need $59$ copies."
-applications_lead: "Algorithms for collision-free access patterns, where several users repeat one fixed pattern in a shared cycle and must never claim the same slot:"
+  intro: "Picture a strip of $1{,}180$ slots numbered $0$ through $1{,}179$, joined end-to-end into a ring. Imagine a rigid stencil called $C_{59}$ that stamps $20$ marks at fixed spacings. You may rotate the stencil by any whole number of slots before stamping. How many copies can you stamp around the ring without marking any slot twice?"
+  original_statement: "?"
+  statement: "Can $59$ classical Singer blocks of order $59$ cover all $3{,}540$ nonzero positions exactly once?"
+answer: "Exactly $24$ copies fit, occupying $480$ of the $1{,}180$ slots. The $700$ empty slots would have to contain all $20$ marks of another copy at the prescribed spacings. Even rearranging every copy cannot make room for a $25$th. A full cover would require $59$ copies."
+applications_lead: "The bound applies when synchronized users share one repeating frame and can choose only the starting slot of the same pulse pattern."
 applications:
-  - field: "Wireless networks"
-    text: "At most $24$ sensors that each transmit in this pattern can share one radio channel of $1{,}180$ time slots without a single collision."
-  - field: "Real-time computing"
-    text: "At most $24$ periodic tasks that need a processor in this pattern can share one processor without ever competing for it."
-  - field: "Production scheduling"
-    text: "At most $24$ machines that need a shared tool in this pattern can use it without ever waiting for each other."
+  - field: "Time-slotted wireless scheduling"
+    text: "If each sensor sends the $20$ single-slot bursts of $C_{59}$ in every $1{,}180$-slot frame, at most $24$ sensors can share one receiver without a collision."
+  - field: "Optical orthogonal codes"
+    text: "For synchronized optical transmitters using shifts of $C_{59}$, exactly $24$ pulse trains can occupy disjoint slots. Allowing nonzero overlap or unknown relative delays changes the problem."
 license: CC-BY-4.0
 looking_for:
   - champion
   - reviews
 research_time: "4h 09m"
-time_basis: "Approximate share of 12 h 28 min of active work across three papers, divided equally. Individual paper times were not measured."
-history_basis: "The author supplied the release history, website routes and license. These notes describe revision 3 of the preprint."
+time_basis: "Approximate share of 12 h 28 min of original research across three papers, divided equally. Later revisions are excluded. Individual paper times were not measured."
+history_basis: "The author supplied the release history, website routes and license. These notes describe revision 6 of the preprint."
 revisions:
   - revision: 1
     date: "2026-12-17"
@@ -76,6 +91,18 @@ revisions:
     date: "2026-12-18"
     fmr_version: "0.5.46"
     note: "This edition explains the reduction to 20 marks, compares search methods, reports verification costs and asks when the ordering rule generalizes."
+  - revision: 4
+    date: "2026-12-18"
+    fmr_version: "0.5.56"
+    note: "The comparison covers every nonzero multiplier up to sign at orders 17 and 41. A counting argument explains a tie at order 8. Lean now checks that the labels cover all normalized classical blocks at order 59."
+  - revision: 5
+    date: "2026-12-19"
+    fmr_version: "0.5.59"
+    note: "The reading guide now states the source question separately from its explanation, uses a worked example with labeled diagrams and specifies when the applications fit the model."
+  - revision: 6
+    date: "2026-12-19"
+    fmr_version: "0.5.60"
+    note: "The abstract distinguishes the packing maximum from the enumeration of optimal arrangements. The guide explains why equal labels need not mean a collision. The Fourier notation has been reset."
 links:
   explanation: "https://cognitevo.aron-homberg.de/?paper=singer-c59"
   sources: "https://cognitevo.aron-homberg.de/?sources=singer-c59"
@@ -96,13 +123,13 @@ references:
     date: "2024-09-19"
     date_type: presentation
     venue: "5th Croatian Combinatorial Days, Zagreb"
-    locator: "Slide 32 of 33, PDF p. 43, row q = 59"
+    locator: "Slide 32 of 33, PDF p. 43, row q = 59, Tiling column"
     url: "https://www.grad.hr/crocodays/2024/pres_2024/Kr%C4%8Dadinac.pdf#page=43"
     doi_status: "No DOI located for the presentation"
     institution: "University of Zagreb"
     description: "The table marks the order-59 tiling with a question mark. It gives no proposed maximum."
   - id: Custic2015
-    role: Method
+    role: "Method"
     title: "Tiling Groups with Difference Sets"
     authors:
       - "Ante Ćustić"
@@ -128,7 +155,7 @@ references:
     doi: "10.1002/jcd.21606"
     description: "In this cyclic group every block in a complete tiling must have sum zero."
   - id: Singer1938
-    role: Construction
+    role: "Construction"
     title: "A theorem in finite projective geometry and some applications to number theory"
     authors:
       - "James Singer"
@@ -149,8 +176,8 @@ references:
     venue: "Linear Algebra and its Applications"
     locator: "pp. 215-219"
     url: "https://doi.org/10.1016/j.laa.2021.02.010"
-    description: "Explains the eigenvalue bound used for comparison."
     doi: "10.1016/j.laa.2021.02.010"
+    description: "Explains the eigenvalue bound used for comparison."
   - id: decorte2013
     role: "Fourier bound"
     title: "Fourier analysis on finite groups and the Lovász theta-number of Cayley graphs"
@@ -160,11 +187,11 @@ references:
       - "Frank Vallentin"
     date: "2013"
     date_type: preprint
-    venue: arXiv
+    venue: "arXiv"
     locator: "Theorem 2"
     url: "https://arxiv.org/abs/1307.5703"
-    description: "Explains how to exploit symmetry when computing a graph bound."
     doi: "10.48550/arXiv.1307.5703"
+    description: "Explains how to exploit symmetry when computing a graph bound."
   - id: schrijver1979
     role: "Graph bounds"
     title: "A comparison of the Delsarte and Lovász bounds"
@@ -175,8 +202,8 @@ references:
     venue: "IEEE Transactions on Information Theory"
     locator: "pp. 425-429"
     url: "https://doi.org/10.1109/TIT.1979.1056072"
-    description: "Compares linear programming and theta bounds."
     doi: "10.1109/TIT.1979.1056072"
+    description: "Compares linear programming and theta bounds."
   - id: prosser2012
     role: "Search baseline"
     title: "Exact Algorithms for Maximum Clique: A Computational Study"
@@ -184,149 +211,140 @@ references:
       - "Patrick Prosser"
     date: "2012"
     date_type: publication
-    venue: Algorithms
+    venue: "Algorithms"
     locator: "Sections 2.4.1 and 4.3"
     url: "https://doi.org/10.3390/a5040545"
-    description: "Describes the maximum-clique search used for comparison."
     doi: "10.3390/a5040545"
+    description: "Describes the maximum-clique search used for comparison."
   - id: lean2026
     role: "Proof checking"
     title: "The Lean Language Reference"
     authors:
-      - Lean
+      - "Lean"
     date: "2026-12-17"
     date_type: accessed
     venue: "Lean documentation"
     locator: "Tactic Reference, decide +kernel"
     url: "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/"
     description: "Documents the proof-checking evaluation used in the supplement."
-verification: "The Lean proof assistant checks how the classical construction gives the 20 marks, that the displayed 24 copies fit and that 25 cannot fit. A separate computation counts 8,260 maximum packings. They fall into nine classes up to rotation, or eight if we also identify reflected sets of starting positions."
-scope: "The number 24 applies to shifts of this particular tile. In the original problem it bounds the classical blocks whose labels sum to zero modulo 3,541. Moving those larger blocks independently without the sum condition gives a different packing problem."
+verification: "Lean's kernel checks the construction of the $20$ marks, the packing of $24$ copies, the exclusion of $25$ and the transfer to all normalized classical blocks of order $59$. Section 10 gives replay instructions. A separate computation counts $8{,}260$ maximum sets of starts, in nine classes under rotation or eight if the sets of starts may also be reflected."
+scope: "The maximum of $24$ applies to cyclic shifts of $C_{59}$ and to classical order-$59$ blocks whose labels sum to zero modulo $3{,}541$. Allowing independent translations of the original blocks changes the problem. Theorem 2 proves the general ordering rule mathematically, while Lean checks the order-$59$ instance needed for the maximum. The classification and search comparisons rely on separate computations."
 open_questions:
-  - "For which other Singer tiles does a nonzero multiplier minimizing the distance sum in (11) also minimize the total prefix count at one above the maximum packing size?"
+  - "For every prime power $q \\equiv 2 \\pmod 3$ with $q^2 + q + 1$ prime, is there a nonzero projection multiplier that minimizes both the conflict-distance sum and the number of prefixes visited when ruling out one copy above the maximum?"
 example_files:
   - examples/check_singer.py
 ---
 
-# The maximum packing of the Singer tile C59 is 24
+# The maximum packing of the Singer tile $C_{59}$ is 24
 
-*Aron Homberg · Preprint · Combinatorics · Revision 3 · 2026-12-18*
+*Aron Homberg · Preprint · Combinatorics · Revision 6 · 2026-12-19*
 
 [Read the paper](paper.pdf) · [Interactive edition](paper.html)
 
-**How many copies of a 20-dot pattern fit around a ring without overlapping?**
+**If 700 slots are still empty, why can’t we fit 20 more marks?**
 
 ## Context
 
-A Singer difference set is a set of marks on a ring of positions in which every distance between two marks occurs exactly once. James Singer constructed such sets in 1938. The Singer tile $C_{59}$ condenses the set of order $59$, with $60$ marks on a ring of $3{,}541$ positions, into $20$ marks on a ring of $1{,}180$. A packing places turned copies of the tile on that ring so that no position is used twice.
+A Singer difference set marks a ring so that each nonzero clockwise offset occurs for exactly one ordered pair of marks. James Singer constructed these sets in 1938. Grouping the $3{,}540$ nonzero positions of the order-$59$ ring into triples turns a normalized block of $60$ marks into the tile $C_{59}$ with $20$ marks on $1{,}180$ slots. How many rotated copies fit without sharing a slot?
 
 ## The packing problem
 
-Picture a ring of $1{,}180$ positions, like a clock face with $1{,}180$ ticks. A fixed pattern puts dots on $20$ of them. You may turn the pattern to any starting position and place another copy, but no position may get two dots. How many copies fit at once?
+Picture a strip of $1{,}180$ slots numbered $0$ through $1{,}179$, joined end-to-end into a ring. Imagine a rigid stencil called $C_{59}$ that stamps $20$ marks at fixed spacings. You may rotate the stencil by any whole number of slots before stamping. How many copies can you stamp around the ring without marking any slot twice?
 
-## Proven answer
+## Result and scope
 
-Exactly $24$ copies fit. They cover $480$ of the $1{,}180$ positions and leave $700$ free, yet no 25th copy fits, however the others are arranged. This rules out a perfect cover, which would need $59$ copies.
+Exactly **$24$ copies** fit, occupying $480$ of the $1{,}180$ slots. The $700$ empty slots would have to contain all $20$ marks of another copy at the prescribed spacings. Even rearranging every copy cannot make room for a $25$th. A full cover would require $59$ copies.
 
 ## Explained step by step
 
-### 1. One pattern on a ring
+### 1. Place one stencil
 
-Picture a ring of $1{,}180$ positions, numbered $0$ to $1{,}179$ like the ticks of a huge clock. A fixed pattern called $C_{59}$ puts dots on $20$ of them: at $0$, $52$, $141$ and $17$ more places. It comes from a classical construction by James Singer.
+Imagine the ring with slot $0$ at the top. Count clockwise to $1{,}179$ and then return to $0$. Start the stencil at $0$. Its first two marks land at $0$ and $52$. The stencil is rigid, so choosing the first slot fixes all $19$ remaining marks.
 
-We may turn the pattern to any starting position and place a copy, as long as no position gets two dots. How many copies fit at once? If $59$ fit, they would cover every position exactly once. Whether such a perfect cover exists was an open question.
+![The ring has 20 unevenly spaced marks. Slot zero is at the top.](supplement/prospect/singer-c59-1.svg)
 
-![A ring of 1,180 positions with 20 unevenly spaced dots. Position 0 is at the top, the next dots are at 52 and 141.](supplement/prospect/singer-c59-1.svg)
+**Figure 1.** The $20$ marks of $C_{59}$ on the $1{,}180$-slot ring. Every rotated copy preserves these exact spacings.
 
-**Figure 1.** The $20$ dots of the pattern. Every copy keeps exactly these gaps.
+### 2. Slide all 20 marks together
 
-### 2. Turn a copy
+Keep the first copy in place and try two rotations of the second. Moving $13$ slots clockwise sends the first two marks to $13$ and $65$. Checking all $20$ marks shows no overlap. Moving $52$ slots instead sends those marks to $52$ and $104$. The first lands on the original mark at $52$, the only collision between these two copies.
 
-Turning the pattern by $13$ moves every dot $13$ positions on: $0$ goes to $13$, $52$ to $65$, and so on. None of the $20$ new dots lands on an old one, so this copy fits. Turning by $52$ fails: the dot from $0$ lands on $52$, which is taken.
+![The first two marks move from 0 and 52 to 13 and 65, or to 52 and 104. The second move reuses 52.](supplement/prospect/singer-c59-2.svg)
 
-This shows the key rule. Two copies collide exactly when the distance between their starts equals the distance between two dots of the pattern. Of the $1{,}179$ possible distances, $326$ are forbidden.
+**Figure 2.** Shift $13$ clears the original copy, whereas shift $52$ collides immediately at slot $52$.
 
-![Positions 0 to 200 shown three times: the pattern, a copy turned by 13 that shares no position with it, and a copy turned by 52 that hits the dot at 52.](supplement/prospect/singer-c59-2.svg)
+### 3. Pack 24 copies cleanly
 
-**Figure 2.** A turn by $13$ fits. A turn by $52$ makes the copy hit the original at position $52$.
+Keep the copies at $0$ and $13$ and add four more at $34$, $44$, $264$ and $274$. A quarter turn is $295$ slots because $4 \times 295 = 1{,}180$. Repeat the six starts at offsets $295$, $590$ and $885$. Checking all pairs confirms that the $24$ copies occupy $24 \times 20 = 480$ distinct slots, leaving $700$ empty.
 
-### 3. Place 24 copies
+![Each of six symbols groups four copies. The grid shows 480 occupied slots and 700 empty dots.](supplement/prospect/singer-c59-3.svg)
 
-Start copies at $0$, $13$, $34$, $44$, $264$ and $274$. Then repeat each of these six starts a quarter turn later, $295$ positions on, and again at $590$ and $885$. That makes $24$ copies. A computer checks all $276$ pairs of copies: no two share a position.
-
-Together the copies cover $480$ positions. That leaves $700$ free, which looks like plenty of room for a 25th copy of just $20$ dots.
-
-![A grid of 20 rows and 59 columns with 480 squares in six colors and 700 empty positions. Each band of five rows repeats the first.](supplement/prospect/singer-c59-3.svg)
-
-**Figure 3.** The ring cut open into $20$ rows of $59$ positions. Each color is one of the six starts. The four bands of five rows look alike, because every start repeats a quarter turn later.
+**Figure 3.** Read the ring from slot $0$ across $20$ rows of $59$. Each color and shape identifies one start and its three quarter-turn repeats. Small dots mark empty slots.
 
 ### 4. Try a 25th copy
 
-A 25th copy needs $20$ free positions at exactly the pattern's distances. We try all $1{,}180$ turns. The best one, a turn by $125$, finds $17$ of its $20$ positions free. The other three, $448$, $559$ and $610$, are taken. No turn hits fewer than three taken positions.
+Keep those $24$ copies fixed. Try each of the $1{,}180$ possible starts for another copy and count how many marks hit occupied slots. Eight starts tie for the fewest collisions. At one of them, $125$, the marks at $323$, $434$ and $485$ move to occupied slots $448$, $559$ and $610$. The other $17$ land in empty slots.
 
-Could a different arrangement of the first $24$ copies leave room for a 25th?
+![Seventeen blue rings mark free slots. Three red crosses mark conflicts in slots 448, 559 and 610.](supplement/prospect/singer-c59-4.svg)
 
-![The same grid in grey with 17 blue rings on free positions and red crosses on the taken positions 448, 559 and 610.](supplement/prospect/singer-c59-4.svg)
+**Figure 4.** The same grid now shows the fixed packing in gray. Rings mark $17$ free slots reached by shift $125$. Crosses mark its three collisions.
 
-**Figure 4.** The best attempt at a 25th copy next to these $24$: $17$ dots land on free positions, $3$ on taken ones.
+### 5. Keep starts with matching labels
 
-### 5. Sort by shadows
+No extra copy fits this layout. Could rearranging the copies make room for $25$? To organize the search, label each start by multiplying it by $11$ and taking the remainder after division by $295$. This puts the labels on a smaller ring. The four starts $0$, $295$, $590$ and $885$ from step 3 all get label $0$. The label sorts the starts for the search. It does not say which slots a copy covers. These four copies fit together, so we keep ties and test collisions on the original ring.
 
-Trying every choice of $25$ starts would take forever: there are more than $10^{50}$ of them. So the search follows a clever order. First, turning a whole arrangement changes nothing, so one copy may start at $0$.
+![Four disjoint copies start at 0, 295, 590 and 885. The smaller circle assigns all four the same label, zero.](supplement/prospect/singer-c59-5.svg)
 
-Second, each start gets a shadow on a smaller ring of $295$ positions: multiply the start by $11$ and keep the remainder after dividing by $295$. Starts a quarter turn apart, such as $0$, $295$, $590$ and $885$, share a shadow. Our $24$ copies come in six such groups of four. So a shared shadow must not count as a collision. Only the big ring decides that.
+**Figure 5.** Four non-overlapping copies share projected label $0$, so equal labels are allowed and kept together.
 
-![On the big ring, starts 0, 295, 590 and 885 sit a quarter turn apart. Curves lead all four to position 0 on a small ring of 295 positions, where the six shadows of the 24 copies are 0, 64, 79, 143, 189 and 249.](supplement/prospect/singer-c59-5.svg)
+### 6. Rule out every 25-copy layout
 
-**Figure 5.** Four starts a quarter turn apart share one shadow. The search keeps them together. The factor $11$ makes the search shorter than any other factor does.
+Sort the starts by label, keeping ties. Theorem 2 guarantees that any packing of $25$ copies could be rotated to start at $0$ with its second label at most $11$, its third at most $23$, and so on. The search extends each ordered list, called a *prefix*, by every collision-free start within the next limit. It finds $1{,}488$ prefixes of length $21$, $254$ of length $22$, $32$ of length $23$, $3$ of length $24$ and **none of length $25$**.
 
-### 6. Check every arrangement
+![At sizes 21, 22, 23, 24 and 25 the search retains 1,488, 254, 32, 3 and 0 prefixes, respectively.](supplement/prospect/singer-c59-6.svg)
 
-A counting argument shows that any $25$ copies can be turned so that one starts at $0$ and the others follow an even schedule: copy number $i$, counted from that one, has its shadow no later than position $11.8 \times i$. It works like the puzzle of a circular road with gas stations, where some station always lets you drive all the way round.
-
-The computer adds copies one at a time, keeping only those that meet the schedule and collide with nothing. $1{,}488$ partial arrangements reach $21$ copies, $254$ reach $22$, $32$ reach $23$ and $3$ reach $24$. None reaches $25$. So $24$ is the maximum. The Lean proof assistant checks this result.
-
-![Bars for 21, 22, 23, 24 and 25 copies with 1,488, 254, 32, 3 and no surviving partial arrangements.](supplement/prospect/singer-c59-6.svg)
-
-**Figure 6.** How many partial arrangements survive the search with $21$ to $25$ copies. The count drops to zero at $25$.
+**Figure 6.** The search for $25$ copies leaves just three prefixes of length $24$. None extends to a full list of $25$.
 
 ## Why the conclusion holds
 
-If a packing of 25 existed, the proof shows that we could choose one of its starts as zero. From there, the successive shadows would stay within explicit spacing limits. This lets the search discard whole branches while preserving at least one ordering of every possible solution. The empty last level gives the upper bound. The 24 copies in step 3 give the matching lower bound. Add `--exhaustive` to the command below to repeat the search.
+The $24$ copies in step 3 prove that many fit. Testing the empty slots in step 4 only rules out extending that particular layout. To cover every layout, Theorem 2 compares the sorted labels with evenly spaced points on the smaller ring. Choosing the start furthest ahead of its evenly spaced point and rotating it to zero puts every later label within its limit. After $i$ starts the next label can be at most $295i/25$, rounded down. The search tries every such next start, keeping later candidates for their own turns. With no prefix of length $25$, there can be no packing of $25$ or more.
 
-**Check the example** · Run [`python3 examples/check_singer.py`](examples/check_singer.py) from the paper folder. The script uses only the Python standard library.
+**Check the example** · Run [`python3 examples/check_singer.py`](examples/check_singer.py) from the paper folder to check the construction, packing and all single insertions. Add `--exhaustive` to repeat the search for $25$. The script uses only the Python standard library.
 
 ## Where this could help
 
-Algorithms for collision-free access patterns, where several users repeat one fixed pattern in a shared cycle and must never claim the same slot:
+The bound applies when synchronized users share one repeating frame and can choose only the starting slot of the same pulse pattern.
 
-- **Wireless networks:** At most $24$ sensors that each transmit in this pattern can share one radio channel of $1{,}180$ time slots without a single collision.
-- **Real-time computing:** At most $24$ periodic tasks that need a processor in this pattern can share one processor without ever competing for it.
-- **Production scheduling:** At most $24$ machines that need a shared tool in this pattern can use it without ever waiting for each other.
+- **Time-slotted wireless scheduling** · If each sensor sends the $20$ single-slot bursts of $C_{59}$ in every $1{,}180$-slot frame, at most $24$ sensors can share one receiver without a collision.
+- **Optical orthogonal codes** · For synchronized optical transmitters using shifts of $C_{59}$, exactly $24$ pulse trains can occupy disjoint slots. Allowing nonzero overlap or unknown relative delays changes the problem.
 
 ### Can a receiver take one more sensor?
 
-Imagine sensors sharing one receiver. Each sensor sends 20 short bursts in a repeating cycle of 1,180 time slots. Its firmware fixes the gaps between bursts. An installer can choose when the sequence starts.
+Imagine sensors sharing one radio receiver, where each device transmits $20$ short bursts inside a repeating $1{,}180$-slot frame. Its firmware fixes the burst spacings to $C_{59}$, and an installer can only pick each device's starting slot.
 
-If the bursts use precisely this pattern and each fills one slot, a 25th sensor cannot share the receiver without a collision. Even resetting all the start times will fail. The installer could change the pattern or add a channel.
+Assume synchronized slots, one slot per burst and a receiver that can accept only one burst per slot. The $24$ starts in step 3 give a schedule. Even resetting every start time cannot accommodate a $25$th sensor. Clock drift, a different pattern or a receiver that separates simultaneous bursts would require a new analysis.
 
-This example assumes synchronized slots and perfect timing. A different burst pattern or a receiver that can separate simultaneous signals changes the calculation.
+## Verification and reproducibility
 
-## What the proof covers
+Lean's kernel checks the construction of the $20$ marks, the packing of $24$ copies, the exclusion of $25$ and the transfer to all normalized classical blocks of order $59$. Section 10 gives replay instructions. A separate computation counts $8{,}260$ maximum sets of starts, in nine classes under rotation or eight if the sets of starts may also be reflected.
 
-The Lean proof assistant checks how the classical construction gives the 20 marks, that the displayed 24 copies fit and that 25 cannot fit. A separate computation counts 8,260 maximum packings. They fall into nine classes up to rotation, or eight if we also identify reflected sets of starting positions.
+## Scope and limitations
 
-The number 24 applies to shifts of this particular tile. In the original problem it bounds the classical blocks whose labels sum to zero modulo 3,541. Moving those larger blocks independently without the sum condition gives a different packing problem.
+The maximum of $24$ applies to cyclic shifts of $C_{59}$ and to classical order-$59$ blocks whose labels sum to zero modulo $3{,}541$. Allowing independent translations of the original blocks changes the problem. Theorem 2 proves the general ordering rule mathematically, while Lean checks the order-$59$ instance needed for the maximum. The classification and search comparisons rely on separate computations.
 
 ## Open questions
 
-1. For which other Singer tiles does minimizing the distance score in equation (11) also minimize the number of partial arrangements checked when excluding one copy above the maximum?
+1. For every prime power $q \equiv 2 \pmod 3$ with $q^2 + q + 1$ prime, is there a nonzero projection multiplier that minimizes both the conflict-distance sum and the number of prefixes visited when ruling out one copy above the maximum?
+
+   A multiplier sets the order of the search. Its score adds the shorter projected distances for all distinct directed offsets that cause collisions. Up to sign, the unique score minimizer also gives the smallest search at orders $17$ and $41$. At order $8$, four multipliers tie on score, but their searches visit $1$, $4$, $1$ and $64$ prefixes, respectively. [See the comparisons and order-8 proof](paper.pdf#page=12).
 
 ## Problem origins
 
-Can 59 classical Singer blocks of order 59 cover the 3,540 nonzero positions exactly once?
+**Original problem (Krčadinac, 2024, slide 32 of 33, PDF p. 43, row $q = 59$, Tiling column):** *"?"*
 
-In 2024 Vedran Krčadinac listed the covering question for order 59 as open. Each block contains 60 marks on a ring of 3,541 positions. A complete cover would force each pattern to have a label sum divisible by 3,541. Grouping the nonzero positions in triples then turns these patterns into shifts of C59. A cover would need 59 copies, so the maximum of 24 rules it out. The author traces the follow-up question about a 25th copy to page 3 of his research note Disjunkte Singer-Differenzmengen, dated 16 December 2026.
+**What this means:** Can $59$ classical Singer blocks of order $59$ cover all $3{,}540$ nonzero positions exactly once?
+
+Vedran Krčadinac’s table lists $1{,}180$ normalized Singer blocks for the group of $3{,}541$ positions. The question mark concerns a complete tiling. By Tabak (2018), each block in such a tiling must be normalized, meaning that its labels sum to $0$ modulo $3{,}541$. Section 3 groups the nonzero positions into triples so that normalized classical blocks become rotations of one tile and overlaps are preserved in both directions. A tiling would need $59$ disjoint copies. This paper asks how many actually fit.
 
 [Vedran Krčadinac](https://www.grad.hr/crocodays/2024/pres_2024/Kr%C4%8Dadinac.pdf#page=43) · 2024-09-19
 
@@ -335,7 +353,7 @@ In 2024 Vedran Krčadinac listed the covering question for order 59 as open. Eac
 ### Sources
 
 **Original covering question** · [Mosaics of projective planes](https://www.grad.hr/crocodays/2024/pres_2024/Kr%C4%8Dadinac.pdf#page=43)  
-Vedran Krčadinac · 5th Croatian Combinatorial Days, Zagreb · 2024-09-19 · Slide 32 of 33, PDF p. 43, row q = 59  
+Vedran Krčadinac · 5th Croatian Combinatorial Days, Zagreb · 2024-09-19 · Slide 32 of 33, PDF p. 43, row q = 59, Tiling column  
 The table marks the order-59 tiling with a question mark. It gives no proposed maximum.
 
 **Method** · [Tiling Groups with Difference Sets](https://www.combinatorics.org/ojs/index.php/eljc/article/view/v22i2p56)  
@@ -378,9 +396,14 @@ Documents the proof-checking evaluation used in the supplement.
 
 - **Revision 3** · 2026-12-18 · FMR v0.5.46 · This edition explains the reduction to 20 marks, compares search methods, reports verification costs and asks when the ordering rule generalizes.
 
-**Research time** · 4h 09m. Approximate share of 12 h 28 min of active work across three papers, divided equally. Individual paper times were not measured.
+- **Revision 4** · 2026-12-18 · FMR v0.5.56 · The comparison covers every nonzero multiplier up to sign at orders 17 and 41. A counting argument explains a tie at order 8. Lean now checks that the labels cover all normalized classical blocks at order 59.
 
-**AI disclosure** · The author used OpenAI GPT-6.3 Astra Pro with the Formal Metaframework for Reasoning (FMR) v0.5.38 for the original work and OpenAI Codex (GPT-6) for proof review and revision.
+- **Revision 5** · 2026-12-19 · FMR v0.5.59 · The reading guide now states the source question separately from its explanation, uses a worked example with labeled diagrams and specifies when the applications fit the model.
+- **Revision 6** · 2026-12-19 · FMR v0.5.60 · The abstract distinguishes the packing maximum from the enumeration of optimal arrangements. The guide explains why equal labels need not mean a collision. The Fourier notation has been reset.
+
+**Initial research time** · 4h 09m. Approximate share of 12 h 28 min of original research across three papers, divided equally. Later revisions are excluded. Individual paper times were not measured.
+
+**AI disclosure** · The author used multiple frontier AI models through his Formal Metaframework for Reasoning (FMR) to conduct automated mathematical research, develop, review and verify proofs, perform computational experiments and prepare and revise this manuscript.
 
 [Champion this preprint](https://cognitevo.aron-homberg.de/?claim=singer-c59) · [File a review](https://cognitevo.aron-homberg.de/?review=singer-c59)
 

@@ -28,7 +28,7 @@ def verify(case, record):
     # Read the target-25 row. Its length-24 prefixes obey the tighter
     # 25-shift bounds, even though each contains just 24 shifts.
     prefix = json.loads(SOURCE.read_text(encoding='utf-8').splitlines()[0])['paths24']
-    lean_leaves = (LEAN.parent / 'Leaves.lean').read_text(encoding='utf-8')
+    lean_leaves = (HERE.parent / 'historical' / 'Leaves.lean').read_text(encoding='utf-8')
     data = lean_leaves.split('def leaves : List (List Nat) :=')[1].lstrip()
     require(prefix == json.JSONDecoder().raw_decode(data)[0], 'prefix disagreement')
     require(len(set(map(tuple, prefix))) == len(prefix) == 3, 'prefix count')

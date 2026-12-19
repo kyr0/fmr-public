@@ -124,3 +124,48 @@ theorem occupied (B : List Nat) (nd : B.Nodup)
 #print axioms same_iff
 #print axioms affine_normalization
 end Lift59
+
+namespace Lift59
+open Trace59 Difference59
+set_option autoImplicit false
+
+/-- Each nonzero residue u gives a block uD with exactly one label in [0,1180). -/
+theorem representative {u : Nat} (hu : 0 < u) (hlt : u < 3541) :
+    ∃ b < 1180, (∀ x, x ∈ zeros.map (fun y => u*y%3541) ↔ x ∈ scaled b) ∧
+      ∀ d < 1180, (∀ x, x ∈ zeros.map (fun y => u*y%3541) ↔ x ∈ scaled d) → d = b := by
+  obtain ⟨i,_,rfl,_⟩ := generator_unique hu hlt
+  refine ⟨i % 1180, Nat.mod_lt _ (by decide), (same_iff i _).mpr (Nat.mod_mod _ _).symm, ?_⟩
+  intro d hd h
+  exact (Nat.mod_eq_of_lt hd).symm.trans ((same_iff i d).mp h).symm
+
+/-- A support is the normalized affine image of D by a unit if and only if
+    it is represented by a unique exponent in [0,1180). Scalars and offsets
+    may be arbitrary natural representatives of their residues. -/
+theorem normalized_iff (S : Nat → Prop) :
+    (∃ u t : Nat, (∃ v : Nat, u*v%3541 = 1) ∧
+      (zeros.map (fun y => (u*y+t)%3541)).sum % 3541 = 0 ∧
+      ∀ x, S x ↔ x ∈ zeros.map (fun y => (u*y+t)%3541)) ↔
+    (∃ b < 1180, (∀ x, S x ↔ x ∈ scaled b) ∧
+      ∀ d < 1180, (∀ x, S x ↔ x ∈ scaled d) → d = b) := by
+  constructor
+  · rintro ⟨u,t,⟨v,hv⟩,hs,h⟩
+    have hu : 0 < u%3541 := by
+      apply Nat.pos_of_ne_zero
+      intro hz
+      rw [Nat.mul_mod, hz, Nat.zero_mul, Nat.zero_mod] at hv
+      contradiction
+    have ht := (affine_normalization u t).mp hs
+    have he (y : Nat) : (u*y+t)%3541 = (u%3541)*y%3541 := by
+      rw [Nat.add_mod, ht, Nat.add_zero, Nat.mod_mod, Nat.mod_mul_mod]
+    simp only [he] at h
+    obtain ⟨b,hb,hb',uniq⟩ := representative hu (Nat.mod_lt _ (by decide))
+    exact ⟨b,hb,fun x => (h x).trans (hb' x),
+      fun d hd hd' => uniq d hd (fun x => (h x).symm.trans (hd' x))⟩
+  · rintro ⟨b,hb,h,_⟩
+    refine ⟨power b,0,⟨power (3540-b),?_⟩,(affine_normalization _ _).mpr rfl,h⟩
+    rw [← power_add, Nat.add_sub_of_le (by omega : b ≤ 3540)]
+    exact subgroup.2.2.1
+
+#print axioms representative
+#print axioms normalized_iff
+end Lift59

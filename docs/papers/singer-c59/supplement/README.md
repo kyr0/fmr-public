@@ -4,6 +4,10 @@ The maximum number of disjoint translates of the specified 20-element tile in th
 
 [SingerMaximum.lean](kernel/SingerMaximum.lean) is the end-to-end Lean statement. Its input is a trace test in a concrete cubic field. It proves the maximum in quotient coordinates and for the corresponding normalized projective blocks. No list of marks, generator's verdict or solver output is assumed. The class counts and the other studies below are independent of this proof.
 
+**Current axiom audit** · [axioms.json](axioms.json) records the dependencies of the current proof. Both `SingerMaximum.maximum` and `SingerMaximum.projective_maximum` use only `propext`, `Classical.choice` and `Quot.sound`. Reproduce the proof with `python3 run.py singer` from this directory. The [historical comparison](historical/README.md) has its own audit and is outside this proof’s import graph.
+
+Run `python3 audit.py` to reconcile the shipped log with the inventory. To check a fresh run, use `python3 run.py singer > fresh.log && python3 audit.py fresh.log`. Lean checks the theorems. The audit script compares the dependencies of 115 distinct printed declarations.
+
 ## Reading the proof
 
 | Paper | Source | Check |
@@ -11,12 +15,13 @@ The maximum number of disjoint translates of the specified 20-element tile in th
 | §§1–2. Motivation and witness | [Smaller orders](smaller/smaller_orders.md), [Singer.lean](lean/Singer.lean) | The smaller orders use separate Python replays. The 24 shifts occupy 480 distinct cells. |
 | §3. Singer construction | [Trace59.lean](kernel/Trace59.lean), [Difference59.lean](kernel/Difference59.lean), [Lift59.lean](kernel/Lift59.lean) | Field laws, projective classes, trace, difference property, powers of seven, normalization, quotient action, lift and disjointness. |
 | §4. Graph bounds | [Bounds](bounds/README.md) | Rigorously enclose the eigenvalues and linear program optima with integer arithmetic. |
-| §5. Gap arguments | [History](history/README.md) | Earlier conditional searches. The maximum uses none of the gap assumptions. |
+| §5. Gap arguments | [Gap covers](history/README.md) | Earlier conditional searches. The maximum uses none of the gap assumptions. |
 | §6. Common origin | [Rotation.lean](lean/Rotation.lean), [Transfer.lean](lean/Transfer.lean), [Rank.lean](kernel/Rank.lean) | The paper proves the general statement. Lean checks the instance used here, including ties. |
 | §7. Choice of 44 | [Multiplier study](multiplier/README.md) | Compare forbidden distances, window densities and target-25 prefixes for 590 representatives. |
 | §8. Exhaustion and classes | [Rows.lean](kernel/Rows.lean), [Coverage.lean](kernel/Coverage.lean), [enumerate.cpp](enumeration/enumerate.cpp) | A hypothetical packing survives every search step. A separate target-24 search counts the classes. |
 | §9. Kernel and local checks | [Join.lean](kernel/Join.lean), [Maximum.lean](kernel/Maximum.lean), [Literal.lean](kernel/Literal.lean), [SingerMaximum.lean](kernel/SingerMaximum.lean) | The compiler-independent proof closes every child and lifts the result. See the [last-step certificates](last/README.md) and [Z3 witness test](check_witness_z3.py) for separate checks. |
 | §10. Costs | [Benchmarks](benchmarks/README.md), [BBMC2](baseline/README.md) | Raw resource reports, methodology and comparator. |
+| §11. Multiplier comparisons | [Certificates and witness](smaller/smaller_orders.md), [independent traversal](smaller/independent.cpp) | Test all 338 classes at orders 17 and 41. The subgroup formula is proved in the text and tested on 77 parameter pairs. |
 
 ### How the field argument reaches the maximum
 
@@ -24,6 +29,8 @@ The maximum number of disjoint translates of the specified 20-element tile in th
 2. [Trace59.lean](kernel/Trace59.lean) works in the explicit basis 1, θ, θ² with θ³ = θ + 8. The term `E` is a triple of residues. The multiplication rule, field laws and projective representation are proved directly, without invoking an abstract field isomorphism. Theorems `tr_recurrence`, `zeros_iff` and `trace_zero_iff` connect the recurrence to the trace and conjugate sum.
 3. [Difference59.lean](kernel/Difference59.lean) proves that the directed differences permute the nonzero residues, establishes the powers-of-seven parametrization and proves the precise quotient membership test. [Lift59.lean](kernel/Lift59.lean) proves that the block represented by exponent b depends exactly on b modulo 1,180 and that disjointness is preserved both ways. Normalization concerns affine images of this fixed set.
 4. `bridge` then `literal` connect the filtered tile to equation (1). The previously verified core proves `IndependentStatement.maximum`. The two final results are `SingerMaximum.maximum` and `SingerMaximum.projective_maximum`. The latter uses one index per quotient coset. The lifted size theorem checks a 1,440-label union.
+
+5. The quantifiers in `projective` use lists of distinct labels below 1,180. [Lift59.lean](kernel/Lift59.lean) gives each nonzero scalar a unique such label at the level of sets of marks (`representative`). For an arbitrary predicate on marks, `normalized_iff` proves equivalence between a normalized affine unit image and a unique representative. This identifies supports, irrespective of how a list orders them.
 
 ### Why the certificate covers every branch
 
@@ -37,7 +44,7 @@ The rank is four times the projection plus that remainder. To understand the two
 
 ## Reproduction
 
-Run these commands from this directory. The first uses only the Python standard library. The second runs the full verification, including the first group. The optional third command runs the projection sensitivity experiment.
+Run these commands from this directory. The first uses only the Python standard library. The second runs the default checks, including the first group. The optional third command compares projections and runs the graph-search baseline.
 
 ```sh
 python3 run.py derive examples python last
@@ -63,14 +70,15 @@ lean --version
 | `examples` | None | Agreement of literal inputs and prefixes, worked examples |
 | `singer` | Lean | Complete 511-module kernel replay including the field and the final link |
 | `field` | Lean | Field, difference and lift only |
-| `smaller` | None | Smaller order witnesses and exclusions |
+| `smaller` | None | Smaller-order witnesses, exclusions and short multiplier audit |
+| `sweep` | C++20 | Optional full replay of both smaller-order traversals and every certified level in Python |
 | `bounds` | None | Certified Fourier and linear program intervals |
 | `structure` | None | Window counts, half-circle distances, short prefixes and scan record consistency |
 | `score` | Lean | Optional integer distance ranking in §7 for all 590 representatives |
 | `scan` | C++20 | Optional full rerun of the 590 capped target-25 searches |
 | `baseline` | C++20 | Optional comparator, including controls |
 | `lean` | Lean | Full kernel proof of the literal maximum |
-| `native` | Lean | Earlier compiler-dependent comparison proof |
+| `native` | Lean | [Historical comparison](historical/README.md) with compiler evaluation |
 | `conditional` | Lean | Earlier comparison proof with exhaustion assumed |
 | `enumerate` | C++20 | Both searches, orbit classification and retrospective multiplier screen |
 | `independent` | C++20 | Second enumeration, orbit expansion and a quotient search |
@@ -80,9 +88,9 @@ lean --version
 | `z3` | Z3 for Python | Literal witness and all minimum final-step index sets |
 | `comparisons` | C++20 | Optional capped runs for 21 multipliers |
 
-The default runs `singer` once. The historical comparison routes `native`, `conditional`, `comparisons`, the independent `score`, the lengthy `scan` and the capped `baseline` are optional. The commands `lean` and `field` are useful for timing the two parts individually. To check **only the complete theorem** run `python3 run.py singer`. No C++ compiler, Z3, network or external proof library is needed. Two workers are used by default. To limit parallelism use `C59_JOBS=1 python3 run.py singer`. The expanded sources and Makefile in the external archive offer the same 511-module proof without Python.
+The default runs `singer` once. Optional checks include the two historical Lean comparisons `native` and `conditional`, the projection experiments `comparisons`, `score`, `scan` and `sweep`, and the capped `baseline`. The commands `lean` and `field` are useful for timing the two parts individually. To check **only the complete theorem** run `python3 run.py singer`. No C++ compiler, Z3, network or external proof library is needed. Two workers are used by default. To limit parallelism use `C59_JOBS=1 python3 run.py singer`. The [expanded sources and Makefile](../expanded/README.md) offer the same 511-module proof without Python.
 
-Check that both final results report only `propext`, `Classical.choice` and `Quot.sound`. The optional historical compiler-based comparison is isolated in lean/ and is never imported into either result. An interrupted or failed run does not count as verification.
+Check the final axiom reports against [axioms.json](axioms.json) and require a successful exit. The `singer` check reads five shared foundation modules in [lean](lean/) and the proof sources and generators in [kernel](kernel/). The separate `examples` and `z3` checks also read three literal prefixes from [historical/Leaves.lean](historical/Leaves.lean).
 
 ## From the cubic to 20 residues
 
@@ -103,7 +111,7 @@ The powers of 7 visit all 3,540 units, with \(7^{1180}\equiv59\pmod{3541}\). Tak
 B=\{0,13,34,44,264,274\}+\{0,295,590,885\}.
 \]
 
-The lower bound uses kernel reduction. [Audit.lean](lean/Audit.lean) expands the target into a list of distinct residues in range whose translated lists have no cell in common. It checks definitional equality with `CyclicPacking.ExistsPacking`, both literal lists, the rotation with ties, the prefix conditions and the masked search implication. [FinalAudit.lean](lean/FinalAudit.lean) checks the unconditional conclusion against the same expanded proposition.
+The lower bound uses kernel reduction. [Literal.lean](kernel/Literal.lean) restates the problem directly in terms of distinct shifts and disjoint translated lists. Its theorem `same` identifies this proposition with `CyclicPacking.ExistsPacking` by definitional equality. Its theorem `maximum` applies `CyclicPacking.Kernel539.optimum` from [Maximum.lean](kernel/Maximum.lean).
 
 ### Ordering with ties
 
@@ -116,23 +124,6 @@ Put \(p(x)=11x\bmod295\) and \(r(x)=44x\bmod1180=4p(x)\). For a nonempty packing
 [Rotation.lean](lean/Rotation.lean) proves this bound through the wrap. [Transfer.lean](lean/Transfer.lean) subtracts the pivot shift and sorts tied projections by the translated shift. The projection values are unchanged by this last sort, and zero comes first. The resulting [window](lean/Window.lean) orders shifts by \((r(x),x)\) and imposes \(kr(x_i)\le1180i\). The converse recovers a packing. Requiring strict projection increase alone would discard five maximum classes.
 
 For example, the witness above has a maximizing pivot at index 4, shift 274. Its normalized list has projections \(0,15,79,125,185,231\), each four times. It is the first of the three target-25 prefixes of length 24. [Examples](data/examples.json) also give a target-24 solution that violates the target-25 bound only at index 23. [examples.py](examples.py) checks these identities against the Lean lists and the enumeration.
-
-### Earlier comparison proof and audit
-
-[Search.lean](lean/Search.lean) constructs compatibility masks in Lean. Bit \(y\) in row \(x\) means that \(y\) follows \(x\) and the two tiles are disjoint. The live mask intersects all chosen rows. Only the next choice must satisfy the current index bound. The child receives the live mask intersected with the selected row, so a later choice can use its larger budget.
-
-[Soundness.lean](lean/Soundness.lean) proves that a successful traversal processes every initially set bit. Fuel exhaustion with a nonempty mask fails, as does reaching a full path. [Controls.lean](lean/Controls.lean) checks both failure modes. [Bridge.lean](lean/Bridge.lean) uses the first 25 shifts of any larger packing. The key statements in namespace `CyclicPacking.WindowSearch` are
-
-```lean
-maximumIf : exhausted = true → ExistsPacking 24 ∧ ∀ k : Nat, ExistsPacking k → k ≤ 24
-finite    : exhausted = true
-no25      : ¬ ExistsPacking 25
-optimum   : ExistsPacking 24 ∧ ∀ k : Nat, ExistsPacking k → k ≤ 24
-```
-
-[Leaves.lean](lean/Leaves.lean) independently checks the three length-24 prefixes at target 25. Each is legal and blocks every residue, even with no final order or budget restriction. Its theorem `conditional` assumes that these three exhaust all such rooted prefixes. The full proof of `optimum` uses its own Boolean search and requires no prefix list.
-
-[replay.py](lean/replay.py) checks [source hashes](lean/sources.json), treats warnings as errors, and compares each named theorem's axiom set with [axioms.json](lean/axioms.json). The conditional run covers 54 theorems and 30 statement checks, allowing only `propext`, `Quot.sound` and `Classical.choice`. The optional native run covers 57 theorems and 34 checks. Exactly `finite`, `no25` and `optimum` additionally depend on `Lean.ofReduceBool`.
 
 ## Enumeration and classification
 

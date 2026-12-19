@@ -1,48 +1,48 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" role="img" aria-labelledby="ramsey-c4-2-title ramsey-c4-2-description" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
-<title id="ramsey-c4-2-title">2. One color at a time</title><desc id="ramsey-c4-2-description">The six points drawn twice. Left, the seven red links form the triangle A, B, F and the loop A, B, C, E, D. Right, the seven blue links form the triangle C, D, F and the loop A, C, D, B, E.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="321" viewBox="0 0 560 321" role="img" aria-labelledby="ramsey-c4-2-title ramsey-c4-2-description" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="ramsey-c4-2-title">The two sets of seven links</title><desc id="ramsey-c4-2-description">The same six points are drawn twice. The seven links in each view form a triangle and a pentagon sharing one edge.</desc>
 <g id="step-2">
-<text x="140" y="26" font-size="14" fill="#d1213f" text-anchor="middle" font-weight="700">Red links only</text>
-<line x1="140.00" y1="54.00" x2="214.48" y2="97.00" stroke="#d1213f" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="140.00" y1="54.00" x2="140.00" y2="226.00" stroke="#d1213f" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="140.00" y1="54.00" x2="65.52" y2="97.00" stroke="#d1213f" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="214.48" y1="97.00" x2="214.48" y2="183.00" stroke="#d1213f" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="214.48" y1="97.00" x2="65.52" y2="97.00" stroke="#d1213f" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="214.48" y1="183.00" x2="65.52" y2="183.00" stroke="#d1213f" stroke-width="2.8" stroke-linecap="round"/>
-<line x1="140.00" y1="226.00" x2="65.52" y2="183.00" stroke="#d1213f" stroke-width="2.8" stroke-linecap="round"/>
-<circle cx="140.00" cy="54.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="140" y="58.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">A</text>
-<circle cx="214.48" cy="97.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="214.478" y="101.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">B</text>
-<circle cx="214.48" cy="183.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="214.478" y="187.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">C</text>
-<circle cx="140.00" cy="226.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="140" y="230.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">D</text>
-<circle cx="65.52" cy="183.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="65.5218" y="187.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">E</text>
-<circle cx="65.52" cy="97.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="65.5218" y="101.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">F</text>
-<text x="140" y="256" font-size="12" fill="#13213a" text-anchor="middle" font-weight="400">triangle A, B, F, loop A, B, C, E, D</text>
-<text x="140" y="276" font-size="13" fill="#0b7a55" text-anchor="middle" font-weight="700">no loop of four</text>
-<text x="420" y="26" font-size="14" fill="#1f54d6" text-anchor="middle" font-weight="700">Blue links only</text>
-<line x1="420.00" y1="54.00" x2="494.48" y2="183.00" stroke="#1f54d6" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 5"/>
-<line x1="420.00" y1="54.00" x2="345.52" y2="183.00" stroke="#1f54d6" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 5"/>
-<line x1="494.48" y1="97.00" x2="420.00" y2="226.00" stroke="#1f54d6" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 5"/>
-<line x1="494.48" y1="97.00" x2="345.52" y2="183.00" stroke="#1f54d6" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 5"/>
-<line x1="494.48" y1="183.00" x2="420.00" y2="226.00" stroke="#1f54d6" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 5"/>
-<line x1="494.48" y1="183.00" x2="345.52" y2="97.00" stroke="#1f54d6" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 5"/>
-<line x1="420.00" y1="226.00" x2="345.52" y2="97.00" stroke="#1f54d6" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="7 5"/>
-<circle cx="420.00" cy="54.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="420" y="58.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">A</text>
-<circle cx="494.48" cy="97.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="494.478" y="101.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">B</text>
-<circle cx="494.48" cy="183.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="494.478" y="187.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">C</text>
-<circle cx="420.00" cy="226.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="420" y="230.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">D</text>
-<circle cx="345.52" cy="183.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="345.522" y="187.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">E</text>
-<circle cx="345.52" cy="97.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="345.522" y="101.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">F</text>
-<text x="420" y="256" font-size="12" fill="#13213a" text-anchor="middle" font-weight="400">triangle C, D, F, loop A, C, D, B, E</text>
-<text x="420" y="276" font-size="13" fill="#0b7a55" text-anchor="middle" font-weight="700">no loop of four</text>
-</g></svg>
+<text x="143" y="30" font-size="20" fill="#b52f3b" font-weight="700" text-anchor="middle">Red links</text>
+<text x="417" y="30" font-size="20" fill="#2454a2" font-weight="700" text-anchor="middle">Blue links</text>
+<line x1="280" y1="22" x2="280" y2="250" stroke="#b8cbd3" stroke-width="1.5" />
+<line x1="72" y1="109" x2="214" y2="109" stroke="#b52f3b" stroke-width="3" />
+<line x1="214" y1="109" x2="143" y2="54" stroke="#b52f3b" stroke-width="3" />
+<line x1="143" y1="54" x2="72" y2="109" stroke="#b52f3b" stroke-width="3" />
+<line x1="72" y1="109" x2="72" y2="171" stroke="#b52f3b" stroke-width="3" />
+<line x1="214" y1="109" x2="214" y2="171" stroke="#b52f3b" stroke-width="3" />
+<line x1="72" y1="171" x2="143" y2="221" stroke="#b52f3b" stroke-width="3" />
+<line x1="214" y1="171" x2="143" y2="221" stroke="#b52f3b" stroke-width="3" />
+<circle cx="72" cy="109" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="72" y="115" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">A</text>
+<circle cx="214" cy="109" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="214" y="115" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">B</text>
+<circle cx="143" cy="54" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="143" y="60" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">F</text>
+<circle cx="72" cy="171" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="72" y="177" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">D</text>
+<circle cx="214" cy="171" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="214" y="177" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">C</text>
+<circle cx="143" cy="221" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="143" y="227" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">E</text>
+<line x1="346" y1="109" x2="488" y2="109" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="488" y1="109" x2="417" y2="54" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="417" y1="54" x2="346" y2="109" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="346" y1="109" x2="346" y2="171" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="488" y1="109" x2="488" y2="171" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="346" y1="171" x2="417" y2="221" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="488" y1="171" x2="417" y2="221" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<circle cx="346" cy="109" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="346" y="115" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">C</text>
+<circle cx="488" cy="109" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="488" y="115" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">D</text>
+<circle cx="417" cy="54" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="417" y="60" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">F</text>
+<circle cx="346" cy="171" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="346" y="177" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">A</text>
+<circle cx="488" cy="171" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="488" y="177" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">B</text>
+<circle cx="417" cy="221" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="417" y="227" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">E</text>
+<rect x="24" y="263" width="512" height="42" rx="8" fill="#d9f3ea" />
+<text x="280.0" y="291" font-size="18" fill="#006e64" font-weight="700" text-anchor="middle">No four-point loop in either color</text>
+</g>
+</svg>

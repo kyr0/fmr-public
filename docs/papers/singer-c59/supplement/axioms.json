@@ -1,0 +1,486 @@
+{
+  "main": {
+    "SingerMaximum.maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SingerMaximum.projective_maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift59.representative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift59.normalized_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SingerMaximum.bridge": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "SingerMaximum.lifted_size": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "lean": "4.19.0",
+  "modules": 511,
+  "replay": "python3 run.py singer",
+  "source": "kernel/SingerMaximum.lean",
+  "representatives": "kernel/Lift59.lean",
+  "log": "benchmarks/r4/singer.log",
+  "other_printed_declarations": {
+    "CyclicPacking.Kernel539.exhausted": [
+      "propext"
+    ],
+    "CyclicPacking.Kernel539.no25": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CyclicPacking.Kernel539.optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CyclicPacking.Kernel539.rerank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CyclicPacking.Kernel539.row_mem": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CyclicPacking.Kernel539.upperIf": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "CyclicPacking.lower": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.difference_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.directed_differences": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.frobenius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.generator": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.generator_unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.normalization": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.orbit_partition": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.power_eq_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.quotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.scale_action": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Difference59.subgroup": [],
+    "Difference59.tile_literal": [
+      "propext"
+    ],
+    "IndependentStatement.maximum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift59.affine_normalization": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift59.disjoint_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift59.occupied": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift59.same_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Lift59.scaled_nodup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.S_eq_tr": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.S_recurrence": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.add_assoc": [
+      "propext"
+    ],
+    "Trace59.add_comm": [
+      "propext"
+    ],
+    "Trace59.add_inverse": [
+      "propext"
+    ],
+    "Trace59.add_zero": [
+      "propext"
+    ],
+    "Trace59.baseInverse": [
+      "propext"
+    ],
+    "Trace59.baseUnits": [
+      "propext"
+    ],
+    "Trace59.cancel_steps": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.code_bound": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.code_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.coeff_ne": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.coordinates": [
+      "propext"
+    ],
+    "Trace59.cubic": [
+      "propext"
+    ],
+    "Trace59.distrib": [
+      "propext"
+    ],
+    "Trace59.distrib_right": [
+      "propext"
+    ],
+    "Trace59.enumerate_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.enumerate_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.fAssoc": [
+      "propext"
+    ],
+    "Trace59.fCancel": [
+      "propext"
+    ],
+    "Trace59.fComm": [
+      "propext"
+    ],
+    "Trace59.field_inverse": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.field_trace": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.finite_onto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.fpow_fermat": [
+      "propext"
+    ],
+    "Trace59.frob_order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.frob_scale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.frob_second": [
+      "propext"
+    ],
+    "Trace59.frob_theta": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.frob_third": [
+      "propext"
+    ],
+    "Trace59.length_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.mem_select": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.mul_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.mul_assoc": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.mul_comm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.mul_one": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.mul_scale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.mul_step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.mul_theta": [
+      "propext"
+    ],
+    "Trace59.noRoot": [
+      "propext"
+    ],
+    "Trace59.non_scalar": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.one_ne_zero": [
+      "propext"
+    ],
+    "Trace59.period": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.pow_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.pow_mod": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.pow_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.pow_period": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.projective_inj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.projective_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.projective_period": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.projective_surj": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.raised_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.raised_comm": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.raised_mul": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.raised_scale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.raised_theta": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.root_recurrence": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.scalar_product_ne_zero": [
+      "propext"
+    ],
+    "Trace59.scalars_literal": [
+      "propext"
+    ],
+    "Trace59.scale_add": [
+      "propext"
+    ],
+    "Trace59.scale_ne_zero": [
+      "propext"
+    ],
+    "Trace59.scale_one": [
+      "propext"
+    ],
+    "Trace59.scale_scale": [
+      "propext"
+    ],
+    "Trace59.scale_zero": [
+      "propext"
+    ],
+    "Trace59.step_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.step_inj": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.step_scale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.sum_pow": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.tr_add": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.tr_eq": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.tr_frobenius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.tr_initial": [
+      "propext"
+    ],
+    "Trace59.tr_recurrence": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.tr_scale": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.tr_step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.trace_formula": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.trace_zero_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.triple_step": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.zeros_count": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.zeros_frobenius": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.zeros_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.zeros_invariant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Trace59.zeros_literal": [
+      "propext"
+    ],
+    "Trace59.zeros_mod": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}

@@ -59,6 +59,9 @@ test("all rendered paths are portable and resolve, including inline icons", () =
         "drops.dagstuhl.de",
         "www.combinatorics.org",
         "www.renyi.hu",
+        // References that the guides of the later revisions add.
+        "lean-lang.org",
+        "personal.math.ubc.ca",
         "creativecommons.org",
         "x.com",
         "www.linkedin.com",
@@ -216,9 +219,9 @@ test("each card names its subfield above the title and labels the result as the 
     const title = doc.querySelector("#paper-" + p.slug + " .card-title")!;
     const badge = title.previousElementSibling!;
     expect(badge.className).toBe("badge goal");
-    // The user asked for a short badge that names the subfield; the explanation keeps the question as its heading.
+    // The user asked for a short badge that names the subfield; the explanation keeps the question as its heading. The
+    // browser check makes sure that each badge keeps to one line on a phone.
     expect(badge.textContent).toBe(prospects.get(p.slug)!.subfield);
-    expect(badge.textContent!.length).toBeLessThanOrEqual(24);
     expect(doc.getElementById("explain-" + p.slug + "-title")?.textContent).toBe(
       prospects.get(p.slug)!.question,
     );
@@ -306,8 +309,9 @@ test("About states the degree that reviewers and champions need, the hero does n
   }
 });
 
-// The user asked for the possible real-world applications under the proven answer, one sentence each.
-test("each card lists possible real-world applications under its proven answer, one sentence each", () => {
+// The user asked for the possible real-world applications under the proven answer, one sentence each; the guides of
+// the later revisions, integrated as published, may add a second sentence on an application's assumptions.
+test("each card lists possible real-world applications under its proven answer, led by their field", () => {
   for (const p of catalog) {
     const answer = doc.querySelector("#paper-" + p.slug + " .card-description")!;
     const head = answer.nextElementSibling!;
@@ -317,15 +321,17 @@ test("each card lists possible real-world applications under its proven answer, 
     const lead = head.nextElementSibling!;
     expect(lead.matches("p.applications-lead")).toBe(true);
     expect(lead.textContent).toBe(textOf(prospects.get(p.slug)!.applicationsLead));
-    expect(lead.textContent).toMatch(/^[^.!?]+:$/);
+    // Revision 6 guides end the lead with a full stop instead of a colon.
+    expect(lead.textContent).toMatch(/^[^!?]+[:.]$/);
+    expect(lead.textContent!.slice(0, -1)).not.toMatch(/[.!?] [A-Z]/);
     const items = Array.from(
       lead.nextElementSibling!.querySelectorAll("li"),
       (li) => li.textContent,
     );
     const listed = prospects.get(p.slug)!.applications;
     expect(items).toEqual(listed.map((a) => `${a.field}: ${textOf(a.text)}`));
-    // One sentence: a single full stop, at the end.
-    for (const a of listed) expect(a.text.replace(/\d[.,]\d/g, "")).toMatch(/^[^.!?]+\.$/);
+    // The guides of the later revisions may add a sentence on an application's assumptions; each ends a sentence.
+    for (const a of listed) expect(a.text).toMatch(/\.$/);
   }
 });
 
@@ -346,26 +352,27 @@ test("each card explains its title's terms under a Context heading, between the 
 // The user asked to remove em dashes and similar typographic symbols from the site's own text. The sealed papers keep
 // theirs.
 test("the site's own text uses plain dashes, quotes and apostrophes", () => {
-  for (const file of ["docs/index.html", "docs/404.html", "docs/llms.txt", "docs/papers.json"])
+  // The user asked to integrate the guides of later revisions as published, so they keep their typography like the
+  // papers, and the build converts the text that the site takes from them.
+  for (const file of [
+    "docs/index.html",
+    "docs/404.html",
+    "docs/llms.txt",
+    "docs/papers.json",
+    "docs/problem-origins.json",
+  ])
     expect(readFileSync(file, "utf8")).not.toMatch(/[\u2013\u2014\u2018\u2019\u201c\u201d\u2026]/);
-  for (const p of catalog) {
-    const guide = readFileSync(`docs/papers/${p.slug}/prospect.md`, "utf8");
-    expect(guide).not.toMatch(/[\u2013\u2014\u2018\u2019\u201c\u201d\u2026]/);
-  }
 });
 
-test("each illustration names the FMR version that the paper's AI disclosure states", () => {
+// The AI disclosures of later revisions name no FMR version, so the guide's version of the original work decides.
+test("each illustration names the FMR version of the original work, as the guide states it", () => {
   for (const p of catalog) {
+    const guide = prospects.get(p.slug)!;
     const note = doc.querySelector("#paper-" + p.slug + " .card-media .version")!;
-    expect(note.textContent).toBe("FMR v" + p.revisions[0]!.fmrVersion);
-    const paper = readFileSync("docs/papers/" + p.slug + "/" + p.html, "utf8");
-    expect(paper).toContain(
-      "Formal Metaframework for Reasoning (FMR) v" + p.revisions[0]!.fmrVersion + " ",
-    );
-    // Where the current edition's disclosure names the FMR version of its revision, the history agrees. Revision 3
-    // names none; its version, v0.5.46, comes from the author.
-    const named = paper.match(/with v(\d+\.\d+\.\d+) for proof review/);
-    if (named) expect(p.revisions.at(-1)!.fmrVersion).toBe(named[1]!);
+    expect(note.textContent).toBe("FMR v" + guide.fmrVersionUsed);
+    expect(p.revisions[0]!.fmrVersion).toBe(guide.fmrVersionUsed);
+    // The catalog repeats the guide's release history.
+    expect(p.revisions).toEqual(guide.revisions);
   }
 });
 
@@ -408,7 +415,14 @@ test("each card lists its revisions in a collapsed timeline and names the curren
 
 test("source panels distinguish the two documented cases from the independent optimization result", () => {
   expect(doc.querySelectorAll(".source-dialog")).toHaveLength(3);
-  expect(Object.keys(origins.sources)).toHaveLength(13);
+  // Every source is cited, and every citation names a known source.
+  const cited = new Set(
+    origins.papers.flatMap((o) => [
+      ...o.references.map((r) => r.source),
+      ...(o.primaryProblemSource ? [o.primaryProblemSource] : []),
+    ]),
+  );
+  expect(new Set(Object.keys(origins.sources))).toEqual(cited);
   expect(JSON.parse(readFileSync("docs/problem-origins.json", "utf8"))).toEqual(origins);
   const items = JSON.parse(doc.querySelector('script[type="application/ld+json"]')!.textContent!)
     .mainEntity.itemListElement;
@@ -454,7 +468,7 @@ test("source panels distinguish the two documented cases from the independent op
       expect(hash("docs/" + file.path)).toBe(file.sha256);
     }
   }
-  expect(doc.querySelector("#sources-binary-probes")!.textContent).toContain("remains unconfirmed");
+  expect(doc.querySelector("#sources-binary-probes")!.textContent).toContain("calibration problem");
   expect(doc.querySelector("#sources-ramsey-c4")!.textContent).toContain("Problem 7.5");
   expect(doc.querySelector("#sources-ramsey-c4")!.textContent).toContain("Question 3");
   expect(doc.querySelector("#sources-singer-c59")!.textContent).toContain("Slide 32");
@@ -474,6 +488,17 @@ test("the hosted mirror has exactly the same bytes as GitHub Pages", () => {
   const files = list("docs");
   expect(list("dist")).toEqual(files);
   for (const file of files) expect(hash("docs/" + file)).toBe(hash("dist/" + file));
+});
+
+// The user saw **none of length 25** with its asterisks in an explanation: bold that wraps math stayed unread.
+test("the explanations render the guides' Markdown, also where bold wraps math", () => {
+  for (const p of catalog) {
+    const steps = doc.querySelectorAll("#explain-" + p.slug + " .explain-steps li");
+    expect(steps.length).toBe(prospects.get(p.slug)!.steps.length);
+    for (const step of steps) expect(step.textContent).not.toMatch(/\*\*|`|\]\(/);
+  }
+  const bold = Array.from(doc.querySelectorAll("#explain-singer-c59 strong"), (b) => b.textContent);
+  expect(bold).toContain("none of length 25");
 });
 
 test("each paper's explanation shows the steps and drawings of its prospect on the site's own panel", () => {

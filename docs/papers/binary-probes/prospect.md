@@ -8,10 +8,26 @@ type: preprint
 domain: information-theory
 field: "Information theory"
 subfield: "Search with errors"
-date: "2026-12-18"
-revision: 3
+date: "2026-12-19"
+revision: 7
 fmr_version_used: "0.5.38"
-prospect_fmr_version: "0.5.48"
+prospect_fmr_version: "0.5.62"
+revision_fmr_version: "0.5.60"
+editorial_fmr_version: "0.5.62"
+ai_tasks:
+  - research
+  - proofs
+  - experiments
+  - writing
+  - review
+  - editing
+proof_status:
+  - claim: "Theorems 1-3 and Table 2"
+    status: "Formally verified"
+  - claim: "Theorems 4-7 and the corollary in §9"
+    status: "Mathematically proved"
+  - claim: "Additional finite experiments in §11"
+    status: "Computationally supported"
 original_models:
   - "OpenAI GPT-6.3 Astra Pro"
 review_models:
@@ -20,51 +36,52 @@ cover: paper.png
 illustrations:
   - step: 1
     path: supplement/prospect/binary-probes-1.svg
-    sha256: "047b761f2661e07e2d56b39ccb56c4c160860c5daef971c644bac8ce9b6d84bc"
+    sha256: "c808e929a28ce688560668fbe8df539df90f6a67264bce6f262c9baeb67dd9ae"
   - step: 2
     path: supplement/prospect/binary-probes-2.svg
-    sha256: "c1d7f67031c008e35bfacbb9d2d03443860e13fe5b5cad10cb9bb15fbd666eea"
+    sha256: "045b9f4d789ba986d13185a5bee2a7a1a2297b4594097f87c0ba7db49c1577f7"
   - step: 3
     path: supplement/prospect/binary-probes-3.svg
-    sha256: "a618d23f1bcfcb68e3864e8f638038dbc91d23a46d266abbf6996da152c6b2bd"
+    sha256: "c46b6170010d0a1dbe53acc6023839f4210d3e1042b3a2e47f5734c7b59a30e2"
   - step: 4
     path: supplement/prospect/binary-probes-4.svg
-    sha256: "3a9e9909cca60a6c80bc80b3877c772cd08f52f6d6b150899814a645f6466e27"
+    sha256: "bb2f82f68118578f19209c7dd14acfe7e095d350dadb5378ea8a778e44f73b23"
   - step: 5
     path: supplement/prospect/binary-probes-5.svg
-    sha256: "9020210450116fbefdd271401922f3633f9454fa2fdf8160e0f892149adacd94"
+    sha256: "6d306fda68165701cb4bb98e5190ee354f31c0bfefda78713fc28f724320aee7"
   - step: 6
     path: supplement/prospect/binary-probes-6.svg
-    sha256: "903f783f8494b5793bc1f790467287fd6e1ba871a6b8fb2fe84a4afbed7645dd"
+    sha256: "650b615e9b2f4c803e9f8bd8e6043d30de978484bcff845434c1c5efea91c40e"
   - step: 7
     path: supplement/prospect/binary-probes-7.svg
-    sha256: "c1df59ecb04c7cc4c9bf361a30fdc023063b3acdfb0d89ea0ea95008059b9bdc"
+    sha256: "75142fd3fb1d0e8855a8f88fc7c29cb362d21ff1a56e14115e2204fec4b5b19e"
   - step: 8
     path: supplement/prospect/binary-probes-8.svg
-    sha256: "99263eccec05039490b09ea04e6e8f79762885e9812f73b068e320b434e79d9a"
-question: "How cheaply can we tell which way a wheel turned if the sensor may lie?"
-context: "Binary identification means telling two possible states apart with yes-or-no tests, here the two directions in which a wheel can turn. Every test has a price, and minimum cost means the cheapest plan in the worst case. Unknown polarity means that the sensor's yes and no may be swapped. The paper also allows a bounded number of wrong answers."
+    sha256: "e8407ec5eb72c8a19f083b5ce12b57d3f846e1e8266e277cbdb4707527ad5268"
+question: "How cheaply can we tell which way a wheel turned if the sensor may reverse its labels and get one reading wrong?"
+context: "Binary identification means telling two known possibilities apart with yes-or-no tests. Aron Homberg formulated this problem to explain how to tell backward motion from reversed sensor wiring. Comparing a reading of a known dot with one that depends on the wheel’s direction cancels any fixed swap of yes and no. If each test has a price and one reply may be wrong, what is the cheapest way to guarantee the right direction?"
 problem:
   heading: "The sensor problem"
-  origin: "Aron Homberg traces this question to a calibration problem in his research draft Disjoint Singer difference sets, section 7, Conditional result 6. The paper generalizes that example to two possible states and a choice of priced tests. The 20 dots of its wheel are the Singer tile C59 from his published preprint on the maximum packing of that tile."
+  origin: "The question grew out of a calibration problem. If a sensor reports the opposite of what you expect, did the wheel turn backward or is the sensor wired in reverse? The paper generalizes that setting to any two known binary response rules with priced tests, independent unknown polarities per group of tests, and a bounded number of faulty replies."
   stated_by: "Aron Homberg"
   date: "2026-12-16"
-  intro: "A motor turns a wheel with $20$ dots on $1{,}180$ positions, but we do not know in which direction. A sensor reads one position and answers yes for a dot or no for a blank. It may be wired the wrong way round for the whole run, and one answer may simply be wrong. Each test costs time. What is the cheapest way to be sure of the direction?"
-  statement: "What is the minimum worst-case cost of telling two known response rules apart when tests have prices, labels can be reversed and a bounded number of answers may be wrong?"
-answer: "A plan fixed in advance needs $12$ units of cost. Choosing each test after seeing the earlier answers needs only $10$ in the worst case. Both always find the direction, even when one answer is wrong."
-applications_lead: "Fault-tolerant testing, which tells two known situations apart at the lowest cost when all answers may be inverted and some may be wrong:"
+  intro: "Imagine a wheel with $1{,}180$ numbered positions and $20$ painted dots. Before each test, reset the wheel to its home position. Choose how many steps to turn and where to look. Every turn moves in the same unknown direction. The sensor reports a dot or a blank, but it may swap those labels throughout the run. At most one reply may also be wrong. Each test costs time. What is the cheapest way to be sure of the direction?"
+  original_statement: "What is the minimum worst-case cost of distinguishing two known binary response functions when probes have nonnegative integer prices, each block of probes shares an unknown fixed polarity, and an adversary may flip at most e individual replies?"
+  statement: "What is the smallest budget that always lets us tell two known yes-or-no rules apart if each test costs a whole number of units (possibly zero), each group of tests can independently swap its labels for the entire run, and up to $e$ individual replies across all groups may also be wrong?"
+answer: "In the wheel example, a fixed list chosen in advance needs $12$ units of cost. Choosing each test after seeing earlier replies cuts the worst-case cost to $10$ units. Both plans always identify the direction, even if one reply is wrong."
+applications_lead: "These examples require two known response rules, repeatable tests with known prices, fixed polarity and a bound on the total number of wrong replies."
 applications:
   - field: "Motion control"
-    text: "A test bench can prove which way a motor turns an encoder disc within $10$ units of test time, even if the sensor's signal is inverted and one reading glitches."
+    text: "With the wheel pattern, prices and exact resets used here, a motor test bench could identify the direction of rotation within $10$ time units, even with inverted wiring and one wrong reading."
   - field: "Digital communications"
-    text: "If a receiver may see every bit inverted and one bit may flip, the cheapest fixed way to tell two known messages apart sends a reference symbol and a distinguishing one, three times each."
+    text: "Suppose a receiver can repeatedly request individual bits of two possible messages at fixed prices. If the messages agree somewhere and differ elsewhere, a fixed plan can repeat a cheapest such pair $2e+1$ times to withstand a shared inversion and up to $e$ bit flips at minimum cost."
 license: CC-BY-4.0
 looking_for:
   - champion
   - reviews
 research_time: "4h 09m"
-time_basis: "Approximate share of 12 h 28 min of active work across three papers, divided equally. Individual paper times were not measured."
-history_basis: "The author supplied the release history, website routes and license. These notes describe revision 3 of the preprint."
+time_basis: "Estimate for the initial research only, excluding subsequent revisions. Approximate share of 12 h 28 min of active work across three papers, divided equally. Individual paper times were not measured."
+history_basis: "The author supplied the release history, website routes and license. These notes describe revision 7 of the preprint."
 revisions:
   - revision: 1
     date: "2026-12-17"
@@ -78,6 +95,22 @@ revisions:
     date: "2026-12-18"
     fmr_version: "0.5.46"
     note: "A direct search on the marked circle now confirms the adaptive budgets, and the paper compares its result with two related works and poses two open questions."
+  - revision: 4
+    date: "2026-12-19"
+    fmr_version: "0.5.57"
+    note: "Both earlier questions are resolved. The revision proves when switching sensors saves money and how many rounds fit a budget. Lean now checks adaptive testing in the original model."
+  - revision: 5
+    date: "2026-12-19"
+    fmr_version: "0.5.58"
+    note: "Clarified three proof steps and the wheel example, credited the reviewer and revised the reading guide. The mathematical results are unchanged."
+  - revision: 6
+    date: "2026-12-19"
+    fmr_version: "0.5.59"
+    note: "The abstract now states the original question. The guide clarifies the wheel diagrams, both adaptive branches, the equal-price case and the assumptions behind the applications. The mathematical results are unchanged."
+  - revision: 7
+    date: "2026-12-19"
+    fmr_version: "0.5.60"
+    note: "The abstract states the cost and batch results directly. The decision tree and plot now share the paper’s visual style. The guide distinguishes a faulty reply from a persistent reversal."
 links:
   explanation: "https://cognitevo.aron-homberg.de/?paper=binary-probes"
   sources: "https://cognitevo.aron-homberg.de/?sources=binary-probes"
@@ -88,10 +121,10 @@ links:
   question_in_paper: "https://cognitevo.aron-homberg.de/papers/binary-probes/paper.pdf#page=1"
   claim: "https://cognitevo.aron-homberg.de/?claim=binary-probes"
   review: "https://cognitevo.aron-homberg.de/?review=binary-probes"
-keywords: "binary probes probe pairs polarity adversarial errors adaptive adaptation nonadaptive decision theory coding cost signal sensor optimization noisy noise optimal testing algorithms Z3"
+keywords: "binary probes probe pairs polarity adversarial errors adaptive adaptation nonadaptive decision theory coding cost signal sensor optimization noisy noise optimal testing algorithms Z3 weighted Boolean evaluation XOR batch complexity"
 references:
   - id: Maharjan2022
-    role: "Further reading on equal-price tests"
+    role: "Fault-tolerant decision trees"
     title: "Complexity of Fault Tolerant Query Complexity"
     authors:
       - "Ramita Maharjan"
@@ -99,12 +132,12 @@ references:
     date: "2022-12-14"
     date_type: publication
     venue: "FSTTCS 2022, LIPIcs 250, 26:1-26:11"
-    locator: "Section 2, Lemma 2, pp. 26:2-26:3"
+    locator: "§2, Lemma 2 and Observation 3, pp. 26:2-26:3"
     url: "https://drops.dagstuhl.de/storage/00lipics/lipics-vol250-fsttcs2022/LIPIcs.FSTTCS.2022.26/LIPIcs.FSTTCS.2022.26.pdf#page=2"
     doi: "10.4230/LIPIcs.FSTTCS.2022.26"
-    description: "Lemma 2 repeats a test until one answer wins and then updates the remaining error budget. It counts queries at equal cost."
+    description: "Repeated voting gives an upper bound at equal prices. The lower-bound argument for AND also applies to exclusive or. Sections 5 and 10 develop the weighted case."
   - id: Kenyon1990
-    role: "Further reading on faulty tests"
+    role: "Boolean evaluation with adversarial errors"
     title: "On Evaluating Boolean Functions with Unreliable Tests"
     authors:
       - "Claire Kenyon"
@@ -124,7 +157,7 @@ references:
     date: "1950-04"
     date_type: "journal issue"
     venue: "Bell System Technical Journal 29(2), 147-160"
-    locator: "Separation of words in the presence of errors"
+    locator: "§5, pp. 154-156"
     url: "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x"
     doi: "10.1002/j.1538-7305.1950.tb00463.x"
     description: "Explains how much separation is needed to correct errors in a fixed list."
@@ -158,148 +191,187 @@ references:
     url: "https://doi.org/10.1109/TIT.2023.3279768"
     doi: "10.1109/TIT.2023.3279768"
     description: "Requires the same separation for different function values. Its encoder appends redundancy to a message; here the available probes determine the possible answer words."
-verification: "The paper proves the cheapest error-free pair and the minimum fixed-list cost, including systems with several groups of sensors that may reverse their labels independently. It gives the exact adaptive optimum when all readings share one reversal. Lean checks the pair and fixed-list results, the circular example and the adaptive cost in a model that counts votes for two unknown bits."
-scope: "The written proof explains why the original tests reduce to counting votes. The example script checks 48 runs across both plans and independently searches the available tests for the two minima. The price difference of two units belongs to this example."
+  - id: Pelc2002
+    role: "Search with lies"
+    title: "Searching games with errors - fifty years of coping with liars"
+    authors:
+      - "Andrzej Pelc"
+    date: "2002-01-06"
+    date_type: "journal issue"
+    venue: "Theoretical Computer Science 270(1-2), 71-109"
+    locator: "§2, p. 78 and §8.1, p. 99"
+    url: "https://doi.org/10.1016/S0304-3975(01)00303-6"
+    doi: "10.1016/S0304-3975(01)00303-6"
+    description: "Distinguishes question prices, feedback in batches and Boolean evaluation."
+  - id: Dumitriu2006
+    role: "Two batches"
+    title: "The Two-Batch Liar Game over an Arbitrary Channel"
+    authors:
+      - "Ioana Dumitriu"
+      - "Joel Spencer"
+    date: "2006-08-01"
+    date_type: "online publication"
+    venue: "SIAM Journal on Discrete Mathematics 19(4), 1056-1064"
+    locator: "Abstract and §1"
+    url: "https://doi.org/10.1137/040617510"
+    doi: "10.1137/040617510"
+    description: "Studies two rounds with freely chosen questions. In the wheel problem, the instrument limits the questions we can ask."
+verification: "Lean checks Theorems 1-3 directly in the raw probe model. These theorems cover the cheapest noiseless pair, the optimal fixed list with errors, and the optimal adaptive cost for one shared reversal. Lean also checks every formula in Table 2 for arbitrary error counts. Section 11 gives offline replay instructions."
+scope: "Theorems 4-7 and the batch-count corollary in §9 have written proofs outside the Lean formalization, backed by independent Python checks on finite instances with multiple sensors, limited batches, and functions of three or more bits. The wheel script checks 48 runs and verifies both minima."
 open_questions:
-  - "Can an adaptive experiment with two independent polarity blocks correct a positive number of substitutions more cheaply than the best experiment confined to either block?"
-  - "For which probe prices and error allowances can two batches of readings attain the optimal adaptive cost in one block?"
+  - "With two or more errors, is it enough to change polarity blocks only after a tie exhausts the error allowance?"
+  - "For parity of three or more independently priced bits, how many batches attain the minimum fully adaptive cost?"
 example_files:
   - examples/verify_binary_probes.py
 ---
 
 # Minimum-cost binary identification with unknown polarity
 
-*Aron Homberg · Preprint · Information theory · Revision 3 · 2026-12-18*
+*Aron Homberg · Preprint · Information theory · Revision 7 · 2026-12-19*
 
 [Read the paper](paper.pdf) · [Interactive edition](paper.html)
 
-**How cheaply can we tell which way a wheel turned if the sensor may lie?**
+**How cheaply can we tell which way a wheel turned if the sensor may reverse its labels and get one reading wrong?**
 
 ## Context
 
-Binary identification means telling two possible states apart with yes-or-no tests, here the two directions in which a wheel can turn. Every test has a price, and minimum cost means the cheapest plan in the worst case. Unknown polarity means that the sensor's yes and no may be swapped. The paper also allows a bounded number of wrong answers.
+Binary identification means telling two known possibilities apart with yes-or-no tests. Aron Homberg formulated this problem to explain how to tell backward motion from reversed sensor wiring. Comparing a reading of a known dot with one that depends on the wheel’s direction cancels any fixed swap of yes and no. If each test has a price and one reply may be wrong, what is the cheapest way to guarantee the right direction?
 
 ## The sensor problem
 
-A motor turns a wheel with $20$ dots on $1{,}180$ positions, but we do not know in which direction. A sensor reads one position and answers yes for a dot or no for a blank. It may be wired the wrong way round for the whole run, and one answer may simply be wrong. Each test costs time. What is the cheapest way to be sure of the direction?
+Imagine a wheel with $1{,}180$ numbered positions and $20$ painted dots. Before each test, reset the wheel to its home position. Choose how many steps to turn and where to look. Every turn moves in the same unknown direction. The sensor reports a dot or a blank, but it may swap those labels throughout the run. At most one reply may also be wrong. Each test costs time. What is the cheapest way to be sure of the direction?
 
 ## Result and scope
 
-A plan fixed in advance needs $12$ units of cost. Choosing each test after seeing the earlier answers needs only $10$ in the worst case. Both always find the direction, even when one answer is wrong.
+In the wheel example, a fixed list chosen in advance needs **$12$ units** of cost. Choosing each test after seeing earlier replies cuts the worst-case cost to **$10$ units**. Both plans always identify the direction, even if one reply is wrong.
 
 ## Explained step by step
 
-### 1. The wheel and the sensor
+### 1. Imagine the wheel at home
 
-A motor turns a wheel with $20$ dots spread over $1{,}180$ positions. It always turns the same way, but we do not know which: forward or backward. A sensor looks at one position and answers yes for a dot or no for a blank.
+Imagine a wheel with $20$ painted dots turning inside a fixed rim numbered from $0$ to $1{,}179$. At home, a dot sits at position $0$. The position just before it is $1{,}179$, labeled $-1$ in the close-up because it is one step back from $0$. That position and positions $1$, $2$ and $3$ are blank.
 
-The dots are not arbitrary. They are the Singer tile $C_{59}$: the classical Singer difference set of order $59$, condensed to $20$ marks on these $1{,}180$ positions. The pattern has no symmetry: no turn maps it onto itself, and its mirror image matches none of its turns.
+Reset the wheel to home before each test. The motor turns it by the requested number of steps in the same unknown direction every time. You can aim the sensor at any of the $1{,}180$ positions on the rim. For now, set aside faulty replies and focus on what passes under the sensor.
 
-Before each test the wheel returns home, with a dot at position $0$ and blanks at $1$ and $2$. A test turns the wheel by a chosen number of steps and reads one position. What is the cheapest set of tests that reveals the direction?
+![A wheel with 20 dots and 1,180 positions. The sensor points to the home dot at 0. Positions −1, 1, 2 and 3 are blank.](supplement/prospect/binary-probes-1.svg)
 
-![A wheel with 20 dots on 1,180 positions. A sensor points at the top, where the home dot at position 0 sits. A close-up shows a dot at 0 and blanks at 1, 2 and 3.](supplement/prospect/binary-probes-1.svg)
-
-**Figure 1.** The dots of the wheel. Home is position $0$ at the top.
+**Figure 1.** At home the sensor faces the dot at $0$. Position $-1$ wraps around to $1{,}179$.
 
 ### 2. Turn by one step
 
-Turn the wheel one step and read position $1$. If the wheel went forward, the dot from $0$ arrives at $1$ and the sensor sees a dot. If it went backward, the blank from $2$ arrives and the sensor sees a blank. So this reading depends on the direction.
+Move the sensor to position $1$ and turn the wheel by $1$ step. If the motor runs forward, the dot from position $0$ moves into position $1$, so the sensor sees a dot. If the motor runs backward, the dot moves to $-1$ and the blank from position $2$ moves into position $1$. Because the two directions give opposite physical results here, this is a **direction test**.
 
 ![Three rows of positions -1 to 3. At home the dot is at 0. After a forward step it is at 1, under the sensor. After a backward step it is at -1 and position 1 holds a blank.](supplement/prospect/binary-probes-2.svg)
 
-**Figure 2.** The sensor stays still while the wheel turns. Forward brings the dot to position $1$, backward brings a blank.
+**Figure 2.** The dark frame marks position $1$. A forward step brings in the dot from $0$, a backward step the blank from $2$.
 
-### 3. Read a known dot
+### 3. Read a known reference
 
-The sensor may be wired the wrong way round, saying yes for a blank and no for a dot. Then a yes at position $1$ could mean either direction. The fix: also read position $0$ without turning. It always holds the home dot, so this reference shows how the sensor answers.
+A correctly wired sensor says yes for a dot and no for a blank. Reversed wiring swaps these labels throughout the experiment. A single “yes” at position $1$ could therefore mean either direction. Reset the wheel and read position $0$ without turning it. This **reference test** tells you how the sensor labels the known dot.
 
-Compare the two answers. If they match, the wheel went forward. If they differ, it went backward. This holds whichever way the sensor is wired.
+Compare the two answers. If the reference and direction answers match, the wheel turned forward. If they differ, it turned backward. Swapping yes and no flips both answers together, so the match-or-differ rule still works.
 
 ![A table of four cases: sensor wired correctly or reversed, wheel forward or backward. The reference and direction answers match in both forward cases and differ in both backward cases.](supplement/prospect/binary-probes-3.svg)
 
-**Figure 3.** All four cases. Answers that match mean forward, answers that differ mean backward.
+**Figure 3.** Without a faulty reply, matching answers mean forward and different answers mean backward under either wiring.
 
 ### 4. Price each test
 
-Tests cost time. Here a test that turns the wheel $b$ steps and reads position $t$ costs $1 + b + t$ units. The reference turns no steps and reads position $0$, so it costs $1 + 0 + 0 = 1$. The direction test turns $1$ step and reads position $1$, so it costs $1 + 1 + 1 = 3$. One pair costs $4$, and a repeated test costs its full price again.
+Each test costs $1$ base unit plus the number of steps turned, $b$, and the position number read, $t$. Use the rim numbers from $0$ through $1{,}179$ for pricing. Every repeat costs the full $1 + b + t$ units. Reading the reference at home ($b = 0$, $t = 0$) costs $1 + 0 + 0 = 1$ unit. Running the direction test ($b = 1$, $t = 1$) costs $1 + 1 + 1 = 3$ units. One complete pair therefore costs $4$ units.
 
 ![Two price tags. The reference costs 1 + 0 + 0 = 1. The direction test costs 1 + 1 + 1 = 3. One pair costs 4.](supplement/prospect/binary-probes-4.svg)
 
-**Figure 4.** The prices in this example. A real device could have other costs.
+**Figure 4.** Prices for the cheapest reference and direction tests in the wheel example.
 
 ### 5. Allow one wrong answer
 
-Now one answer in the whole run may be wrong, for example because of a speck of dust. The wiring stays the same throughout. If we repeat the direction test and get yes, then no, one of the two is wrong. We cannot tell which yet. But the one error has happened, so every later answer is right.
+Now allow at most one wrong reply during the entire run, while the wiring stays fixed. Repeat the direction test from the same starting position. If you get yes followed by no, exactly one reply must be wrong. Reversed wiring alone would flip both replies and leave them equal. You cannot tell which was wrong, but you have used up the single allowed error. Every later reply will follow the fixed wiring.
 
-![Two identical direction tests answer yes and no. A note says that one of them is the single wrong answer and that every later answer is right.](supplement/prospect/binary-probes-5.svg)
+![Two identical direction tests answer yes and no. Exactly one reply is faulty. Later replies follow the same wiring, even if it is reversed.](supplement/prospect/binary-probes-5.svg)
 
-**Figure 5.** Two identical tests disagree. One is wrong, and no further error is possible.
+**Figure 5.** A disagreement uses up the one allowed error. Later readings still reflect the wiring.
 
-### 6. Vote with three pairs
+### 6. Vote with three fixed pairs
 
-A fixed plan lists all tests in advance. Take three pairs of a reference and a direction test. Each pair votes: forward if its answers match, backward if they differ. One wrong answer can spoil only one vote, so the majority is right. This costs $3 \times 4 = 12$ units, and the paper proves that no fixed plan is cheaper.
+A **fixed plan** lists every test before any replies arrive, so it cannot change course after a disagreement. Take three pairs of a reference test and a direction test, and let each pair vote forward (if its two replies match) or backward (if they differ). One wrong reply can spoil at most one vote. If only the second direction reply is wrong, pairs $1$ and $3$ still outvote pair $2$ by two votes to one. This costs $3 \times 4 = 12$ units, and Theorem 2 proves no fixed plan can do it for less.
 
 ![Three pairs vote forward, backward and forward. The second pair holds the wrong answer. Forward wins 2 to 1 for a total of 12 units.](supplement/prospect/binary-probes-6.svg)
 
-**Figure 6.** The second pair has a wrong answer and votes backward. The other two pairs still win for forward.
+**Figure 6.** Even when a wrong reply flips the second pair's vote, the remaining two pairs still deliver the right majority at cost $12$.
 
-### 7. Adapt: answers match
+### 7. Adapt when answers match
 
-We can do better by choosing each test after seeing the answers so far. Start with two direction tests for $6$ units. If both answers are the same, both are right: a single error would make them differ.
+An **adaptive plan** uses earlier replies to choose the next test. Start with two direction tests for $6$ units. If their replies match, both are reliable. A single glitch would make them disagree. Read the reference until two of its replies agree. This takes $2$ or $3$ more units, for a total of $8$ or $9$. If both direction replies and both reference replies say yes, the wheel turned forward.
 
-Then read the reference until two of its answers agree. That takes $2$ or $3$ more units, so $8$ or $9$ in total.
+![The left branch is highlighted. Matching direction replies cost 6 units, then reference readings cost 2 or 3 more. A split leads to a total of 10.](supplement/prospect/binary-probes-7.svg)
 
-![A flow chart. Two direction tests cost 6 units. On the highlighted branch their answers are equal, and reading the reference until two answers agree costs 2 or 3 more, for 8 or 9 in total.](supplement/prospect/binary-probes-7.svg)
+**Figure 7.** Matching direction replies lead to $8$ or $9$ units on the left. A split on the right leaves one direction test and one reference, costing $6 + 3 + 1 = 10$ in total.
 
-**Figure 7.** The branch for equal answers. It works the same way when the wheel turned backward.
+### 8. Adapt when answers differ
 
-### 8. Adapt: answers differ
+If the first two direction replies differ, step 5 tells you the single allowed error has already happened. Every reading from this point on is reliable. Take one more direction test ($3$ units) and one reference test ($1$ unit). Including the first two tests, the cost is $6 + 3 + 1 = 10$ units. For instance, if the direction replies are no, yes, yes and the reference says no, the last two reliable readings differ, proving the wheel turned backward.
 
-If the first two direction answers differ, the one error has happened, so all later answers are right. One more direction test and one reference settle it: $6 + 3 + 1 = 10$ units. Say the direction answers are no, yes, yes and the reference says no. The last two differ, so the wheel went backward.
+The worst case costs $10$ units. That saves $2$ units over the best fixed plan. Theorem 3 proves that no adaptive strategy can guarantee less.
 
-The worst case costs $10$ units, $2$ less than the best fixed plan. The paper proves that no strategy can always do it for less.
+![The right branch is highlighted. A split costs 6 units followed by 3 for a direction reading and 1 for a reference. Matching answers would cost 8 or 9 in total.](supplement/prospect/binary-probes-8.svg)
 
-![The same flow chart with the other branch highlighted. After two different answers, one more direction test and one reference cost 4 more units, for 10 in total.](supplement/prospect/binary-probes-8.svg)
-
-**Figure 8.** The most expensive branch of the adaptive plan costs $10$ units.
+**Figure 8.** The right branch costs $10$ units. On the left, adding $2$ or $3$ reference readings to the initial $6$ units gives $8$ or $9$.
 
 ## Why the conclusion holds
 
-A fixed plan needs three readings of each kind. With only two of one kind, a split vote leaves either answer possible. In the adaptive plan a split vote also reveals that the only possible error is over. To see why 10 is necessary, imagine the first two direction readings disagree. A third is unavoidable and we also need at least one reference. Even the cheapest choices cost 3 × 3 + 1. The proof explains why other positions cannot bypass these two kinds of tests.
+Why can we ignore the other positions? A test either gives the same physical result in both directions or gives opposite results. We know the dot pattern, so we can reverse a test’s labels ourselves when needed to make it equivalent to the reference or direction test. No test costs less than $1$. A test costing less than $3$ either leaves the wheel still or turns it one step and reads position $0$. In the latter case both possible starting cells, $-1$ and $1$, are blank. The two tests we chose are therefore the cheapest of their kinds.
+
+A fixed plan needs three readings of each kind. With only two, a split leaves either value possible even if all readings of the other kind are correct. Fewer readings give even less information. An adaptive plan can use a split to avoid repeating the reference. But an adversary can flip the first direction reply and answer honestly thereafter. The first two direction replies then disagree, forcing a third. At least one reference is still needed to interpret the labels. This costs at least $3 \times 3 + 1 = 10$ units. Theorems 2 and 3 prove the corresponding bounds for any error allowance in the shared-polarity model.
 
 **Check the example** · Run [`python3 examples/verify_binary_probes.py`](examples/verify_binary_probes.py) from the paper folder. The script uses only the Python standard library.
 
+## Beyond one sensor and full adaptation
+
+### When two sensors cost less than one
+
+Suppose two independent sensors each have their own unknown label polarity, and at most one reading across both sensors can be wrong. Sensor A charges $8$ for a direction reading and $1$ for a reference ($25$ units alone). Sensor B charges $7$ and $3$ ($24$ units alone). Start with two direction readings from B ($14$ units). If they match, spend at most $9$ more on B's reference ($23$ total). If they differ, the one error is spent. Then abandon B and buy one clean pair from A for $9$ units ($23$ total). Even though neither sensor can calibrate the other, Theorem 4 proves that **$23$ units** is the exact optimum.
+
+### How many rounds of feedback are needed?
+
+Suppose a controller must send tests in **batches** and wait for all replies in a batch before adapting. With two allowed errors, the wheel example costs **$20$ units** in one fixed batch, **$17$** in two batches, and reaches the full adaptive optimum of **$16$** in three batches. Theorem 6 gives the exact batch count for two positive test prices in one block. Divide the higher price $U$ by the lower price $V$ to get the ratio $\alpha = U/V$. For an error allowance $e \ge 1$, the §9 corollary gives exactly two batches at equal prices and $e + 1$ at $\alpha = 2$. At every other fixed ratio the count grows logarithmically with $e$.
+
 ## Where this could help
 
-Fault-tolerant testing, which tells two known situations apart at the lowest cost when all answers may be inverted and some may be wrong:
+These examples require two known response rules, repeatable tests with known prices, fixed polarity and a bound on the total number of wrong replies.
 
-- **Motion control:** A test bench can prove which way a motor turns an encoder disc within $10$ units of test time, even if the sensor's signal is inverted and one reading glitches.
-- **Digital communications:** If a receiver may see every bit inverted and one bit may flip, the cheapest fixed way to tell two known messages apart sends a reference symbol and a distinguishing one, three times each.
+- **Motion control** · With the wheel pattern, prices and exact resets used here, a motor test bench could identify the direction of rotation within $10$ time units, even with inverted wiring and one wrong reading.
+- **Digital communications** · Suppose a receiver can repeatedly request individual bits of two possible messages at fixed prices. If the messages agree somewhere and differ elsewhere, a fixed plan can repeat a cheapest such pair $2e+1$ times to withstand a shared inversion and up to $e$ bit flips at minimum cost.
 
 ### Setting a budget for a motor test
 
-Imagine a test bench checking whether a motor wired into a new machine turns a marked disk in the intended direction. The optical sensor might report a mark as zero or as one. Each movement costs more time than reading a stationary mark.
+Imagine a test bench checking whether a newly wired motor turns a marked encoder disc in the intended direction. The optical sensor might report a mark as $0$ or $1$, and stepping the motor takes more time than reading a stationary mark.
 
-If the bench can reset the disk and choose its next test from the readings, it can reserve 10 time units for the example. A controller that must upload the entire test sequence in advance needs 12.
+If the controller can reset the disc and choose its next test from earlier replies, it needs to budget $10$ time units for this example. A controller that must upload the entire test schedule up front needs $12$. Those guarantees assume fixed wiring polarity during the run, exact resets, and at most one bad reading. Backlash that changes the tested position, polarity drift or a burst of errors can invalidate the guarantee.
 
-Those numbers depend on the prices and the guarantee of at most one bad reading. Play in the mechanism, a changing sensor convention or repeated faults would require a new model.
+### Checking a repeated message
 
-## What the proof covers
+Suppose a receiver must distinguish two known messages and can ask the sender to repeat selected bits. A bit shared by the messages serves as the reference. A bit on which they differ plays the role of the direction test. The receiver knows each bit’s expected value in the first message, so it can compare the replies after accounting for those values. A fixed inversion affects both replies together. If the sender transmits each bit only once, the repetition strategy may be unavailable.
 
-The paper proves the cheapest error-free pair and the minimum fixed-list cost, including systems with several groups of sensors that may reverse their labels independently. It gives the exact adaptive optimum when all readings share one reversal. Lean checks the pair and fixed-list results, the circular example and the adaptive cost in a model that counts votes for two unknown bits.
+## Verification and reproducibility
 
-The written proof explains why the original tests reduce to counting votes. The example script checks 48 runs across both plans and independently searches the available tests for the two minima. The price difference of two units belongs to this example.
+Lean checks Theorems 1-3 directly in the raw probe model. These theorems cover the cheapest noiseless pair, the optimal fixed list with errors, and the optimal adaptive cost for one shared reversal. Lean also checks every formula in Table 2 for arbitrary error counts. Section 11 gives offline replay instructions.
+
+## Scope and limitations
+
+Theorems 4-7 and the batch-count corollary in §9 have written proofs outside the Lean formalization, backed by independent Python checks on finite instances with multiple sensors, limited batches, and functions of three or more bits. The wheel script checks 48 runs and verifies both minima.
 
 ## Open questions
 
-1. With errors allowed, can combining two groups with independent label reversals cost less than the best adaptive plan using just one group?
-2. When all tests share one reversal, which prices and error limits let two rounds of tests match a plan that can adapt after every reply?
+1. With two or more errors, is it enough to change polarity blocks only after a tie exhausts the error allowance?
+2. For parity of three or more independently priced bits, how many batches attain the minimum fully adaptive cost?
 
 ## Problem origins
 
-What is the minimum worst-case cost of telling two known response rules apart when tests have prices, labels can be reversed and a bounded number of answers may be wrong?
+**Original formulation:** *"What is the minimum worst-case cost of distinguishing two known binary response functions when probes have nonnegative integer prices, each block of probes shares an unknown fixed polarity, and an adversary may flip at most $e$ individual replies?"*
 
-Aron Homberg traces this question to a calibration problem in his research draft Disjoint Singer difference sets, section 7, Conditional result 6. The paper generalizes that example to two possible states and a choice of priced tests. The 20 dots of its wheel are the Singer tile $C_{59}$ from his published preprint on [the maximum packing of that tile](https://cognitevo.aron-homberg.de/?paper=singer-c59).
+**What this means:** What is the smallest budget that always lets us tell two known yes-or-no rules apart if each test costs a whole number of units (possibly zero), each group of tests can independently swap its labels for the entire run, and up to $e$ individual replies across all groups may also be wrong?
+
+The question grew out of a calibration problem. If a sensor reports the opposite of what you expect, did the wheel turn backward or is the sensor wired in reverse? The paper generalizes that setting to any two known binary response rules with priced tests, independent unknown polarities per group of tests, and a bounded number of faulty replies.
 
 Aron Homberg · 2026-12-16
 
@@ -307,16 +379,16 @@ Aron Homberg · 2026-12-16
 
 ### Sources
 
-**Further reading on equal-price tests** · [Complexity of Fault Tolerant Query Complexity](https://drops.dagstuhl.de/storage/00lipics/lipics-vol250-fsttcs2022/LIPIcs.FSTTCS.2022.26/LIPIcs.FSTTCS.2022.26.pdf#page=2)  
-Ramita Maharjan, Thomas Watson · FSTTCS 2022, LIPIcs 250, 26:1-26:11 · 2022-12-14 · Section 2, Lemma 2, pp. 26:2-26:3 · DOI 10.4230/LIPIcs.FSTTCS.2022.26  
-Lemma 2 repeats a test until one answer wins and then updates the remaining error budget. It counts queries at equal cost.
+**Fault-tolerant decision trees** · [Complexity of Fault Tolerant Query Complexity](https://drops.dagstuhl.de/storage/00lipics/lipics-vol250-fsttcs2022/LIPIcs.FSTTCS.2022.26/LIPIcs.FSTTCS.2022.26.pdf#page=2)  
+Ramita Maharjan, Thomas Watson · FSTTCS 2022, LIPIcs 250, 26:1-26:11 · 2022-12-14 · §2, Lemma 2 and Observation 3, pp. 26:2-26:3 · DOI 10.4230/LIPIcs.FSTTCS.2022.26  
+Repeated voting gives an upper bound at equal prices. The lower-bound argument for AND also applies to exclusive or. Sections 5 and 10 develop the weighted case.
 
-**Further reading on faulty tests** · [On Evaluating Boolean Functions with Unreliable Tests](https://doi.org/10.1142/S0129054190000023)  
+**Boolean evaluation with adversarial errors** · [On Evaluating Boolean Functions with Unreliable Tests](https://doi.org/10.1142/S0129054190000023)  
 Claire Kenyon, Andrew Chi-Chih Yao · International Journal of Foundations of Computer Science 1(1), 1-10 · 1990-03 · Bounded total number of faulty tests · DOI 10.1142/S0129054190000023  
 Allows a bounded total number of wrong test answers.
 
 **Distance criterion** · [Error Detecting and Error Correcting Codes](https://doi.org/10.1002/j.1538-7305.1950.tb00463.x)  
-Richard W. Hamming · Bell System Technical Journal 29(2), 147-160 · 1950-04 · Separation of words in the presence of errors · DOI 10.1002/j.1538-7305.1950.tb00463.x  
+Richard W. Hamming · Bell System Technical Journal 29(2), 147-160 · 1950-04 · §5, pp. 154-156 · DOI 10.1002/j.1538-7305.1950.tb00463.x  
 Explains how much separation is needed to correct errors in a fixed list.
 
 **Related search game** · [The Entropy of Lies: Playing Twenty Questions with a Liar](https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITCS.2021.1)  
@@ -327,6 +399,14 @@ Also permits a bounded number of lies, but minimizes the expected number of ques
 Andreas Lenz, Rawad Bitar, Antonia Wachter-Zeh, Eitan Yaakobi · IEEE Transactions on Information Theory 69(9), 5604-5618 · 2023-09 · Definition 1 · DOI 10.1109/TIT.2023.3279768  
 Requires the same separation for different function values. Its encoder appends redundancy to a message; here the available probes determine the possible answer words.
 
+**Search with lies** · [Searching games with errors - fifty years of coping with liars](https://doi.org/10.1016/S0304-3975(01)00303-6)  
+Andrzej Pelc · Theoretical Computer Science 270(1-2), 71-109 · 2002-01-06 · §2, p. 78 and §8.1, p. 99 · DOI 10.1016/S0304-3975(01)00303-6  
+Distinguishes question prices, feedback in batches and Boolean evaluation.
+
+**Two batches** · [The Two-Batch Liar Game over an Arbitrary Channel](https://doi.org/10.1137/040617510)  
+Ioana Dumitriu, Joel Spencer · SIAM Journal on Discrete Mathematics 19(4), 1056-1064 · 2006-08-01 · Abstract and §1 · DOI 10.1137/040617510  
+Studies two rounds with freely chosen questions. In the wheel problem, the instrument limits the questions we can ask.
+
 ## Revision history
 
 - **Revision 1** · 2026-12-17 · FMR v0.5.38 · Initial preprint release.
@@ -335,9 +415,16 @@ Requires the same separation for different function values. Its encoder appends 
 
 - **Revision 3** · 2026-12-18 · FMR v0.5.46 · A direct search on the marked circle now confirms the adaptive budgets, and the paper compares its result with two related works and poses two open questions.
 
-**Research time** · 4h 09m. Approximate share of 12 h 28 min of active work across three papers, divided equally. Individual paper times were not measured.
+- **Revision 4** · 2026-12-19 · FMR v0.5.57 · Both earlier questions are resolved. The revision proves when switching sensors saves money and how many rounds fit a budget. Lean now checks adaptive testing in the original model.
 
-**AI disclosure** · The author used OpenAI GPT-6.3 Astra Pro with the Formal Metaframework for Reasoning (FMR) v0.5.38 for the original work and OpenAI Codex (GPT-6) for proof review and revision.
+- **Revision 5** · 2026-12-19 · FMR v0.5.58 · Clarified three proof steps and the wheel example, credited the reviewer and revised the reading guide. The mathematical results are unchanged.
+
+- **Revision 6** · 2026-12-19 · FMR v0.5.59 · The abstract now states the original question. The guide clarifies the wheel diagrams, both adaptive branches, the equal-price case and the assumptions behind the applications. The mathematical results are unchanged.
+- **Revision 7** · 2026-12-19 · FMR v0.5.60 · The abstract states the cost and batch results directly. The decision tree and plot now share the paper’s visual style. The guide distinguishes a faulty reply from a persistent reversal.
+
+**Initial research time** · 4h 09m. Approximate share of 12 h 28 min of active work across three papers, divided equally. Individual paper times were not measured.
+
+**AI disclosure** · The author used multiple frontier AI models through his Formal Metaframework for Reasoning (FMR) to conduct automated mathematical research, develop, review and verify proofs, perform computational experiments and prepare and revise this manuscript.
 
 [Champion this preprint](https://cognitevo.aron-homberg.de/?claim=binary-probes) · [File a review](https://cognitevo.aron-homberg.de/?review=binary-probes)
 

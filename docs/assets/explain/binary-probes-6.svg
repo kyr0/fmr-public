@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" role="img" aria-labelledby="binary-probes-6-title binary-probes-6-description" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
-<title id="binary-probes-6-title">6. Vote with three pairs</title><desc id="binary-probes-6-description">Three pairs vote forward, backward and forward. The second pair holds the wrong answer. Forward wins 2 to 1 for a total of 12 units.</desc>
+<title id="binary-probes-6-title">A majority vote from three pairs</title><desc id="binary-probes-6-description">Three pairs vote forward, backward and forward. The second pair holds the wrong answer. Forward wins 2 to 1 for a total of 12 units.</desc>
 <g id="step-6">
-<rect x="24" y="24" width="160" height="184" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8"/>
+<rect x="24" y="24" width="160" height="184" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8" />
 <text x="104" y="50" font-size="14" fill="#13213a" text-anchor="middle" font-weight="700">Pair 1</text>
 <text x="104" y="80" font-size="13" fill="#13213a" text-anchor="middle" font-weight="400">reference: yes</text>
 <text x="104" y="102" font-size="13" fill="#13213a" text-anchor="middle" font-weight="400">direction: yes</text>
 <text x="104" y="140" font-size="14" fill="#0f766e" text-anchor="middle" font-weight="700">votes forward</text>
 <text x="104" y="186" font-size="12" fill="#4a5a74" text-anchor="middle" font-weight="400">4 units</text>
-<rect x="200" y="24" width="160" height="184" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8"/>
+<rect x="200" y="24" width="160" height="184" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8" />
 <text x="280" y="50" font-size="14" fill="#13213a" text-anchor="middle" font-weight="700">Pair 2</text>
 <text x="280" y="80" font-size="13" fill="#13213a" text-anchor="middle" font-weight="400">reference: yes</text>
 <text x="280" y="102" font-size="13" fill="#c8102e" text-anchor="middle" font-weight="700">direction: no</text>
 <text x="280" y="140" font-size="14" fill="#c2410c" text-anchor="middle" font-weight="700">votes backward</text>
 <text x="280" y="186" font-size="12" fill="#4a5a74" text-anchor="middle" font-weight="400">4 units</text>
 <text x="280" y="162" font-size="12" fill="#c8102e" text-anchor="middle" font-weight="400">(wrong answer)</text>
-<rect x="376" y="24" width="160" height="184" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8"/>
+<rect x="376" y="24" width="160" height="184" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8" />
 <text x="456" y="50" font-size="14" fill="#13213a" text-anchor="middle" font-weight="700">Pair 3</text>
 <text x="456" y="80" font-size="13" fill="#13213a" text-anchor="middle" font-weight="400">reference: yes</text>
 <text x="456" y="102" font-size="13" fill="#13213a" text-anchor="middle" font-weight="400">direction: yes</text>

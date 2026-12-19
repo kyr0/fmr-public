@@ -2,17 +2,17 @@
   "questions": [
     {
       "id": "Q1",
-      "question": "Can an adaptive experiment with two independent polarity blocks correct a positive number of substitutions more cheaply than the best experiment confined to either block?",
-      "basis": "Theorem 2 permits any number of blocks. The two lower bounds in Theorem 3 concern repeated readings in a single block.",
-      "significance": "A strict saving would show that selecting a block before the first reply can waste part of the budget.",
-      "test": "Try one allowed error and two blocks with class prices 4 and 1 in the first, 3 and 2 in the second. Equation (8) gives budgets of 13 and 12. Search for a tree costing at most 11 over both states and all four polarity assignments. Failure would settle only this instance."
+      "question": "With two or more errors, is it enough to change polarity blocks only after a tie exhausts the error allowance?",
+      "basis": "In a chosen block, read its expensive bit until a value wins e + 1 votes or the first 2e replies tie. On a win with i minority votes, take 2(e − i) + 1 cheap readings. On a tie, buy a cheapest pair anywhere.",
+      "significance": "For each block compare the worst costs at i = 0, at i = e − 1 and on a tie. The cost on a win is affine in i. Minimizing this upper bound over blocks gives (11) at e = 1. An earlier switch could improve the guarantee for larger e.",
+      "test": "For two errors the two menus in §6 give 37 and 19 by both this rule and direct search. Test three blocks with different pair prices and three errors. Compare all allowed trees against the rule."
     },
     {
       "id": "Q2",
-      "question": "For which probe prices and error allowances can two batches of readings attain the optimal adaptive cost in one block?",
-      "basis": "A batch fixes all its probes before any of its replies arrive. Only the second batch may depend on the first batch’s replies. Theorem 3 allows a new choice after every reply.",
-      "significance": "Equality would let an instrument attain the same worst-case cost with just one opportunity to change its schedule.",
-      "test": "Start with two allowed errors in the cyclic example. For each first batch costing at most 16, check whether every feasible reply sequence admits a fixed second batch within the remaining budget that separates the two states."
+      "question": "For parity of three or more independently priced bits, how many batches attain the minimum fully adaptive cost?",
+      "basis": "Parity is the sum of the bits modulo two. Theorem 7 gives the minimum cost with unrestricted feedback. Theorem 6 gives the batch threshold for two bits.",
+      "significance": "A third bit can retain a separate unresolved vote. Knowing the exact number of batches would determine whether the same price is attainable on a device with limited feedback.",
+      "test": "For prices 4, 2 and 1 and two errors, the minimum costs in one through four batches are 35, 27, 24 and 23 by direct search. Equation (16) gives 23. Can one derive the threshold without enumerating every possible batch?"
     }
   ]
 }

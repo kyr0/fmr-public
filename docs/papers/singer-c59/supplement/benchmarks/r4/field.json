@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python3",
+    "run.py",
+    "field"
+  ],
+  "os": "Linux",
+  "machine": "x86_64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "python": "3.12.16",
+  "affinity": [
+    8
+  ],
+  "jobs": "1",
+  "elapsed_s": 17.1877,
+  "user_s": 16.6827,
+  "system_s": 0.2984,
+  "max_individual_kib": 515820,
+  "sampled_group_bytes": 551174144,
+  "samples": 170,
+  "interval_s": 0.1
+}

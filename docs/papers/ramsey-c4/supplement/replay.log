@@ -1,0 +1,35 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+checked Cover.lean
+checked Orbit.lean
+checked Sidon.lean
+checked Cyclic.lean
+checked Singer.lean
+checked Blocks.lean
+checked Paths.lean
+checked Bounds.lean
+'Cyclic.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singer.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Singer.fixed_ratio' depends on axioms: [propext, Quot.sound]
+'Singer.unbounded_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.tight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Blocks.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.nonbacktracking' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Paths.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bounds.available' depends on axioms: [propext, Classical.choice, Quot.sound]
+C4   14 of 16 colorings admissible   all-red insertion fails
+Z3 5.5.0   multiplier collision unsat   36 exponent pairs
+Z3   boundary pair (9,0) sat   x=1
+q=125   N=15751   r=8   multipliers=[15747, 15727, 15627, 15127, 12627, 127, 631, 3151]
+8 disjoint images   126 marks per image   15750 differences each
+992250 undirected edges per color by the sum rule
+Complement degrees {14742: 14743, 14743: 1008}   star threshold 14744   target order 15752
+Order 8   8 x 324 edges, 36 matching edges, all 2628 pairs checked
+60217 graph/degree-cap pairs checked on 6 vertices
+58024 nonempty noncomplete two-color cases checked on 5 vertices, 840 with all required paths
+elapsed seconds 7.854805478000003
+peak KiB 507748

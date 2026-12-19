@@ -1,0 +1,152 @@
+
+[singer]
+nodes 35967460 [1, 28, 624, 9326, 82077, 472274, 1431225, 2520444, 3129773, 3091135, 3658424, 3983940, 4653225, 4752161, 3873480, 2427851, 1340209, 439074, 87850, 12562, 1488, 254, 32, 3, 0]
+joins 4432 leaves 49096 mass 35963028 unique 49096
+batches 480 range 74922 74923
+Generated and checked the inventory of 507 Lean source files.
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+20/480 terminal batches checked
+40/480 terminal batches checked
+60/480 terminal batches checked
+80/480 terminal batches checked
+100/480 terminal batches checked
+120/480 terminal batches checked
+140/480 terminal batches checked
+160/480 terminal batches checked
+180/480 terminal batches checked
+200/480 terminal batches checked
+220/480 terminal batches checked
+240/480 terminal batches checked
+260/480 terminal batches checked
+280/480 terminal batches checked
+300/480 terminal batches checked
+320/480 terminal batches checked
+340/480 terminal batches checked
+360/480 terminal batches checked
+380/480 terminal batches checked
+400/480 terminal batches checked
+420/480 terminal batches checked
+440/480 terminal batches checked
+460/480 terminal batches checked
+480/480 terminal batches checked
+'CyclicPacking.Kernel539.exhausted' depends on axioms: [propext]
+'CyclicPacking.Kernel539.no25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPacking.Kernel539.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPacking.lower' depends on axioms: [propext, Quot.sound]
+'CyclicPacking.Kernel539.row_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPacking.Kernel539.rerank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPacking.Kernel539.upperIf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPacking.Kernel539.exhausted' depends on axioms: [propext]
+'CyclicPacking.Kernel539.no25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CyclicPacking.Kernel539.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'IndependentStatement.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified the literal maximum using only the three standard axioms.
+'Trace59.fAssoc' depends on axioms: [propext]
+'Trace59.fComm' depends on axioms: [propext]
+'Trace59.distrib' depends on axioms: [propext]
+'Trace59.distrib_right' depends on axioms: [propext]
+'Trace59.baseUnits' depends on axioms: [propext]
+'Trace59.fpow_fermat' depends on axioms: [propext]
+'Trace59.baseInverse' depends on axioms: [propext]
+'Trace59.fCancel' depends on axioms: [propext]
+'Trace59.add_comm' depends on axioms: [propext]
+'Trace59.add_assoc' depends on axioms: [propext]
+'Trace59.add_zero' depends on axioms: [propext]
+'Trace59.add_inverse' depends on axioms: [propext]
+'Trace59.scale_add' depends on axioms: [propext]
+'Trace59.scale_scale' depends on axioms: [propext]
+'Trace59.scale_one' depends on axioms: [propext]
+'Trace59.scale_zero' depends on axioms: [propext]
+'Trace59.step_scale' depends on axioms: [propext, Quot.sound]
+'Trace59.step_add' depends on axioms: [propext, Quot.sound]
+'Trace59.mul_comm' depends on axioms: [propext, Quot.sound]
+'Trace59.mul_one' depends on axioms: [propext, Quot.sound]
+'Trace59.mul_theta' depends on axioms: [propext]
+'Trace59.mul_step' depends on axioms: [propext, Quot.sound]
+'Trace59.mul_scale' depends on axioms: [propext, Quot.sound]
+'Trace59.mul_add' depends on axioms: [propext, Quot.sound]
+'Trace59.mul_assoc' depends on axioms: [propext, Quot.sound]
+'Trace59.noRoot' depends on axioms: [propext]
+'Trace59.cubic' depends on axioms: [propext]
+'Trace59.one_ne_zero' depends on axioms: [propext]
+'Trace59.coordinates' depends on axioms: [propext]
+'Trace59.tr_eq' depends on axioms: [propext, Quot.sound]
+'Trace59.tr_add' depends on axioms: [propext, Quot.sound]
+'Trace59.tr_initial' depends on axioms: [propext]
+'Trace59.tr_step' depends on axioms: [propext, Quot.sound]
+'Trace59.zeros_literal' depends on axioms: [propext]
+'Trace59.zeros_count' depends on axioms: [propext, Quot.sound]
+'Trace59.scalars_literal' depends on axioms: [propext]
+'Trace59.raised_add' depends on axioms: [propext, Quot.sound]
+'Trace59.raised_mul' depends on axioms: [propext, Quot.sound]
+'Trace59.raised_theta' depends on axioms: [propext, Quot.sound]
+'Trace59.frob_theta' depends on axioms: [propext, Quot.sound]
+'Trace59.frob_second' depends on axioms: [propext]
+'Trace59.frob_third' depends on axioms: [propext]
+'Trace59.pow_add' depends on axioms: [propext, Quot.sound]
+'Trace59.period' depends on axioms: [propext, Quot.sound]
+'Trace59.tr_recurrence' depends on axioms: [propext, Quot.sound]
+'Trace59.pow_period' depends on axioms: [propext, Quot.sound]
+'Trace59.mem_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.triple_step' depends on axioms: [propext, Quot.sound]
+'Trace59.zeros_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.non_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.pow_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.step_inj' depends on axioms: [propext, Quot.sound]
+'Trace59.cancel_steps' depends on axioms: [propext, Quot.sound]
+'Trace59.projective_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.projective_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.length_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.finite_onto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.code_bound' depends on axioms: [propext, Quot.sound]
+'Trace59.code_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.coeff_ne' depends on axioms: [propext, Quot.sound]
+'Trace59.scale_ne_zero' depends on axioms: [propext]
+'Trace59.enumerate_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.enumerate_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.projective_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.field_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.raised_comm' depends on axioms: [propext, Quot.sound]
+'Trace59.raised_scale' depends on axioms: [propext, Quot.sound]
+'Trace59.frob_scale' depends on axioms: [propext, Quot.sound]
+'Trace59.tr_scale' depends on axioms: [propext, Quot.sound]
+'Trace59.sum_pow' depends on axioms: [propext, Quot.sound]
+'Trace59.root_recurrence' depends on axioms: [propext, Quot.sound]
+'Trace59.S_recurrence' depends on axioms: [propext, Quot.sound]
+'Trace59.S_eq_tr' depends on axioms: [propext, Quot.sound]
+'Trace59.field_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.zeros_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.scalar_product_ne_zero' depends on axioms: [propext]
+'Trace59.pow_mod' depends on axioms: [propext, Quot.sound]
+'Trace59.projective_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.zeros_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.frob_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.tr_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.zeros_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Trace59.trace_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference59.directed_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference59.difference_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference59.generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference59.generator_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference59.power_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference59.subgroup' does not depend on any axioms
+'Difference59.tile_literal' depends on axioms: [propext]
+'Difference59.orbit_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference59.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference59.frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Difference59.normalization' depends on axioms: [propext, Quot.sound]
+'Difference59.scale_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift59.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift59.scaled_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift59.disjoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift59.same_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift59.affine_normalization' depends on axioms: [propext, Quot.sound]
+'Lift59.representative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lift59.normalized_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerMaximum.lifted_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerMaximum.bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerMaximum.maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerMaximum.projective_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Passed singer

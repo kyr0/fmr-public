@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent arithmetic checks for Homberg, Singer C59, rev. 3, §§1–3, 6, 8.
+"""Independent arithmetic checks for Homberg, Singer C59, rev. 4, §§1–3, 6, 8.
 
 Run python3 check_singer.py for the construction and the displayed packing.
 Add --exhaustive to test all possible 25-copy packings via the paper's

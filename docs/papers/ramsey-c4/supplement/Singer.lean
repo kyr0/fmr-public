@@ -1,7 +1,7 @@
 import Cyclic
 
 /-!
-## Theorem 2, §§2–3, “A sequence of cyclic difference sets” and “Disjointness under multiplication”
+## The geometric specialization of Theorem 2, §§2–3, “A sequence of cyclic difference sets” and “Disjointness under multiplication”
 
 Start at `build`. Its premise `BaseSinger s j` supplies the algebraic identities
 used here and the size and perfect differences of the base trace set D.

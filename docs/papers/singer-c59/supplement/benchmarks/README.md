@@ -1,29 +1,26 @@
-# Resource measurements for §10
+# Revision 4 measurements for §10
 
-Run everything below from the supplement directory on Linux. Use fresh log names. Adjust CPU numbers to match the available affinity mask. One end-to-end observation per command, shared host, no isolation of memory bandwidth or other activity. The machine reported AMD EPYC 9V74, x86-64. The reference runs used Python 3.12.16, GCC 14.2.0, Lean 4.19.0 and z3-solver 5.5.0.0. The number of logical processors available to the job was nine. Each listed job was restricted further. No conclusion about other machines follows.
+[Full log](r4/singer.log) · [Full timing](r4/singer.json) · [Main axiom audit](../axioms.json) · [511 source hashes](modules.txt)
 
-```sh
-C59_JOBS=3 taskset -c 0-2 python3 benchmarks/measure.py lean.log -- python3 run.py lean
-taskset -c 3 python3 benchmarks/measure.py field.log -- python3 run.py field
-for m in enumerate independent python z3
+All rows of Table 5 and all three repetitions of the executable comparison used the same shared Linux x86-64 guest. It reported AMD EPYC 9V74, with nine logical CPUs available. The toolchain was Python 3.12.16, GCC 14.2.0, Lean 4.19.0 and Z3 5.5.0. No GPU was used. The raw JSON gives elapsed, user and system times in seconds. Other work overlapped on the host. Timings reflect both search costs and contention.
+
+Run the commands below from the supplement directory. Use fresh log names. Adjust the affinity masks if necessary. We ran the three groups on disjoint CPU masks with overlapping execution windows. Each row represents a single run. The seven-worker proof uses parallel terminal batches and serial stages. The field command repeats three modules included in the 511-module run. Do not add these times.
+
+~~~sh
+C59_JOBS=7 taskset -c 0-6 python3 benchmarks/measure.py singer.log -- python3 run.py singer > singer.json
+python3 audit.py singer.log
+for m in field enumerate independent python z3
 do
-  taskset -c 8 python3 benchmarks/measure.py "$m.log" -- python3 run.py "$m"
+  C59_JOBS=1 taskset -c 8 python3 benchmarks/measure.py "$m.log" -- python3 run.py "$m" > "$m.json"
 done
-taskset -c 6 python3 benchmarks/compare.py
-taskset -c 4 python3 benchmarks/compare.py
-taskset -c 4 python3 benchmarks/compare.py
-```
+for i in 1 2 3
+do
+  taskset -c 7 python3 benchmarks/compare.py > "programs$i.json"
+done
+~~~
 
-The lean row covers 507 modules. The field row covers the three independent construction modules. Neither row includes compiling the final transfer module SingerMaximum.lean. Both parts and that transfer are built by `python3 run.py singer`. The reference run kept the new temporary build directory with C59_SAVE_BUILD so the transfer could reuse the 507 newly compiled modules. The field modules were recompiled before that final link. The [audit](audit.txt) records the final theorem dependencies. The figures in Table 5 are measurements of actual commands, not a sum estimating the full verification time.
+Each table row corresponds to one pair of files in [r4/](r4/). [measure.py](measure.py) samples the sum of process-group resident pages every 100 ms. This can double-count shared pages or miss short peaks. Polling also increases the measured wall time by up to roughly one sample interval plus scheduling delay. Linux wait4 reports the largest individual resident high-water mark, including launcher overhead. Convert bytes to MiB by dividing by 2²⁰ and KiB to MiB by dividing by 1,024. The complete proof took 592.3199 s and reached 4,162,236,416 sampled bytes (3.88 GiB).
 
-The JSON files named after check commands report elapsed and CPU seconds from a Linux parent. The wrapper samples a sum of process-group resident pages approximately every 100 ms. Its polling adds up to roughly a sample interval plus scheduling delay to wall time. It can miss transient peaks and double-count shared pages. Linux wait4 returns the largest individual resident high-water mark, in KiB. This can include the launcher at fork. MiB means 1,048,576 bytes. The jobs setting only applies to the parallel Lean build.
+[compare.py](compare.py) times each executable separately after compiling, including setup and output. It verifies the output outside that interval. The paper gives the medians of [run 1](r4/programs1.json), [run 2](r4/programs2.json) and [run 3](r4/programs3.json). The BBMC2 control only tackles the capped decision problem. Its expansion count does not predict the time to finish. The two enumeration programs cover both target sizes.
 
-For the three single-threaded programs, compare.py times each precompiled executable through exit using blocking wait4. Every run includes graph or table setup, the search and output. Compilation, correctness checks and control cases are outside this timed region. The three reports programs.json, programs2.json and programs3.json give raw wall, user and system times. The paper reports medians of wall times. The executable runs cover a different workload from the end-to-end commands, and host contention is visible in the wall and CPU time differences. The comparator runs only the capped decision search. No conversion between its expansion count and projected search time is assumed.
-
-## Revision 3 replay of the field-to-maximum proof
-
-[Timing and memory](revision3.json) and [full log](revision3.log) refer to the end-to-end command below on 18 December 2026. Seven workers shared a nine-CPU affinity mask on a Linux x86-64 guest reporting AMD EPYC 9V45. The run used Python 3.12.16 and Lean 4.19.0. Other jobs ran concurrently. The group value sums sampled RSS and can count shared pages more than once. It differs from the largest single-process RSS. The original component timings above use a different CPU and worker count.
-
-```sh
-C59_JOBS=7 python3 benchmarks/measure.py replay.log -- python3 run.py singer > replay.json
-```
+[Additional checks](r4/checks.log) and [smaller-order sweeps](r4/sweep.log) have their own transcripts. These do not enter Table 5. From the expanded directory in the outer archive, run `sha256sum -c ../supplement/benchmarks/modules.txt` to compare all 511 Lean files. The [earlier measurements](previous/README.md) refer to previous revisions and are retained for comparison only. Their hashes and axiom logs describe those earlier files.

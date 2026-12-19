@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exhaust the one-error circle example in Homberg, Binary probes, rev. 3,
+"""Exhaust the one-error circle example in Homberg, Binary probes, rev. 4,
 §§2 and 5. Run with Python 3.8+ or add --paths to print every possible run.
 The two optimum searches use the raw circle and no cost formula.
 """

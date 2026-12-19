@@ -38,7 +38,8 @@ CONFIG = {
     # AGENTS.md: `vae.py init` generates its managed block in VAE-DIALECT, where the arrow is an operator.
     # docs/papers: the pages are pinned by SHA-256 and must never be edited here (no `prose --fix`), so their relation
     # signs, quotes and dashes are allowed. docs/index.html is not listed: its notation (\u0398\u1d63) has no exception.
-    "prose": {"allow": {"AGENTS.md": "\u2192", "docs/papers/*": "\u2264\u2265\u201c\u201d\u2014"}, "phrases": [], "html": []},
+    # The guides of the later revisions, integrated as published, add apostrophes, en dashes and an arrow.
+    "prose": {"allow": {"AGENTS.md": "\u2192", "docs/papers/*": "\u2264\u2265\u201c\u201d\u2014\u2018\u2019\u2013\u2192"}, "phrases": [], "html": []},
 }
 
 # Deterministic invariants only; no semantic guesses.

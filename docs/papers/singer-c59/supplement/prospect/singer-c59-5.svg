@@ -1,60 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="362" viewBox="0 0 560 362" role="img" aria-labelledby="singer-c59-5-title singer-c59-5-description" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
-<title id="singer-c59-5-title">5. Sort by shadows</title><desc id="singer-c59-5-description">On the big ring, starts 0, 295, 590 and 885 sit a quarter turn apart. Curves lead all four to position 0 on a small ring of 295 positions, where the six shadows of the 24 copies are 0, 64, 79, 143, 189 and 249.</desc>
-<g id="step-5"><rect width="560" height="362" fill="#ffffff"/>
-<text x="140" y="26" font-size="13" fill="#13213a" text-anchor="middle" font-weight="600">Big ring: starts of the 24 copies</text>
-<text x="432" y="26" font-size="13" fill="#13213a" text-anchor="middle" font-weight="600">Small ring: their shadows</text>
-<circle cx="140" cy="170" r="90" fill="none" stroke="#9aa8bd" stroke-width="1.6"/>
-<circle cx="432" cy="170" r="74" fill="none" stroke="#9aa8bd" stroke-width="1.6"/>
-<circle cx="140.00" cy="80.00" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="230.00" cy="170.00" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="140.00" cy="260.00" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="50.00" cy="170.00" r="6.5" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="146.22" cy="80.22" r="4.2" fill="#0f8a7a" stroke="#ffffff" stroke-width="1"/>
-<circle cx="229.78" cy="176.22" r="4.2" fill="#0f8a7a" stroke="#ffffff" stroke-width="1"/>
-<circle cx="133.78" cy="259.78" r="4.2" fill="#0f8a7a" stroke="#ffffff" stroke-width="1"/>
-<circle cx="50.22" cy="163.78" r="4.2" fill="#0f8a7a" stroke="#ffffff" stroke-width="1"/>
-<circle cx="156.20" cy="81.47" r="4.2" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
-<circle cx="228.53" cy="186.20" r="4.2" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
-<circle cx="123.80" cy="258.53" r="4.2" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
-<circle cx="51.47" cy="153.80" r="4.2" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
-<circle cx="160.89" cy="82.46" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<circle cx="227.54" cy="190.89" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<circle cx="119.11" cy="257.54" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<circle cx="52.46" cy="149.11" r="4.2" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<circle cx="228.78" cy="155.21" r="4.2" fill="#be185d" stroke="#ffffff" stroke-width="1"/>
-<circle cx="154.79" cy="258.78" r="4.2" fill="#be185d" stroke="#ffffff" stroke-width="1"/>
-<circle cx="51.22" cy="184.79" r="4.2" fill="#be185d" stroke="#ffffff" stroke-width="1"/>
-<circle cx="125.21" cy="81.22" r="4.2" fill="#be185d" stroke="#ffffff" stroke-width="1"/>
-<circle cx="229.44" cy="159.96" r="4.2" fill="#0369a1" stroke="#ffffff" stroke-width="1"/>
-<circle cx="150.04" cy="259.44" r="4.2" fill="#0369a1" stroke="#ffffff" stroke-width="1"/>
-<circle cx="50.56" cy="180.04" r="4.2" fill="#0369a1" stroke="#ffffff" stroke-width="1"/>
-<circle cx="129.96" cy="80.56" r="4.2" fill="#0369a1" stroke="#ffffff" stroke-width="1"/>
-<text x="140" y="62" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="700">0</text>
-<text x="262" y="174" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="700">295</text>
-<text x="140" y="286" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="700">590</text>
-<text x="18" y="174" font-size="12" fill="#1d4ed8" text-anchor="middle" font-weight="700">885</text>
-<circle cx="432.00" cy="96.00" r="8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<text x="432" y="99.5" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
-<text x="432" y="78" font-size="11" fill="#4a5a74" text-anchor="middle" font-weight="400">0</text>
-<circle cx="439.08" cy="243.66" r="8" fill="#0f8a7a" stroke="#ffffff" stroke-width="1"/>
-<text x="439.082" y="247.16" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
-<text x="441.187" y="269.559" font-size="11" fill="#4a5a74" text-anchor="middle" font-weight="400">143</text>
-<circle cx="505.54" cy="178.26" r="8" fill="#b45309" stroke="#ffffff" stroke-width="1"/>
-<text x="505.538" y="181.757" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
-<text x="527.4" y="184.712" font-size="11" fill="#4a5a74" text-anchor="middle" font-weight="400">79</text>
-<circle cx="374.78" cy="216.93" r="8" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
-<text x="374.782" y="220.426" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
-<text x="357.771" y="234.877" font-size="11" fill="#4a5a74" text-anchor="middle" font-weight="400">189</text>
-<circle cx="370.55" cy="128.77" r="8" fill="#be185d" stroke="#ffffff" stroke-width="1"/>
-<text x="370.553" y="132.265" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
-<text x="352.286" y="120.506" font-size="11" fill="#4a5a74" text-anchor="middle" font-weight="400">249</text>
-<circle cx="504.41" cy="154.74" r="8" fill="#0369a1" stroke="#ffffff" stroke-width="1"/>
-<text x="504.41" y="158.243" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="700">4</text>
-<text x="525.937" y="154.207" font-size="11" fill="#4a5a74" text-anchor="middle" font-weight="400">64</text>
-<text x="432" y="168" font-size="12" fill="#4a5a74" text-anchor="middle" font-weight="400">4 starts</text>
-<text x="432" y="184" font-size="12" fill="#4a5a74" text-anchor="middle" font-weight="400">per shadow</text>
-<path d="M282 170 h36" stroke="#13213a" stroke-width="1.6"/><path d="M318 164 l9 6 l-9 6 Z" fill="#13213a"/>
-<rect x="24" y="300" width="512" height="48" rx="10" fill="#ffffff" fill-opacity="0.58" stroke="#ffffff" stroke-opacity="0.8"/>
-<text x="40" y="320" font-size="12" fill="#13213a" text-anchor="start" font-weight="400">Shadow: multiply the start by 11, keep the remainder after dividing by 295.</text>
-<text x="40" y="338" font-size="12" fill="#13213a" text-anchor="start" font-weight="400">Start 13 gives 143. The starts 0, 295, 590 and 885 all give 0.</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="280" viewBox="0 0 560 280" role="img" aria-labelledby="singer-c59-5-title singer-c59-5-description" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="singer-c59-5-title">Four starts with the same remainder</title><desc id="singer-c59-5-description">Four disjoint copies start at 0, 295, 590 and 885. The smaller circle assigns all four the same label, zero.</desc>
+<g id="step-5"><rect width="560" height="280" fill="#ffffff"/>
+<text x="280" y="31" font-size="18" fill="#102b40" font-weight="600" text-anchor="middle">Four different starts on the large ring</text>
+<line x1="73" y1="93" x2="280" y2="167" stroke="#1551d9" stroke-width="2" />
+<rect x="19" y="50" width="108" height="42" rx="8" fill="#e5edfc" />
+<text x="73.0" y="78" font-size="20" fill="#1551d9" font-weight="700" text-anchor="middle">0</text>
+<line x1="211" y1="93" x2="280" y2="167" stroke="#1551d9" stroke-width="2" />
+<rect x="157" y="50" width="108" height="42" rx="8" fill="#e5edfc" />
+<text x="211.0" y="78" font-size="20" fill="#1551d9" font-weight="700" text-anchor="middle">295</text>
+<line x1="349" y1="93" x2="280" y2="167" stroke="#1551d9" stroke-width="2" />
+<rect x="295" y="50" width="108" height="42" rx="8" fill="#e5edfc" />
+<text x="349.0" y="78" font-size="20" fill="#1551d9" font-weight="700" text-anchor="middle">590</text>
+<line x1="487" y1="93" x2="280" y2="167" stroke="#1551d9" stroke-width="2" />
+<rect x="433" y="50" width="108" height="42" rx="8" fill="#e5edfc" />
+<text x="487.0" y="78" font-size="20" fill="#1551d9" font-weight="700" text-anchor="middle">885</text>
+<rect x="120" y="119" width="320" height="36" rx="8" fill="#ffffff" />
+<text x="280" y="144" font-size="17" fill="#405b70" font-weight="600" text-anchor="middle">Multiply by 11, divide by 295</text>
+<rect x="186" y="168" width="188" height="51" rx="8" fill="#102b40" />
+<text x="280" y="201" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">Remainder 0</text>
+<text x="280" y="257" font-size="19" fill="#006e64" font-weight="700" text-anchor="middle">One label, four disjoint copies</text>
+</g>
+</svg>

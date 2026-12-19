@@ -1,64 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="560" height="300" viewBox="0 0 560 300" role="img" aria-labelledby="ramsey-c4-3-title ramsey-c4-3-description" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
-<title id="ramsey-c4-3-title">3. Add the missing link</title><desc id="ramsey-c4-3-description">Left, the red links E-D, D-A and A-F with a new red link E-F that closes a loop. Right, the blue links E-A, A-C and C-F with a new blue link E-F that closes a loop.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="214" viewBox="0 0 560 214" role="img" aria-labelledby="ramsey-c4-3-title ramsey-c4-3-description" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="ramsey-c4-3-title">Four-point loops through E and F</title><desc id="ramsey-c4-3-description">A red path visits E, D, A and F. A blue path visits E, A, C and F. A return link underneath completes each loop. Red is solid and blue is dashed.</desc>
 <g id="step-3">
-<text x="140" y="26" font-size="14" fill="#d1213f" text-anchor="middle" font-weight="700">E-F in red</text>
-<line x1="140.00" y1="54.00" x2="214.48" y2="97.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="140.00" y1="54.00" x2="214.48" y2="183.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="140.00" y1="54.00" x2="65.52" y2="183.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="214.48" y1="97.00" x2="214.48" y2="183.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="214.48" y1="97.00" x2="140.00" y2="226.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="214.48" y1="97.00" x2="65.52" y2="183.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="214.48" y1="97.00" x2="65.52" y2="97.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="214.48" y1="183.00" x2="140.00" y2="226.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="214.48" y1="183.00" x2="65.52" y2="183.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="214.48" y1="183.00" x2="65.52" y2="97.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="140.00" y1="226.00" x2="65.52" y2="97.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="140.00" y1="226.00" x2="65.52" y2="183.00" stroke="#d1213f" stroke-width="3" stroke-linecap="round"/>
-<line x1="140.00" y1="54.00" x2="140.00" y2="226.00" stroke="#d1213f" stroke-width="3" stroke-linecap="round"/>
-<line x1="140.00" y1="54.00" x2="65.52" y2="97.00" stroke="#d1213f" stroke-width="3" stroke-linecap="round"/>
-<line x1="65.52" y1="183.00" x2="65.52" y2="97.00" stroke="#d1213f" stroke-width="4.2" stroke-linecap="round"/>
-<circle cx="140.00" cy="54.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="140" y="58.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">A</text>
-<circle cx="214.48" cy="97.00" r="12" fill="#ffffff" stroke="#9aa8bd" stroke-width="1.6"/>
-<text x="214.478" y="101.5" font-size="13" fill="#9aa8bd" text-anchor="middle" font-weight="700">B</text>
-<circle cx="214.48" cy="183.00" r="12" fill="#ffffff" stroke="#9aa8bd" stroke-width="1.6"/>
-<text x="214.478" y="187.5" font-size="13" fill="#9aa8bd" text-anchor="middle" font-weight="700">C</text>
-<circle cx="140.00" cy="226.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="140" y="230.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">D</text>
-<circle cx="65.52" cy="183.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="65.5218" y="187.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">E</text>
-<circle cx="65.52" cy="97.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="65.5218" y="101.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">F</text>
-<text x="140" y="256" font-size="12" fill="#13213a" text-anchor="middle" font-weight="400">red loop E, D, A, F</text>
-<text x="140" y="276" font-size="13" fill="#c8102e" text-anchor="middle" font-weight="700">breaks the rule</text>
-<text x="420" y="26" font-size="14" fill="#1f54d6" text-anchor="middle" font-weight="700">E-F in blue</text>
-<line x1="420.00" y1="54.00" x2="494.48" y2="97.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="420.00" y1="54.00" x2="420.00" y2="226.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="420.00" y1="54.00" x2="345.52" y2="97.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="494.48" y1="97.00" x2="494.48" y2="183.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="494.48" y1="97.00" x2="420.00" y2="226.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="494.48" y1="97.00" x2="345.52" y2="183.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="494.48" y1="97.00" x2="345.52" y2="97.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="494.48" y1="183.00" x2="420.00" y2="226.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="494.48" y1="183.00" x2="345.52" y2="183.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="420.00" y1="226.00" x2="345.52" y2="183.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="420.00" y1="226.00" x2="345.52" y2="97.00" stroke="#9aa8bd" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.6"/>
-<line x1="420.00" y1="54.00" x2="345.52" y2="183.00" stroke="#1f54d6" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"/>
-<line x1="420.00" y1="54.00" x2="494.48" y2="183.00" stroke="#1f54d6" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"/>
-<line x1="494.48" y1="183.00" x2="345.52" y2="97.00" stroke="#1f54d6" stroke-width="3" stroke-linecap="round" stroke-dasharray="7 5"/>
-<line x1="345.52" y1="183.00" x2="345.52" y2="97.00" stroke="#1f54d6" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="7 5"/>
-<circle cx="420.00" cy="54.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="420" y="58.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">A</text>
-<circle cx="494.48" cy="97.00" r="12" fill="#ffffff" stroke="#9aa8bd" stroke-width="1.6"/>
-<text x="494.478" y="101.5" font-size="13" fill="#9aa8bd" text-anchor="middle" font-weight="700">B</text>
-<circle cx="494.48" cy="183.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="494.478" y="187.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">C</text>
-<circle cx="420.00" cy="226.00" r="12" fill="#ffffff" stroke="#9aa8bd" stroke-width="1.6"/>
-<text x="420" y="230.5" font-size="13" fill="#9aa8bd" text-anchor="middle" font-weight="700">D</text>
-<circle cx="345.52" cy="183.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="345.522" y="187.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">E</text>
-<circle cx="345.52" cy="97.00" r="12" fill="#ffffff" stroke="#13213a" stroke-width="1.6"/>
-<text x="345.522" y="101.5" font-size="13" fill="#13213a" text-anchor="middle" font-weight="700">F</text>
-<text x="420" y="256" font-size="12" fill="#13213a" text-anchor="middle" font-weight="400">blue loop E, A, C, F</text>
-<text x="420" y="276" font-size="13" fill="#c8102e" text-anchor="middle" font-weight="700">breaks the rule</text>
-</g></svg>
+<text x="22" y="42" font-size="17" fill="#b52f3b" font-weight="700" text-anchor="start">If E-F is red</text>
+<line x1="190" y1="36" x2="294" y2="36" stroke="#b52f3b" stroke-width="3" />
+<line x1="294" y1="36" x2="398" y2="36" stroke="#b52f3b" stroke-width="3" />
+<line x1="398" y1="36" x2="502" y2="36" stroke="#b52f3b" stroke-width="3" />
+<line x1="190" y1="36" x2="190" y2="68" stroke="#b52f3b" stroke-width="3" />
+<line x1="190" y1="68" x2="502" y2="68" stroke="#b52f3b" stroke-width="3" />
+<line x1="502" y1="68" x2="502" y2="36" stroke="#b52f3b" stroke-width="3" />
+<circle cx="190" cy="36" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="190" y="42" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">E</text>
+<circle cx="294" cy="36" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="294" y="42" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">D</text>
+<circle cx="398" cy="36" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="398" y="42" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">A</text>
+<circle cx="502" cy="36" r="16" fill="#ffffff" stroke="#b52f3b" stroke-width="2" />
+<text x="502" y="42" font-size="18" fill="#b52f3b" font-weight="700" text-anchor="middle">F</text>
+<text x="22" y="132" font-size="17" fill="#2454a2" font-weight="700" text-anchor="start">If E-F is blue</text>
+<line x1="190" y1="126" x2="294" y2="126" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="294" y1="126" x2="398" y2="126" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="398" y1="126" x2="502" y2="126" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="190" y1="126" x2="190" y2="158" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="190" y1="158" x2="502" y2="158" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<line x1="502" y1="158" x2="502" y2="126" stroke="#2454a2" stroke-width="3" stroke-dasharray="7 5" />
+<circle cx="190" cy="126" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="190" y="132" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">E</text>
+<circle cx="294" cy="126" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="294" y="132" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">A</text>
+<circle cx="398" cy="126" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="398" y="132" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">C</text>
+<circle cx="502" cy="126" r="16" fill="#ffffff" stroke="#2454a2" stroke-width="2" />
+<text x="502" y="132" font-size="18" fill="#2454a2" font-weight="700" text-anchor="middle">F</text>
+<text x="280" y="192" font-size="18" fill="#405b70" font-weight="400" text-anchor="middle">Adding E-F closes a loop of four in either color.</text>
+</g>
+</svg>

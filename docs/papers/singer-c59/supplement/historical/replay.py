@@ -1,4 +1,7 @@
-"""Rebuild the C59 proofs and compare every named theorem's axiom set."""
+"""Rebuild the historical comparison and audit each named theorem.
+
+Use the supplement's run.py singer for the current kernel proof.
+"""
 import argparse
 from hashlib import sha256
 import json
@@ -10,7 +13,8 @@ import subprocess
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-BASE = ("Packing", "Singer", "Rotation", "Window", "Transfer", "Leaves",
+SHARED = ("Packing", "Singer", "Rotation", "Window", "Transfer")
+BASE = SHARED + ("Leaves",
         "Search", "Controls", "Soundness", "Bridge", "Audit")
 FULL = ("Exhaust", "Result", "FinalAudit")
 ORDINARY = {"Classical.choice", "propext", "Quot.sound"}
@@ -28,7 +32,8 @@ def load_sources(conditional):
     require(set(pins) == set(BASE + FULL), "Missing or unexpected module")
     source, printed, names = {}, {}, set()
     for module in BASE if conditional else BASE + FULL:
-        raw = (HERE / (module + ".lean")).read_bytes()
+        folder = HERE.parent / "lean" if module in SHARED else HERE
+        raw = (folder / (module + ".lean")).read_bytes()
         require(sha256(raw).hexdigest() == pins[module], f"SHA-256 mismatch in {module}")
         text = raw.decode("utf-8")
         require(not re.search(r"\b(axiom|unsafe|partial|sorry|sorryAx|admit|ofReduceBool)\b", text),
@@ -67,6 +72,7 @@ def check_dependencies(stdout, names, expected):
 
 
 def replay(conditional):
+    print("Historical comparison only. Use run.py singer for the current kernel proof.", flush=True)
     modules, printed, expected = load_sources(conditional)
     lean = shutil.which("lean")
     require(lean, "Lean 4.19.0 required on PATH")
@@ -93,7 +99,7 @@ def replay(conditional):
     if conditional:
         print("Conditional upper bound. Exhaustion and prefix completeness remain hypotheses.")
     else:
-        print("The 24-shift optimum depends on compiler/runtime evaluation via Lean.ofReduceBool.")
+        print("The historical WindowSearch.optimum depends on Lean.ofReduceBool.")
 
 
 if __name__ == "__main__":

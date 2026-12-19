@@ -1,16 +1,15 @@
 import Example
-import OneBlock
+import Bridge
 
 /-!
 Minimum-cost binary identification with unknown polarity
-§6 Verification and reproduction, Formal scope
+§11 Verification and reproduction, Formal scope
 
-Example imports Errors, which imports Orientation. OneBlock is independent
-of these modules. Each command reports the transitive axiom dependencies
+Example imports Bridge, which connects Errors and OneBlock. Each command reports the transitive axiom dependencies
 of one declaration. The replay compares names in order and permits only
 propext, Classical.choice and Quot.sound. This audit concerns the Lean
-declarations. The translation from the experiment to Votes, the numerical
-data checks and the Z3 queries require separate review.
+declarations. The bridge is included. The numerical checks, Z3 queries and
+written extensions in §§6–10 require separate review.
 -/
 
 -- Orientation.lean · §§1–2, Theorem 1 and the singleton case in §3.
@@ -58,7 +57,7 @@ data checks and the Z3 queries require separate review.
 #print axioms Orientation.Follows.honest
 #print axioms Orientation.Model.honest_lower
 
--- Example.lean · §§2–3 and §6, Tables 1 and 2, fixed-list error budgets.
+-- Example.lean · §§2–3 and §11, Tables 1 and 2, fixed-list error budgets.
 #print axioms Orientation.Circle.marks_valid
 #print axioms Orientation.Circle.forward
 #print axioms Orientation.Circle.inverse
@@ -75,7 +74,7 @@ data checks and the Z3 queries require separate review.
 #print axioms Orientation.Circle.shared_errors
 #print axioms Orientation.Circle.cell_errors
 
--- OneBlock.lean · §§4–6, Theorem 3 for the vote recursion in (8), (11).
+-- OneBlock.lean · §§4–5 and §11, Theorem 3 for the vote recursion in (8), (19).
 #print axioms Orientation.Game.terminal
 #print axioms Orientation.Game.lead_update
 #print axioms Orientation.Game.dissent_update
@@ -90,3 +89,24 @@ data checks and the Z3 queries require separate review.
 #print axioms Orientation.Game.compress
 #print axioms Orientation.Game.expand
 #print axioms Orientation.Game.votes_iff
+
+-- §§3, 11. A polarity per shift, and the complete shared adaptive column.
+#print axioms Orientation.Circle.shift_minimum
+#print axioms Orientation.Circle.shift_budget
+#print axioms Orientation.Circle.shift_decode
+#print axioms Orientation.Circle.shift_errors
+#print axioms Orientation.Circle.shared_adaptive_errors
+
+-- §§4–5, 11. Theorem 3 for arbitrary raw one-block experiments.
+#print axioms Orientation.Bridge.normalize
+#print axioms Orientation.Bridge.represent
+#print axioms Orientation.Bridge.root
+#print axioms Orientation.Bridge.swap
+#print axioms Orientation.Bridge.pay
+#print axioms Orientation.Bridge.ask_left
+#print axioms Orientation.Bridge.leaf
+#print axioms Orientation.Bridge.to_votes
+#print axioms Orientation.Bridge.of_votes
+#print axioms Orientation.Model.class_min_exists
+#print axioms Orientation.Model.tree_iff_votes
+#print axioms Orientation.Model.robust_adaptive_iff

@@ -2,16 +2,16 @@
   "questions": [
     {
       "id": "Q1",
-      "question": "Does one absolute constant times the cube root of rn bound M(r,n) from above for every r of at least two and all sufficiently large n depending on r?",
-      "basis": "Section 1 counts a separate path for each color and each nonneighbor distinct from the starting vertex. For fixed r, this forces at least the cube root of rn up to a factor tending to one. The coefficient in (14) grows much faster with r.",
+      "question": "Is there an absolute constant A such that M(r,n) is at most A times the cube root of rn for every integer r ≥ 2 and all sufficiently large n depending on r?",
+      "basis": "For fixed r, §8 gives a lower coefficient proportional to the cube root of r. §7 gives an upper coefficient linear in r. Their ratio grows like r to the power two thirds.",
       "significance": "A positive answer would determine the dependence on the number of colors up to an absolute factor.",
-      "test": "Test the block method first. By (9), a block of order q already has average degree at least rq. A matching construction using these blocks would thus need smaller orders and control of the total degree across blocks stronger than (10)."
+      "test": "Changing block sizes alone cannot improve the leading constant in (10). Each block has at most d² vertices, so kd² ≥ n − L. The arithmetic–geometric mean inequality for d/2, d/2 and 2k gives d + 2k ≥ 3∛((n − L)/2). Thus the right side of (10) is at least 3r∛((n − L)/2) + L. This is concave in L, so its minimum on [0,n] is at an endpoint. For fixed r and large n the smaller endpoint value is 3r∛(n/2), the leading term of (15). A sharper estimate would need more information. Can the colors jointly restrict the number of neighbors across blocks?"
     },
     {
       "id": "Q2",
       "question": "For each fixed r of at least three, do r pairwise disjoint Singer sets exist at every sufficiently large prime order?",
-      "basis": "Theorem 2 uses prime powers with exponents divisible by three. At a prime order, raising field elements to the characteristic gives an action on labels whose cube is the identity.",
-      "significance": "A positive answer would allow the use of prime orders in the multicolor block construction of Section 6.",
+      "basis": "Theorem 2 uses prime powers with exponents divisible by three. Even in §7 the base is prime and the plane order is a higher power. At prime order the characteristic acts on the labels with period dividing three.",
+      "significance": "A positive answer would allow the use of prime orders in the multicolor block construction of §6.",
       "test": "At prime orders congruent to two modulo three, start with three sets. The multipliers in (7), with p taken equal to q, stop after two because the third is zero. Test other invertible multipliers and translations. Ruling out just this formula cannot exclude such a packing."
     }
   ]

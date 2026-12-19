@@ -627,6 +627,17 @@ try {
     await tab.goto(index);
     assert(await tab.locator(".motion").isHidden());
     assert.equal(await tab.evaluate(() => document.getAnimations().length), 0);
+    // The user asked for a short badge that names the subfield: on a phone every badge keeps to one line, so all
+    // have the height of the shortest.
+    const badges = await tab
+      .locator("li.paper .badge.goal")
+      .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().height)));
+    assert.equal(badges.length, 3);
+    assert.equal(
+      new Set(badges).size,
+      1,
+      "a subfield badge wraps on a phone: " + badges.join(", "),
+    );
     await tab.fill("#query", "ramsey");
     await cards(tab, 1);
     assert.equal(tab.url(), index);

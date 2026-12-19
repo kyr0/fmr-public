@@ -2,10 +2,10 @@
   "questions": [
     {
       "id": "Q1",
-      "question": "For which other Singer tiles does a nonzero multiplier minimizing the distance sum in (11) also minimize the total prefix count at one above the maximum packing size?",
-      "basis": "At order 59 the two rankings agree on the winner. The distance sum counts conflicts in moving half-circles, whereas each prefix must satisfy several bounds at once.",
-      "significance": "A criterion based on the tile could select an ordering before the exclusion search.",
-      "test": "Start with orders 17 and 41 in Table 1. Compare every nonzero multiplier up to sign, retaining ties and counting the root. A multiplier cheaper than every score minimizer would refute a universal rule."
+      "question": "Does every Singer tile in the family below admit a multiplier that minimizes both the distance sum and the prefix count?",
+      "basis": "Take a prime power congruent to 2 modulo 3 whose original circumference is prime, as in Table 1. Compare nonzero multipliers at one above the maximum packing size. All six orders in Table 6 have a common winner.",
+      "significance": "A positive answer would let us restrict the search for an optimal ordering to the minimizers of (11).",
+      "test": "To refute the claim, find a larger order with a certified maximum and an ordering cheaper than every score minimizer. Strict lower bounds for the losing searches suffice."
     }
   ]
 }

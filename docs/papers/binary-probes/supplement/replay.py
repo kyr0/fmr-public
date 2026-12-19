@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""§6 Verification and reproduction. Replay Lean, Z3 and finite checks offline."""
+"""§11 Verification and reproduction. Replay Lean, Z3 and finite checks offline."""
 from __future__ import annotations
 
 import argparse
@@ -9,12 +9,13 @@ import os
 from pathlib import Path
 import re
 import shutil
+import sys
 import subprocess
 import tempfile
 
 
 ROOT = Path(__file__).resolve().parent
-MODULES = ("Orientation", "Errors", "Example", "OneBlock", "Audit")
+MODULES = ("Orientation", "Errors", "OneBlock", "Bridge", "Example", "Audit")
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -38,7 +39,7 @@ def check_lean(directory):
     print(version, flush=True)
     require(re.search(r"version 4\.19\.0\b", version), "Lean 4.19.0 required")
     for mod in MODULES[:-1]:
-        out = execute(directory, "lean", "-o", mod + ".olean", mod + ".lean")
+        out = execute(directory, "lean", "-DwarningAsError=true", "-o", mod + ".olean", mod + ".lean")
         require(not out, f"Unexpected compiler diagnostics\n{out}")
         print(f"Compiled {mod}.lean", flush=True)
     report = execute(directory, "lean", "Audit.lean")
@@ -61,8 +62,9 @@ def check_z3(directory):
     expected = {
         "shared-below": "unsat", "shared-witness": "sat",
         "cell-below": "unsat", "cell-witness": "sat",
+        "shift-below": "unsat", "shift-witness": "sat",
         "singleton-block": "unsat", "shared-decode": "unsat",
-        "cell-decode": "unsat", "arbitrary-pair-decode": "unsat",
+        "cell-decode": "unsat", "shift-decode": "unsat", "arbitrary-pair-decode": "unsat",
     }
     require(out.split() == [word for item in expected.items() for word in item],
             f"Unexpected solver report\n{out}")
@@ -101,7 +103,7 @@ def feasible(u, v, errors, budget):
 
 
 def cyclic_feasible(n, marks, errors, budget):
-    """§6, Table 2. Search the raw shared-polarity problem directly.
+    """§11, Table 2. Search the raw shared-polarity problem directly.
 
     Move each mark, then read the requested cell. A world is a direction
     and a persistent mask. Only the direction must be determined at a leaf.
@@ -154,32 +156,36 @@ def check_data(directory):
         b, t = row["shift"], row["cell"]
         require(raw(b, t) == (row["inverse"], row["forward"])
                 and 1 + b + t == row["price"], f"Wrong probe {row}")
-    # Exhaust all n² probes. Compute minima independently within each cell.
+    # Exhaust all n² probes. Compute minima independently within each cell and shift.
     cheapest = [[2*n, 2*n] for _ in range(n)]
+    by_shift = [[2*n, 2*n] for _ in range(n)]
     for t, best in enumerate(cheapest):
         for b in range(n):
             inverse, forward = raw(b, t)
             d = inverse ^ forward
             best[d] = min(best[d], 1 + b + t)
+            by_shift[b][d] = min(by_shift[b][d], 1 + b + t)
     # For one polarity minimize each class separately. For per-cell
     # polarities sum within each cell before minimizing over cells.
     shared = sum(min(col) for col in zip(*cheapest))
     cell = min(map(sum, cheapest))
-    require((shared, cell) == (4, 5), f"Unexpected minima {shared}, {cell}")
-    for label, floor in (("shared", shared), ("per_cell", cell)):
+    shift = min(map(sum, by_shift))
+    require((shared, cell, shift) == (4, 5, 5), f"Unexpected minima {shared}, {cell}, {shift}")
+    for label, floor in (("shared", shared), ("per_cell", cell), ("per_shift", shift)):
         pair = data["attaining_pairs"][label]
         b, t = pair["agreement"]
         a, w = pair["disagreement"]
-        require((label == "shared" or t == w)
+        require((label == "shared" or (t == w if label == "per_cell" else b == a))
                 and len(set(raw(b, t))) == 1 and len(set(raw(a, w))) == 2
                 and 2 + b + t + a + w == pair["price"] == floor, f"Wrong {label} pair")
-    print(f"Enumerated {n*n} probes. Shared minimum {shared}. Cell minimum {cell}")
+    print(f"Enumerated {n*n} probes. Shared minimum {shared}. Cell minimum {cell}. Shift minimum {shift}")
     require([row["errors"] for row in data["budgets"]] == list(range(4)),
             "Expected the four error allowances of Table 2")
     for row in data["budgets"]:
         e = row["errors"]
         require(row["shared_static"] == (2*e+1)*shared and
                 row["cell_static"] == (2*e+1)*cell and
+                row["shift_static"] == (2*e+1)*shift and
                 row["shared_adaptive"] == 6*e+4, f"Wrong budget {row}")
         k = row["shared_adaptive"]
         require(cyclic_feasible(n, marks, e, k) and
@@ -198,6 +204,15 @@ def check_data(directory):
     print(f"Checked {tested} one-block optima at the claimed budget and one below")
 
 
+    # §§6–10 and 12. These standalone tests use Python, never an assertion
+    # introduced into a Lean proof. Each runs in a fresh interpreter.
+    for name in EXTRA:
+        print(execute(directory, sys.executable, "-I", name))
+
+
+EXTRA = ["multiblock.py", "batches.py", "weighted.py", "parity.py"]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("part", choices=("all", "lean", "z3", "data"),
@@ -206,7 +221,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="orientation-") as tmp:
         directory = Path(tmp)
         for name in [m + ".lean" for m in MODULES] + ["lean-toolchain", "checks.smt2",
-                                                     "instance.json"]:
+                                                     "instance.json"] + EXTRA:
             shutil.copyfile(ROOT / name, directory / name)
         for label, check in (("lean", check_lean), ("z3", check_z3), ("data", check_data)):
             if part in ("all", label):

@@ -12,17 +12,17 @@ def require(test, message):
         raise ValueError(message)
 
 
-def lean_list(module, declaration):
-    text = (ROOT / "lean" / f"{module}.lean").read_text(encoding="utf-8")
+def lean_list(source, declaration):
+    text = (ROOT / source).read_text(encoding="utf-8")
     _, suffix = text.split(declaration)
     return json.JSONDecoder().raw_decode(suffix.lstrip())[0]
 
 
 def example():
     derived = json.loads((DATA / "derivation.json").read_text(encoding="utf-8"))
-    tile = lean_list("Singer", "def C59 : List Nat :=")
-    witness = lean_list("Singer", "def B24 : List Nat :=")
-    leaves = lean_list("Leaves", "def leaves : List (List Nat) :=")
+    tile = lean_list("lean/Singer.lean", "def C59 : List Nat :=")
+    witness = lean_list("lean/Singer.lean", "def B24 : List Nat :=")
+    leaves = lean_list("historical/Leaves.lean", "def leaves : List (List Nat) :=")
     upper, lower, _, _ = map(json.loads, (DATA / "enumeration.jsonl").read_text(encoding="utf-8").splitlines())
     catalog = json.loads((DATA / "orbits.json").read_text(encoding="utf-8"))
     require(tile == derived["C59"] and witness == derived["B24"], "different literals")

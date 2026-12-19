@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-19",
   "papers": [
     {
       "id": "singer-c59",
@@ -7,19 +7,19 @@
       "title": "The maximum packing of the Singer tile C59 is 24",
       "subtitle": "Coincident projections and the classification of maximum packings",
       "author": "Aron Homberg",
-      "preprintDate": "2026-12-18",
+      "preprintDate": "2026-12-19",
       "doi": null,
       "originType": "Follow-up to a documented open case",
       "question": "A pattern marks 20 of the 1,180 positions on a circle. Can 25 rotated copies fit without sharing a mark, or is 24 the most?",
       "answer": "The Lean kernel verifies a maximum of 24 rotated copies of the 20-mark pattern on a circle with 1,180 positions.",
-      "sourceQuestion": "Can 59 classical Singer sets of 60 marks each cover all 3,540 nonzero positions modulo 3,541 exactly once?",
+      "sourceQuestion": "Can 59 classical Singer blocks of order 59 cover all 3,540 nonzero positions exactly once?",
       "primaryProblemSource": "Krcadinac2024",
-      "originNote": "Vedran Krčadinac listed the order-59 tiling as unresolved. The stronger question about fitting 25 copies appears on page 3 of the research note Disjunkte Singer-Differenzmengen, dated 16 December 2026.",
+      "originNote": "Vedran Krčadinac's table lists 1,180 normalized Singer blocks for the group of 3,541 positions. The question mark concerns a complete tiling. By Tabak (2018), each block in such a tiling must be normalized, meaning that its labels sum to 0 modulo 3,541. Section 3 groups the nonzero positions into triples so that normalized classical blocks become rotations of one tile and overlaps are preserved in both directions. A tiling would need 59 disjoint copies. This paper asks how many actually fit.",
       "scope": "This rules out a full classical tiling via the reduction in §3 and Tabak's normalization theorem. The bound of 24 applies to normalized partial packings only.",
       "references": [
         {
           "source": "Krcadinac2024",
-          "role": "Open case",
+          "role": "Original covering question",
           "description": "The table marks the order-59 tiling with a question mark. It gives no proposed maximum."
         },
         {
@@ -36,20 +36,45 @@
           "source": "Singer1938",
           "role": "Construction",
           "description": "Supplies the classical family of cyclic patterns."
+        },
+        {
+          "source": "haemers2021",
+          "role": "Spectral bound",
+          "description": "Explains the eigenvalue bound used for comparison."
+        },
+        {
+          "source": "decorte2013",
+          "role": "Fourier bound",
+          "description": "Explains how to exploit symmetry when computing a graph bound."
+        },
+        {
+          "source": "schrijver1979",
+          "role": "Graph bounds",
+          "description": "Compares linear programming and theta bounds."
+        },
+        {
+          "source": "prosser2012",
+          "role": "Search baseline",
+          "description": "Describes the maximum-clique search used for comparison."
+        },
+        {
+          "source": "lean2026",
+          "role": "Proof checking",
+          "description": "Documents the proof-checking evaluation used in the supplement."
         }
       ],
       "files": {
         "pdf": {
           "path": "papers/singer-c59/paper.pdf",
-          "sha256": "ef3096cd30c255f0098008413b3be54c80ea22423f8da1487f3df9211dfdeff3"
+          "sha256": "0452aace87e874ef5f99fe15a7889637bbf0396c224fd291dd63eed0108375c7"
         },
         "html": {
           "path": "papers/singer-c59/paper.html",
-          "sha256": "97153a9386acf72d694127cfd75a490407331b1d470d0720ef0919507f6208a1"
+          "sha256": "99b68c5f3f8f1c0bf93377230803cc6a8b40a1f6beff2bf08d3c8cab3d7f821c"
         },
         "zip": {
           "path": "papers/singer-c59.zip",
-          "sha256": "c1f14fe191f44512dc28d058f4dd7dba99825f3f8860dcfd5a33d7fc171215ca"
+          "sha256": "11a9efb90c1ccc67b0836c44d7413f3a88b7a7437023715dc52d53c29741520b"
         },
         "questionInPaper": "papers/singer-c59/paper.pdf#page=2"
       },
@@ -70,14 +95,14 @@
       "title": "The minimum maximum degree of multicolor Ramsey co-critical graphs for the four-cycle",
       "subtitle": "Disjoint Singer sets and a cube-root bound for every fixed number of colors",
       "author": "Aron Homberg",
-      "preprintDate": "2026-12-18",
+      "preprintDate": "2026-12-19",
       "doi": null,
       "originType": "Explicit published question and graph application",
       "question": "In a Singer pattern, each nonzero clockwise distance between marks occurs exactly once. For any chosen number of these patterns, three or more, are there infinitely many circle sizes where they fit without sharing a mark?",
       "answer": "Theorem 2 answers Question 3 of Attwa et al. affirmatively. Theorem 1 establishes the matching degree bound Θᵣ(n¹ᐟ³) for every fixed number of colors r ≥ 2.",
-      "sourceQuestion": "For every fixed integer r ≥ 3, do infinitely many prime powers q admit r pairwise disjoint Singer difference sets modulo q² + q + 1?",
+      "sourceQuestion": "Can we find three disjoint Singer patterns at infinitely many orders, and do the same for any fixed larger number of patterns?",
       "primaryProblemSource": "Attwa2026",
-      "originNote": "Chen, Zhang and Zhang asked for one suitable prime power in March 2025. Attwa, Bishnoi, Fabian and Spiegel asked for infinitely many in December 2026.",
+      "originNote": "Chen, Zhang and Zhang (2025, Problem 7.5) asked for k ≥ 3 disjoint Singer difference sets at some prime power. Attwa, Bishnoi, Fabian and Spiegel (2026, Question 3) asked for r ≥ 3 pairwise disjoint Singer difference sets at infinitely many prime powers. The paragraph preceding Question 3 explains how these sets could extend the two-color degree bound. Theorem 2 constructs the sets, settling both questions. Theorem 1 establishes the degree bound for each fixed number of colors from two upward.",
       "scope": "Attwa et al. proved the two-color upper bound.",
       "references": [
         {
@@ -98,8 +123,8 @@
         {
           "source": "Custic2015",
           "role": "Earlier construction",
-          "locator": "§5, (8) and Examples 14-16",
-          "description": "Gives the trace formula and disjoint Singer sets that cover the nonzero positions at orders 2, 5 and 8."
+          "description": "Gives the trace formula and disjoint Singer sets that cover the nonzero positions at orders 2, 5 and 8.",
+          "locator": "Example 2, pp. 2-3 and §5, (8), Examples 14-16, p. 10"
         },
         {
           "source": "Furedi1996",
@@ -109,26 +134,41 @@
         {
           "source": "Furedi1988",
           "role": "Extremal structure",
-          "description": "For orders above 25, a four-cycle-free graph with the most edges is a polarity graph of a projective plane."
+          "description": "For q greater than 25, a graph with q² + q + 1 vertices, q(q + 1)²/2 edges and no four-cycle must be a polarity graph of a projective plane."
+        },
+        {
+          "source": "Bennett2018",
+          "role": "Distribution of primes",
+          "description": "Supplies the prime estimate that lets the largest block fit closely in Section 7."
+        },
+        {
+          "source": "Furedi1994",
+          "role": "Published statement",
+          "description": "The extended abstract states the equality case. The proof is in the 1988 manuscript."
+        },
+        {
+          "source": "Zhang2019",
+          "role": "Star Ramsey upper bound",
+          "description": "Bounds the average degree one vertex beyond a block and supplies the upper bound in Section 9."
         }
       ],
       "files": {
         "pdf": {
           "path": "papers/ramsey-c4/paper.pdf",
-          "sha256": "889839f0f1c773dde205af51768010868385c643293839fe2fadaa44fd7750fa"
+          "sha256": "097894e79585df03670dd318e43485dda86476353af8644587a5464652044975"
         },
         "html": {
           "path": "papers/ramsey-c4/paper.html",
-          "sha256": "1e6ecffa4a0b4dcd407b0aa3f9acfb00b3a4d9a61636705e0ba763babaf2f155"
+          "sha256": "6ced54eb8cd47137d2db8065fa18de45c65ab2ccab4d67a537cf711efe538f5f"
         },
         "zip": {
           "path": "papers/ramsey-c4.zip",
-          "sha256": "c7b117d3ac2a73e4ccd5988d8361cf8a616a692e6b2721d33b9b6259a3cfc332"
+          "sha256": "cb773c6bbce960849e54666c44201dccd74128a7593c75b41484270361c02ee2"
         },
         "questionInPaper": "papers/ramsey-c4/paper.pdf#page=3"
       },
       "graphQuestion": "A network can be colored without a single-color loop through four distinct vertices, but adding any missing link forces one even after recoloring. How few neighbors can its busiest vertex have?",
-      "resultLocator": "Theorem 2 in §§2-3 for the disjoint sets and Theorem 1 in §§1 and 4-6 for the degree bound; §7 poses two open questions"
+      "resultLocator": "Theorem 2 in §§2-3 for the disjoint sets and Theorem 1 in §§1 and 4-6 for the degree bound; §10 poses two open questions"
     },
     {
       "id": "binary-probes",
@@ -136,24 +176,24 @@
       "title": "Minimum-cost binary identification with unknown polarity",
       "subtitle": "Optimal probe pairs and the value of adaptation under adversarial errors",
       "author": "Aron Homberg",
-      "preprintDate": "2026-12-18",
+      "preprintDate": "2026-12-19",
       "doi": null,
       "originType": "Generalization of a calibration problem",
       "question": "Which of two known situations is true, for example which way a pattern on a circle turns? Every yes-or-no test has a price, yes and no may be swapped without our knowing, and a few answers may be wrong. What is the cheapest way to reach a guaranteed correct decision?",
       "answer": "When every answer is right, the cheapest guarantee is a pair of tests affected by the same swap of yes and no. One has a known true answer and serves as a reference, and the other tells the two possibilities apart. If up to e answers can be wrong, a cheapest fixed list repeats this pair 2e + 1 times.",
-      "sourceQuestion": null,
+      "sourceQuestion": "What is the smallest budget that always lets us tell two known yes-or-no rules apart if each test costs a whole number of units (possibly zero), each group of tests can independently swap its labels for the entire run, and up to e individual replies across all groups may also be wrong?",
       "primaryProblemSource": null,
-      "originNote": "This question grew out of the calibration problem in Aron Homberg's research draft Disjoint Singer difference sets (16 December 2026, §7, Conditional result 6). Historical priority for this exact optimization problem remains unconfirmed.",
+      "originNote": "The question grew out of a calibration problem. If a sensor reports the opposite of what you expect, did the wheel turn backward or is the sensor wired in reverse? The paper generalizes that setting to any two known binary response rules with priced tests, independent unknown polarities per group of tests, and a bounded number of faulty replies.",
       "scope": "This holds for any number of test groups, each with its own possible swap. For a single group, §§4-5 also give the exact cost when each test can depend on earlier answers.",
       "references": [
         {
           "source": "Maharjan2022",
-          "role": "Related method",
-          "description": "Lemma 2 repeats a test until one answer wins and then updates the remaining error budget. It counts queries at equal cost."
+          "role": "Fault-tolerant decision trees",
+          "description": "Repeated voting gives an upper bound at equal prices. The lower-bound argument for AND also applies to exclusive or. Sections 5 and 10 develop the weighted case."
         },
         {
           "source": "Kenyon1990",
-          "role": "Fault model",
+          "role": "Boolean evaluation with adversarial errors",
           "description": "Allows a bounded total number of wrong test answers."
         },
         {
@@ -170,22 +210,32 @@
           "source": "Lenz2023",
           "role": "Related codes",
           "description": "Requires the same separation for different function values. Its encoder appends redundancy to a message; here the available probes determine the possible answer words."
+        },
+        {
+          "source": "Pelc2002",
+          "role": "Search with lies",
+          "description": "Distinguishes question prices, feedback in batches and Boolean evaluation."
+        },
+        {
+          "source": "Dumitriu2006",
+          "role": "Two batches",
+          "description": "Studies two rounds with freely chosen questions. In the wheel problem, the instrument limits the questions we can ask."
         }
       ],
       "files": {
         "pdf": {
           "path": "papers/binary-probes/paper.pdf",
-          "sha256": "b571ebfc146a670797bf2616fbdaae66cb826efe3e930fc63470d8a2b1125fcd"
+          "sha256": "3a63c78b89ba1d5f918d210e2c53c675b2c0687a52051d7dd50c6d57a0c8510c"
         },
         "html": {
           "path": "papers/binary-probes/paper.html",
-          "sha256": "c84b1948c9a3b2d1efb81199db6de4a1416823887ee44777d192c5ac1470a61f"
+          "sha256": "69e27382d821109b1b1a31823c555c25c1602f835586444d206e1f2148eb78b8"
         },
         "zip": {
           "path": "papers/binary-probes.zip",
-          "sha256": "558f3784229bd6a2793ce72fa2d161961ddd6e2441416981f2893c0cd6a49979"
+          "sha256": "79ec33041a76b7000effd91c7253433af3e647ab345b4a1e63de10d682461b17"
         },
-        "questionInPaper": "papers/binary-probes/paper.pdf#page=2"
+        "questionInPaper": "papers/binary-probes/paper.pdf#page=1"
       },
       "precursor": {
         "author": "Aron Homberg",
@@ -207,7 +257,7 @@
       "date": "2024-09-19",
       "dateType": "presentation",
       "venue": "5th Croatian Combinatorial Days, Zagreb",
-      "locator": "Slide 32 of 33, PDF p. 43, row q = 59",
+      "locator": "Slide 32 of 33, PDF p. 43, row q = 59, Tiling column",
       "doi": null,
       "doiUrl": null,
       "url": "https://www.grad.hr/crocodays/2024/pres_2024/Kr%C4%8Dadinac.pdf#page=43",
@@ -272,7 +322,7 @@
       "url": "https://arxiv.org/pdf/2612.23273v1#page=23",
       "recordUrl": "https://arxiv.org/abs/2612.23273v1",
       "pdfDate": "2026-12-16",
-      "doiStatus": "The arXiv record listed this DOI as pending on 17 December 2026."
+      "doiStatus": "The arXiv record listed this DOI as pending on 17 December 2026. Use the versioned URL."
     },
     "Hamming1950": {
       "title": "Error Detecting and Error Correcting Codes",
@@ -280,7 +330,7 @@
       "date": "1950-04",
       "dateType": "journal issue",
       "venue": "Bell System Technical Journal 29(2), 147-160",
-      "locator": "Separation of words in the presence of errors",
+      "locator": "§5, pp. 154-156",
       "doi": "10.1002/j.1538-7305.1950.tb00463.x",
       "doiUrl": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x",
       "url": "https://doi.org/10.1002/j.1538-7305.1950.tb00463.x"
@@ -302,7 +352,7 @@
       "date": "2022-12-14",
       "dateType": "publication",
       "venue": "FSTTCS 2022, LIPIcs 250, 26:1-26:11",
-      "locator": "Section 2, Lemma 2 and Observation 3, pp. 26:2-26:3",
+      "locator": "§2, Lemma 2 and Observation 3, pp. 26:2-26:3",
       "doi": "10.4230/LIPIcs.FSTTCS.2022.26",
       "doiUrl": "https://doi.org/10.4230/LIPIcs.FSTTCS.2022.26",
       "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol250-fsttcs2022/LIPIcs.FSTTCS.2022.26/LIPIcs.FSTTCS.2022.26.pdf#page=2",
@@ -335,7 +385,7 @@
       "authors": ["Zoltán Füredi"],
       "date": "1988",
       "dateType": "manuscript",
-      "venue": "Manuscript, revised 1990",
+      "venue": "Unpublished manuscript, revised 1990",
       "locator": "Theorem 3, p. 3",
       "doi": null,
       "doiUrl": null,
@@ -352,6 +402,117 @@
       "doi": "10.1006/jctb.1996.0052",
       "doiUrl": "https://doi.org/10.1006/jctb.1996.0052",
       "url": "https://doi.org/10.1006/jctb.1996.0052"
+    },
+    "haemers2021": {
+      "title": "Hoffman's ratio bound",
+      "authors": ["Willem H. Haemers"],
+      "date": "2021",
+      "dateType": "publication",
+      "venue": "Linear Algebra and its Applications",
+      "locator": "pp. 215-219",
+      "doi": "10.1016/j.laa.2021.02.010",
+      "doiUrl": "https://doi.org/10.1016/j.laa.2021.02.010",
+      "url": "https://doi.org/10.1016/j.laa.2021.02.010"
+    },
+    "decorte2013": {
+      "title": "Fourier analysis on finite groups and the Lovász theta-number of Cayley graphs",
+      "authors": ["Evan DeCorte", "David de Laat", "Frank Vallentin"],
+      "date": "2013",
+      "dateType": "preprint",
+      "venue": "arXiv",
+      "locator": "Theorem 2",
+      "doi": "10.48550/arXiv.1307.5703",
+      "doiUrl": "https://doi.org/10.48550/arXiv.1307.5703",
+      "url": "https://arxiv.org/abs/1307.5703"
+    },
+    "schrijver1979": {
+      "title": "A comparison of the Delsarte and Lovász bounds",
+      "authors": ["Alexander Schrijver"],
+      "date": "1979",
+      "dateType": "publication",
+      "venue": "IEEE Transactions on Information Theory",
+      "locator": "pp. 425-429",
+      "doi": "10.1109/TIT.1979.1056072",
+      "doiUrl": "https://doi.org/10.1109/TIT.1979.1056072",
+      "url": "https://doi.org/10.1109/TIT.1979.1056072"
+    },
+    "prosser2012": {
+      "title": "Exact Algorithms for Maximum Clique: A Computational Study",
+      "authors": ["Patrick Prosser"],
+      "date": "2012",
+      "dateType": "publication",
+      "venue": "Algorithms",
+      "locator": "Sections 2.4.1 and 4.3",
+      "doi": "10.3390/a5040545",
+      "doiUrl": "https://doi.org/10.3390/a5040545",
+      "url": "https://doi.org/10.3390/a5040545"
+    },
+    "lean2026": {
+      "title": "The Lean Language Reference",
+      "authors": ["Lean"],
+      "date": "2026-12-17",
+      "dateType": "accessed",
+      "venue": "Lean documentation",
+      "locator": "Tactic Reference, decide +kernel",
+      "doi": null,
+      "doiUrl": null,
+      "url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/"
+    },
+    "Bennett2018": {
+      "title": "Explicit bounds for primes in arithmetic progressions",
+      "authors": ["Michael A. Bennett", "Greg Martin", "Kevin O'Bryant", "Andrew Rechnitzer"],
+      "date": "2018",
+      "dateType": "journal volume",
+      "venue": "Illinois Journal of Mathematics 62(1-4), 427-532",
+      "locator": "Theorem 1.2, p. 431",
+      "doi": "10.1215/ijm/1552442669",
+      "doiUrl": "https://doi.org/10.1215/ijm/1552442669",
+      "url": "https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf#page=5"
+    },
+    "Furedi1994": {
+      "title": "Quadrilateral-free graphs with maximum number of edges",
+      "authors": ["Zoltán Füredi"],
+      "date": "1994",
+      "dateType": "proceedings",
+      "venue": "Proceedings of the Japan Workshop on Graph Theory and Combinatorics, Keio University, Yokohama, 13-22",
+      "locator": "Theorem 1.1, PDF p. 2",
+      "doi": null,
+      "doiUrl": null,
+      "url": "https://www.renyi.hu/~furedi/PUBS3/furedi_148b_C4-free_extended_abstract.pdf#page=2",
+      "doiStatus": "No DOI verified"
+    },
+    "Zhang2019": {
+      "title": "On three color Ramsey numbers R(C4, C4, K1,n)",
+      "authors": ["Xuemei Zhang", "Yaojun Chen", "T. C. Edwin Cheng"],
+      "date": "2019-02",
+      "dateType": "journal issue",
+      "venue": "Discrete Mathematics 342(2), 285-291",
+      "locator": "As recorded in Chen et al. (2025), Theorem 6.5, p. 307",
+      "doi": "10.1016/j.disc.2018.09.030",
+      "doiUrl": "https://doi.org/10.1016/j.disc.2018.09.030",
+      "url": "https://doi.org/10.1016/j.disc.2018.09.030"
+    },
+    "Pelc2002": {
+      "title": "Searching games with errors - fifty years of coping with liars",
+      "authors": ["Andrzej Pelc"],
+      "date": "2002-01-06",
+      "dateType": "journal issue",
+      "venue": "Theoretical Computer Science 270(1-2), 71-109",
+      "locator": "§2, p. 78 and §8.1, p. 99",
+      "doi": "10.1016/S0304-3975(01)00303-6",
+      "doiUrl": "https://doi.org/10.1016/S0304-3975(01)00303-6",
+      "url": "https://doi.org/10.1016/S0304-3975(01)00303-6"
+    },
+    "Dumitriu2006": {
+      "title": "The Two-Batch Liar Game over an Arbitrary Channel",
+      "authors": ["Ioana Dumitriu", "Joel Spencer"],
+      "date": "2006-08-01",
+      "dateType": "online publication",
+      "venue": "SIAM Journal on Discrete Mathematics 19(4), 1056-1064",
+      "locator": "Abstract and §1",
+      "doi": "10.1137/040617510",
+      "doiUrl": "https://doi.org/10.1137/040617510",
+      "url": "https://doi.org/10.1137/040617510"
     }
   }
 }

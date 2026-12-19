@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { posix } from "node:path";
 import { esc } from "./markup.ts";
-import { withMath } from "./math.ts";
+import { mathHtml } from "./math.ts";
 
 // VERIFIED: (tests/static.test.ts compares the cards, the explanations and About with each prospect and the derived
 // figures with the archived drawings; scripts/check-browser.ts steps through every explanation.)
@@ -23,7 +23,20 @@ export interface Prospect {
   answer: string;
   problem: { heading: string; statement: string; intro: string };
   steps: { title: string; paragraphs: string[]; figure: string; alt: string; caption: string }[];
+  // The release history and the FMR version of the original work, which the catalog must repeat.
+  revisions: { date: string; fmrVersion: string; note: string }[];
+  fmrVersionUsed: string;
 }
+// The site's own text uses plain dashes, quotes and apostrophes. The sealed guides keep their typography, as the papers
+// do, so the site converts what it takes from them.
+export const plainPunctuation = (text: string) =>
+  text
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    // A dash between words becomes a spaced hyphen; an en dash in a range becomes a plain one.
+    .replace(/\s*\u2014\s*/g, " - ")
+    .replace(/\u2013/g, "-")
+    .replace(/\u2026/g, "...");
 export const prospectFile = "prospect.md";
 const schema = "fmr-paper-prospect/2";
 const folder = (slug: string) => `papers/${slug}`;
@@ -52,7 +65,7 @@ function subsections(text: string) {
 }
 
 export function readProspect(slug: string): Prospect {
-  const text = readFileSync(`docs/${folder(slug)}/${prospectFile}`, "utf8");
+  const text = plainPunctuation(readFileSync(`docs/${folder(slug)}/${prospectFile}`, "utf8"));
   const parts = text.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (!parts) throw new Error("Prospect without frontmatter: " + slug);
   const front = Bun.YAML.parse(parts[1]!) as {
@@ -66,6 +79,8 @@ export function readProspect(slug: string): Prospect {
     answer: string;
     problem: { heading: string; statement: string; intro: string };
     illustrations: { step: number; path: string; sha256: string }[];
+    revisions: { date: string; fmr_version: string; note: string }[];
+    fmr_version_used: string;
   };
   if (front.schema !== schema || front.slug !== slug)
     throw new Error(`Prospect of ${slug} is not ${schema} for that paper`);
@@ -118,12 +133,27 @@ export function readProspect(slug: string): Prospect {
     answer: front.answer,
     problem: front.problem,
     steps,
+    revisions: (front.revisions ?? []).map((r) => ({
+      date: r.date,
+      fmrVersion: r.fmr_version,
+      note: r.note,
+    })),
+    fmrVersionUsed: front.fmr_version_used,
   };
 }
 
 // The inline Markdown the guides use: code, strong and emphasis, and links, which resolve from the paper's folder.
+// Bold may wrap math, as in **none of length $25$**, so the Markdown is read with each formula held as a placeholder
+// and the formulas are set afterwards; splitting at the formulas first left both halves of the bold unmatched.
 export function inline(text: string, slug: string) {
-  return withMath(text, (part) => markdown(part, slug));
+  const formulas: string[] = [];
+  const held = text.replace(
+    /\$([^$]+)\$/g,
+    (_, tex: string) => `\uE000${formulas.push(tex) - 1}\uE000`,
+  );
+  return markdown(held, slug).replace(/\uE000(\d+)\uE000/g, (_, i: string) =>
+    mathHtml(formulas[Number(i)]!),
+  );
 }
 function markdown(text: string, slug: string) {
   return esc(text)

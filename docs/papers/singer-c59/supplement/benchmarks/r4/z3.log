@@ -1,0 +1,14 @@
+
+[z3]
+Z3 5.5.0
+literal B24, 480 distinct occupied cells sat
+repeated shift unsat
+distinct shifts colliding at cell 52 unsat
+noncanonical representative of 0 unsat
+Z3 5.5.0
+order_and_deadline 897 rows, UNSAT at 10 and exactly 4 solutions at 11
+order_only 1029 rows, UNSAT at 10 and exactly 1 solution at 11
+deadline_only 3336 rows, UNSAT at 13 and exactly 223 solutions at 14
+neither 3468 rows, UNSAT at 13 and exactly 182 solutions at 14
+
+Passed z3

@@ -4,7 +4,7 @@
     "domain": "combinatorics",
     "title": "The maximum packing of the Singer tile C59 is 24",
     "keywords": "Singer C59 C 59 cyclic packing shifts translates disjoint difference sets circular symmetry optimization 24 enumeration Z3 8260 optimal packings nine classes full tiling",
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "author": "Aron Homberg",
     "revisions": [
       {
@@ -20,12 +20,27 @@
       {
         "date": "2026-12-18",
         "fmrVersion": "0.5.46",
-        "note": "Lean now also checks the construction from a cubic field and its reduction to the twenty marks, and new sections cover the tiling question, graph bounds and run times."
+        "note": "This edition explains the reduction to 20 marks, compares search methods, reports verification costs and asks when the ordering rule generalizes."
+      },
+      {
+        "date": "2026-12-18",
+        "fmrVersion": "0.5.56",
+        "note": "The comparison covers every nonzero multiplier up to sign at orders 17 and 41. A counting argument explains a tie at order 8. Lean now checks that the labels cover all normalized classical blocks at order 59."
+      },
+      {
+        "date": "2026-12-19",
+        "fmrVersion": "0.5.59",
+        "note": "The reading guide now states the source question separately from its explanation, uses a worked example with labeled diagrams and specifies when the applications fit the model."
+      },
+      {
+        "date": "2026-12-19",
+        "fmrVersion": "0.5.60",
+        "note": "The abstract distinguishes the packing maximum from the enumeration of optimal arrangements. The guide explains why equal labels need not mean a collision. The Fourier notation has been reset."
       }
     ],
     "html": "paper.html",
     "pdf": "paper.pdf",
-    "sha256": "c1f14fe191f44512dc28d058f4dd7dba99825f3f8860dcfd5a33d7fc171215ca",
+    "sha256": "11a9efb90c1ccc67b0836c44d7413f3a88b7a7437023715dc52d53c29741520b",
     "sessionId": "2026-12-16",
     "citation": "supplement/citation.bib",
     "moved": {
@@ -39,7 +54,7 @@
     "domain": "graph-theory",
     "title": "The minimum maximum degree of multicolor Ramsey co-critical graphs for the four-cycle",
     "keywords": "Ramsey C4 four cycle cycles coloring colour multicolour graph theory extremal combinatorics discrete mathematics disjoint Singer difference sets asymptotic bound",
-    "date": "2026-12-18",
+    "date": "2026-12-19",
     "author": "Aron Homberg",
     "revisions": [
       {
@@ -56,11 +71,26 @@
         "date": "2026-12-18",
         "fmrVersion": "0.5.46",
         "note": "Proof review added an example to the definition, a sharper lower-bound count and two open questions, and the paper now states precisely what Lean checks."
+      },
+      {
+        "date": "2026-12-19",
+        "fmrVersion": "0.5.57",
+        "note": "The paper sharpens the degree estimates, gives exact Ramsey numbers for stars, illustrates the block argument and extends the Lean path count."
+      },
+      {
+        "date": "2026-12-19",
+        "fmrVersion": "0.5.59",
+        "note": "Sections 1 and 4 now include the six-point and 31-slot examples. The illustrated guide separates the source question from its explanation and states the assumptions for scheduling and solver tests."
+      },
+      {
+        "date": "2026-12-19",
+        "fmrVersion": "0.5.60",
+        "note": "The abstract states the degree bound and the construction. The notation for section references is consistent. The guide now keeps the same line styles for both colors when adding a link."
       }
     ],
     "html": "paper.html",
     "pdf": "paper.pdf",
-    "sha256": "c7b117d3ac2a73e4ccd5988d8361cf8a616a692e6b2721d33b9b6259a3cfc332",
+    "sha256": "cb773c6bbce960849e54666c44201dccd74128a7593c75b41484270361c02ee2",
     "sessionId": "2026-12-16",
     "citation": "citation.bib",
     "moved": {
@@ -73,8 +103,8 @@
     "slug": "binary-probes",
     "domain": "information-theory",
     "title": "Minimum-cost binary identification with unknown polarity",
-    "keywords": "binary probes probe pairs polarity adversarial errors adaptive adaptation nonadaptive decision theory coding cost signal sensor optimization noisy noise optimal testing algorithms Z3",
-    "date": "2026-12-18",
+    "keywords": "binary probes probe pairs polarity adversarial errors adaptive adaptation nonadaptive decision theory coding cost signal sensor optimization noisy noise optimal testing algorithms Z3 weighted Boolean evaluation XOR batch complexity",
+    "date": "2026-12-19",
     "author": "Aron Homberg",
     "revisions": [
       {
@@ -91,11 +121,31 @@
         "date": "2026-12-18",
         "fmrVersion": "0.5.46",
         "note": "A direct search on the marked circle now confirms the adaptive budgets, and the paper compares its result with two related works and poses two open questions."
+      },
+      {
+        "date": "2026-12-19",
+        "fmrVersion": "0.5.57",
+        "note": "Both earlier questions are resolved. The revision proves when switching sensors saves money and how many rounds fit a budget. Lean now checks adaptive testing in the original model."
+      },
+      {
+        "date": "2026-12-19",
+        "fmrVersion": "0.5.58",
+        "note": "Clarified three proof steps and the wheel example, credited the reviewer and revised the reading guide. The mathematical results are unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "fmrVersion": "0.5.59",
+        "note": "The abstract now states the original question. The guide clarifies the wheel diagrams, both adaptive branches, the equal-price case and the assumptions behind the applications. The mathematical results are unchanged."
+      },
+      {
+        "date": "2026-12-19",
+        "fmrVersion": "0.5.60",
+        "note": "The abstract states the cost and batch results directly. The decision tree and plot now share the paper's visual style. The guide distinguishes a faulty reply from a persistent reversal."
       }
     ],
     "html": "paper.html",
     "pdf": "paper.pdf",
-    "sha256": "558f3784229bd6a2793ce72fa2d161961ddd6e2441416981f2893c0cd6a49979",
+    "sha256": "79ec33041a76b7000effd91c7253433af3e647ab345b4a1e63de10d682461b17",
     "sessionId": "2026-12-16",
     "citation": "citation.bib",
     "moved": {
