@@ -46,7 +46,7 @@ question: "How cheaply can we tell which way a wheel turned if the sensor may li
 context: "Binary identification means telling two possible states apart with yes-or-no tests, here the two directions in which a wheel can turn. Every test has a price, and minimum cost means the cheapest plan in the worst case. Unknown polarity means that the sensor's yes and no may be swapped. The paper also allows a bounded number of wrong answers."
 problem:
   heading: "The sensor problem"
-  origin: "Aron Homberg traces this question to a calibration problem in his research draft Disjoint Singer difference sets, section 7, Conditional result 6. The paper generalizes that example to two possible states and a choice of priced tests."
+  origin: "Aron Homberg traces this question to a calibration problem in his research draft Disjoint Singer difference sets, section 7, Conditional result 6. The paper generalizes that example to two possible states and a choice of priced tests. The 20 dots of its wheel are the Singer tile C59 from his published preprint on the maximum packing of that tile."
   stated_by: "Aron Homberg"
   date: "2026-12-16"
   intro: "A motor turns a wheel with $20$ dots on $1{,}180$ positions, but we do not know in which direction. A sensor reads one position and answers yes for a dot or no for a blank. It may be wired the wrong way round for the whole run, and one answer may simply be wrong. Each test costs time. What is the cheapest way to be sure of the direction?"
@@ -193,6 +193,8 @@ A plan fixed in advance needs $12$ units of cost. Choosing each test after seein
 
 A motor turns a wheel with $20$ dots spread over $1{,}180$ positions. It always turns the same way, but we do not know which: forward or backward. A sensor looks at one position and answers yes for a dot or no for a blank.
 
+The dots are not arbitrary. They are the Singer tile $C_{59}$: the classical Singer difference set of order $59$, condensed to $20$ marks on these $1{,}180$ positions. The pattern has no symmetry: no turn maps it onto itself, and its mirror image matches none of its turns.
+
 Before each test the wheel returns home, with a dot at position $0$ and blanks at $1$ and $2$. A test turns the wheel by a chosen number of steps and reads one position. What is the cheapest set of tests that reveals the direction?
 
 ![A wheel with 20 dots on 1,180 positions. A sensor points at the top, where the home dot at position 0 sits. A close-up shows a dot at 0 and blanks at 1, 2 and 3.](supplement/prospect/binary-probes-1.svg)
@@ -297,7 +299,7 @@ The written proof explains why the original tests reduce to counting votes. The 
 
 What is the minimum worst-case cost of telling two known response rules apart when tests have prices, labels can be reversed and a bounded number of answers may be wrong?
 
-Aron Homberg traces this question to a calibration problem in his research draft Disjoint Singer difference sets, section 7, Conditional result 6. The paper generalizes that example to two possible states and a choice of priced tests.
+Aron Homberg traces this question to a calibration problem in his research draft Disjoint Singer difference sets, section 7, Conditional result 6. The paper generalizes that example to two possible states and a choice of priced tests. The 20 dots of its wheel are the Singer tile $C_{59}$ from his published preprint on [the maximum packing of that tile](https://cognitevo.aron-homberg.de/?paper=singer-c59).
 
 Aron Homberg · 2026-12-16
 
