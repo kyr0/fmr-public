@@ -17,6 +17,10 @@ test("HEAD reports the headers of GET without a body", async () => {
 
 test("only published files and read methods are served", async () => {
   expect((await request("/")).headers.get("content-type")).toStartWith("text/html");
+  // The user asked for a robots.txt that lets the bots crawl the site: it admits every crawler everywhere.
+  const robots = await request("/robots.txt");
+  expect(robots.headers.get("content-type")).toStartWith("text/plain");
+  expect(await robots.text()).toBe("User-agent: *\nAllow: /\n");
   for (const path of ["/package.json", "/%2e%2e/package.json", "/.nojekyll", "/papers"])
     expect((await request(path)).status).toBe(404);
   expect((await request("/", "POST")).status).toBe(405);

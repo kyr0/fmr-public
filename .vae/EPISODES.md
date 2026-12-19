@@ -32,17 +32,8 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T08:25:31Z s=85d60d5e FINDING scripts/papers.py|citation check learn=none: the check ignores BibTeX braces; python3 scripts/papers.py verifies all three revision-3 archives
 2026-12-18T08:25:31Z s=85d60d5e FINDING src/style.css|.origin-credit .institution learn=none: the separator is generated before the institution, which takes its own line without it in narrow cards; checked on 360 and 1280 px screenshots
 2026-12-18T08:25:31Z s=85d60d5e FINDING src/explainers.json|binary-probes applications learn=none: removed; motion control and digital communications remain, each checked against the revision-3 model
-2026-12-18T08:34:39Z s=85d60d5e FINDING src/main.ts|About contents marking learn=test: the current section is measured on scrolled frames with a line that slides to the bottom near the end, and a clicked entry stays marked until the reader scrolls
-2026-12-18T08:34:39Z s=85d60d5e FINDING src/style.css|.stage > .motion learn=test: the ring layer ends 1px above the stage bottom; check-browser.ts compares every ring centre with its dot and fails by 1px without the fix
-2026-12-18T08:36:48Z s=85d60d5e DONE fp=28b4e550243f cov=84.2% paths=ARCH.md,docs/404.html,docs/directory.js,docs/index.html(+90)
-2026-12-18T08:43:30Z s=85d60d5e FAIL tests.e2e.1
-2026-12-18T08:44:16Z s=85d60d5e DONE fp=ca2f8e508ac0 cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
 2026-12-18T08:44:16Z s=85d60d5e FINDING src/style.css|.card-footer.actions learn=none: narrow footers put Read paper on its own line, then drop the Share label and the button icons; measured scrollWidth equals clientWidth at 320 and 390 px for car
 2026-12-18T08:44:16Z s=85d60d5e FINDING README.md|paper links learn=none: links point to paper.html and paper.pdf; the prose check passes
-2026-12-18T08:44:41Z s=85d60d5e DONE fp=b2c1ff5322c3 cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
-2026-12-18T08:49:43Z s=85d60d5e DONE fp=0310d524977f cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
-2026-12-18T09:15:16Z s=85d60d5e FAIL prose
-2026-12-18T09:18:21Z s=85d60d5e DONE fp=776b27597b20 cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
 2026-12-18T09:18:21Z s=85d60d5e FINDING scripts/preview.ts|README header learn=none: the header capture removes the card and restores the single-column flex layout; the re-rendered header shows the subtitle under the title
 2026-12-18T09:19:13Z s=85d60d5e DONE fp=16a44e537c74 cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
 2026-12-18T09:21:20Z s=85d60d5e DONE fp=8e3b12181427 cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
@@ -106,3 +97,12 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-19T06:36:27Z s=85d60d5e FAIL lint
 2026-12-19T06:37:09Z s=85d60d5e DONE fp=05187ffa85e9 cov=87.0% paths=ARCH.md,docs/index.html,docs/papers.json,docs/papers/binary-probes/START.md(+86)
 2026-12-19T07:09:35Z s=85d60d5e DONE fp=dcb5855010e3 cov=87.0% paths=ARCH.md,docs/index.html,docs/papers.json,docs/papers/binary-probes/START.md(+86)
+2026-12-19T08:04:50Z s=85d60d5e DONE fp=056fae086d79 cov=82.2% paths=ARCH.md,docs/index.html,docs/papers.json,docs/problem-origins.json(+14)
+2026-12-19T14:15:13Z s=85d60d5e DONE fp=422d4a484562 cov=85.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+24)
+2026-12-19T14:15:13Z s=85d60d5e FINDING src/main.ts|About contents marking learn=test: the current section is measured on scrolled frames with a line that slides to the bottom near the end, and a clicked entry stays marked until the reader scrolls
+2026-12-19T14:16:07Z s=85d60d5e DONE fp=00b60c6492fc cov=85.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+24)
+2026-12-19T14:16:07Z s=85d60d5e FINDING src/style.css|.stage > .motion learn=test: the ring layer ends 1px above the stage bottom; check-browser.ts compares every ring centre with its dot and fails by 1px without the fix
+2026-12-19T14:20:24Z s=85d60d5e DONE fp=ff39177f0e1e cov=85.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+24)
+2026-12-19T14:21:40Z s=85d60d5e DONE fp=214fba9760a3 cov=85.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+24)
+2026-12-19T14:23:12Z s=85d60d5e DONE fp=32008be2fbab cov=85.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+24)
+2026-12-19T14:23:12Z s=85d60d5e FINDING src/style.css|footer .made-with learn=none: a single size in one rule; the footer's other entries already use the inherited size, and no rule kind can tell a label from secondary text

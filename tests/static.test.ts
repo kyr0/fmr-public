@@ -31,7 +31,7 @@ test("initial document contains the complete directory without running JS", () =
   expect(doc.querySelectorAll("li.paper")).toHaveLength(catalog.length);
   expect(doc.querySelectorAll(".filters button")).toHaveLength(Object.keys(domains).length + 1);
   expect(doc.querySelectorAll("#about .about-body > h3").length).toBeGreaterThanOrEqual(9);
-  // The About text is served as written, with the metrics filled in where it marks them.
+  // The About text is served as written, with its icons and figures set where it names them.
   for (const part of readFileSync("src/about.html", "utf8")
     .trim()
     .split(/<!-- [^>]+ -->/))
@@ -65,7 +65,8 @@ test("all rendered paths are portable and resolve, including inline icons", () =
         "creativecommons.org",
         "x.com",
         "www.linkedin.com",
-        // The user asked to name defuss-vae in About, which links to its repository.
+        // The user asked to name defuss-vae in About, with a link to its site.
+        "vae.defuss.org",
         "github.com",
         "bsky.app",
         "wa.me",
@@ -91,7 +92,8 @@ test("all rendered paths are portable and resolve, including inline icons", () =
   for (const match of css.matchAll(/url\(["']?([^)"']+)["']?\)/g)) {
     expect(existsSync("docs/" + match[1])).toBe(true);
   }
-  expect(html).not.toContain("defuss.org");
+  // Nothing loads from the component library's site; the one mention is the link to defuss-vae that the user asked for.
+  expect(html.replaceAll('href="https://vae.defuss.org"', "")).not.toContain("defuss.org");
   expect(readFileSync("docs/CNAME", "utf8")).toBe("cognitevo.aron-homberg.de\n");
   expect(existsSync("docs/.nojekyll")).toBe(true);
 });
@@ -145,6 +147,11 @@ test("metadata, combined BibTeX and machine-readable index match the cards", () 
   const citations = readFileSync("docs/citations.bib", "utf8");
   const license = "https://creativecommons.org/licenses/by/4.0/";
   expect(doc.querySelector("footer a[rel~=license]")!.getAttribute("href")).toBe(license);
+  // The user asked for a small credit in the footer that links to the VAE site.
+  const credit = doc.querySelector("footer > .made-with > a")!;
+  expect(credit.textContent).toBe("Engineered with VAE");
+  expect(credit.getAttribute("href")).toBe("https://vae.defuss.org");
+  expect(credit.getAttribute("target")).toBe("_blank");
   expect(jsonLD.mainEntity.numberOfItems).toBe(catalog.length);
   expect(items).toHaveLength(catalog.length);
   for (const [i, p] of catalog.entries()) {
@@ -177,36 +184,53 @@ test("search results and link previews describe the site at its public address",
   expect(image.readUInt16BE(frame + 7)).toBe(Number(meta("og:image:width")));
 });
 
-test("average badges and About use the same timed cohort", () => {
-  const publication = JSON.parse(readFileSync("docs/session.json", "utf8"));
-  for (const slug of publication.paperSlugs) {
-    const badge = doc.querySelector("#paper-" + slug + " a.average")!;
-    expect(badge.textContent).toBe("~4h avg.");
-    expect(badge.getAttribute("aria-label")).toContain("Average research time per paper");
-    expect(badge.getAttribute("data-about")).toBe("numbers");
-  }
-  const section = doc.querySelector("#about-page-science .research-session")!;
-  expect(section.querySelector(".session-date")?.textContent).toBe("METRICS");
-  expect(section.querySelector("h3")?.textContent).toBe("Cognitevo in numbers");
-  expect(Array.from(section.querySelectorAll(".session-facts dd"), (el) => el.textContent)).toEqual(
-    ["3", "12h 28m", "4h 09m"],
+// The user asked for a robots.txt that lets the bots crawl the site; tests/serve.test.ts checks its text.
+test("the directory does not opt out of indexing", () => {
+  expect(existsSync("docs/robots.txt")).toBe(true);
+  expect(doc.querySelector('meta[name="robots"]')).toBeNull();
+});
+
+// The user asked for a block directly above the footer of every page, with the portrait, modelled on the one of the
+// VAE site: who does the research, and how to commission it.
+test("a consulting block with the author's portrait stands directly above the footer", () => {
+  const block = doc.querySelector("footer")!.previousElementSibling!;
+  expect(block.matches("section.mk-cta.consult")).toBe(true);
+  expect(doc.querySelectorAll(".consult")).toHaveLength(1);
+  // It lies outside the directory and the About view, so it shows with either.
+  expect(block.closest("main, #about, #papers")).toBeNull();
+  const title = block.querySelector("h2")!;
+  expect(title.textContent).toBe("Open Research with FMR");
+  expect(block.getAttribute("aria-labelledby")).toBe(title.id);
+  expect(block.querySelector(".mk-cta-desc")!.textContent).toStartWith(
+    "Aron is a freelance AI researcher with over 25 years of professional software engineering",
   );
-  expect(publication).toMatchObject({
-    papers: 3,
-    active: 44856,
-    elapsed: 86480,
-    meanSeconds: 14952,
-  });
-  expect(section.querySelector("details, .timeline")).toBeNull();
-  for (const name of [
-    "index.html",
-    "papers.json",
-    "session.json",
-    "llms.txt",
-    "problem-origins.json",
-  ]) {
+  expect(block.querySelector(".mk-cta-note")!.textContent).toBe(
+    "I offer frontier research in STEM domains for novel discoveries using FMR.",
+  );
+  const link = block.querySelector("a.btn")!;
+  expect(link.textContent).toBe("Talk to Aron on LinkedIn");
+  expect(link.getAttribute("href")).toBe("https://www.linkedin.com/in/aronhomberg/");
+  expect(link.getAttribute("target")).toBe("_blank");
+  // The portrait is a JPEG of the size the page announces, so the block keeps its place while it loads.
+  const img = block.querySelector("img")!;
+  expect(img.getAttribute("alt")).toBe("Portrait of Aron Homberg");
+  const photo = readFileSync("docs/" + img.getAttribute("src"));
+  expect([...photo.subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
+  const frame = photo.indexOf(Buffer.from([0xff, 0xc0]));
+  const progressive = photo.indexOf(Buffer.from([0xff, 0xc2]));
+  const at = frame >= 0 ? frame : progressive;
+  expect(photo.readUInt16BE(at + 5)).toBe(Number(img.getAttribute("height")));
+  expect(photo.readUInt16BE(at + 7)).toBe(Number(img.getAttribute("width")));
+});
+
+// The user asked to remove "Cognitevo in numbers": after several revisions per paper, the research time of the first
+// session no longer describes the papers. Nothing on the site states it any more.
+test("no page or data file states a research time", () => {
+  expect(doc.querySelector(".average, .research-session, #about-numbers")).toBeNull();
+  expect(existsSync("docs/session.json")).toBe(false);
+  for (const name of ["index.html", "papers.json", "llms.txt", "problem-origins.json"]) {
     expect(readFileSync("docs/" + name, "utf8")).not.toMatch(
-      /tokens?|o200k|12h 28m shared|31 exchanges|How the figures were calculated|Three preprints in just over 24 hours/i,
+      /research time|in numbers|\bavg\b|session\.json|sessionId|tokens?|o200k|31 exchanges/i,
     );
   }
   expect(readdirSync("docs", { recursive: true })).not.toContainEqual(
@@ -217,7 +241,7 @@ test("average badges and About use the same timed cohort", () => {
 test("each card names its subfield above the title and labels the result as the proven answer", () => {
   for (const p of catalog) {
     const title = doc.querySelector("#paper-" + p.slug + " .card-title")!;
-    const badge = title.previousElementSibling!;
+    const badge = title.parentElement!.previousElementSibling!;
     expect(badge.className).toBe("badge goal");
     // The user asked for a short badge that names the subfield; the explanation keeps the question as its heading. The
     // browser check makes sure that each badge keeps to one line on a phone.
@@ -226,7 +250,12 @@ test("each card names its subfield above the title and labels the result as the 
       prospects.get(p.slug)!.question,
     );
     const result = doc.querySelector("#paper-" + p.slug + " .card-description")!;
-    const heading = result.previousElementSibling!;
+    // A copy review found that the guides' answers do not always open with the answer to the problem statement, so
+    // the direct answer from the origin data stands between the heading and the guide's answer.
+    const verdict = result.previousElementSibling!;
+    expect(verdict.matches("p.card-verdict")).toBe(true);
+    expect(verdict.textContent).toBe(textOf(origins.papers.find((o) => o.id === p.slug)!.verdict));
+    const heading = verdict.previousElementSibling!;
     expect(heading.matches("h3.solution")).toBe(true);
     expect(heading.textContent).toBe("Proven answer:");
     expect(heading.querySelector("use")!.getAttribute("href")).toBe("#i-CircleCheck");
@@ -270,12 +299,21 @@ test("the hero cards offer research, championing and reviews in order, each with
     "#i-Medal",
     "#i-PenPage",
   ]);
-  const champion = items[1]!.textContent!.replace(/\s+/g, " ");
-  expect(champion).toContain("Become the second author. You can champion a preprint by");
-  expect(items[1]!.querySelector("p strong")!.textContent).toBe("Become the second author.");
-  expect(items[2]!.textContent).toContain(
-    "publish your review here and leave a mark with your name.",
-  );
+  // The user asked to improve the three texts and to set their most important terms in bold. Each says what the
+  // reader does and what follows, as the terms on Get involved state it.
+  expect(items.map((li) => li.querySelector("p")!.textContent)).toEqual([
+    // The first is a collaboration, in the user's wording: an earlier text read as authorship without work.
+    "Collaborate with me on your research project. We use FMR to find novel solutions, at my expense, and you become the primary author.",
+    "Become the second author. Verify a preprint, write a professional review of two or more pages and champion it publicly.",
+    "Send me your feedback or questions on any preprint. If you wish, I publish your review here and you leave a mark with your name.",
+  ]);
+  expect(
+    items.map((li) => Array.from(li.querySelectorAll("p strong"), (b) => b.textContent)),
+  ).toEqual([
+    ["Collaborate with me", "primary author"],
+    ["Become the second author.", "professional review"],
+    ["feedback or questions", "publish your review here"],
+  ]);
   for (const id of ["i-Flask", "i-Medal", "i-PenPage"])
     expect(doc.getElementById(id)).not.toBeNull();
   // The calls to action and their process dialogs show the same icons, and no emoji is left.
@@ -309,6 +347,99 @@ test("About states the degree that reviewers and champions need, the hero does n
   }
 });
 
+// The user asked for design elements and visualizations on the About pages in place of long running text.
+test("the About pages set their text in tiles, step lists, comparison cards and figures", () => {
+  const page = (id: string) => doc.getElementById("about-page-" + id)!;
+  const texts = (root: Pick<ReturnType<typeof page>, "querySelectorAll">, selector: string) =>
+    Array.from(root.querySelectorAll(selector), (e) => e.textContent!.replace(/\s+/g, " ").trim());
+  // Vision: the name in three tiles, the loop in four steps, what the project builds on, the questions FMR asks.
+  const vision = page("vision");
+  expect(texts(vision, ".about-trio .about-syllable")).toEqual(["Cogn", "It", "Evo"]);
+  expect(texts(vision, ".about-trio strong")).toEqual(["Cognition", "Iteration", "Evolution"]);
+  expect(texts(vision, ".about-loop .mk-process-step-title")).toEqual([
+    "Explore",
+    "Compare",
+    "Keep",
+    "Improve",
+  ]);
+  // A drawing stands in front of each step, as the user asked.
+  expect(
+    Array.from(vision.querySelectorAll(".about-loop .mk-process-step-body"), (b) =>
+      b.firstElementChild!.getAttribute("data-art"),
+    ),
+  ).toEqual(["step-explore", "step-compare", "step-keep", "step-improve"]);
+  // The user found "My ultimate goal" too bold.
+  expect(doc.getElementById("about-goal")!.textContent).toBe("My long-term goal");
+  expect(vision.textContent).not.toContain("ultimate goal");
+  expect(vision.querySelectorAll(".about-cards > li")).toHaveLength(3);
+  expect(
+    Array.from(
+      vision.querySelectorAll(".about-cards a"),
+      (a) => new URL(a.getAttribute("href")!).hostname,
+    ),
+  ).toEqual(["www.linkedin.com", "vae.defuss.org"]);
+  expect(vision.querySelectorAll(".about-checks > li")).toHaveLength(7);
+  // Get involved: one card per offer under its heading, with its steps, what the reader becomes and one email button.
+  const offers = [
+    ["about-research", "Primary author", "Research%20with%20FMR"],
+    ["about-champions", "Second author", "Champion%20a%20preprint"],
+    ["about-feedback", "Your review, published here", "Review%20a%20preprint"],
+  ] as const;
+  for (const [id, outcome, subject] of offers) {
+    const offer = doc.getElementById(id)!.nextElementSibling!;
+    expect(offer.matches(".about-offer")).toBe(true);
+    expect(offer.querySelectorAll(".mk-process-step").length).toBeGreaterThanOrEqual(2);
+    expect(offer.querySelector(".about-offer-side dd")!.textContent).toBe(outcome);
+    const mail = offer.querySelectorAll('a[href^="mailto:"]');
+    expect(mail).toHaveLength(1);
+    expect(mail[0]!.matches(".about-offer-side a.btn")).toBe(true);
+    expect(mail[0]!.getAttribute("href")).toEndWith("?subject=Cognitevo%3A%20" + subject);
+  }
+  // Science: a sketch beside the text that says it is no data, and the reading note before the capability cards.
+  const science = page("science");
+  const sketch = science.querySelector(".about-split .about-figure")!;
+  expect(sketch.querySelector("svg title")!.textContent).toContain("Pareto front");
+  expect(sketch.querySelector("figcaption")!.textContent).toContain("A sketch, not measured data.");
+  const note = science.querySelector(".about-callout")!;
+  expect(note.textContent!.replace(/\s+/g, " ")).toContain(
+    "subject to further experimental evaluation",
+  );
+  const list = note.nextElementSibling!;
+  // The user asked for a number before each name, a check in each status and a drawing in each card's corner. The
+  // list is ordered, and the styles count its entries.
+  expect(list.matches("ol.about-capabilities")).toBe(true);
+  const capabilities = list.querySelectorAll(".about-capability");
+  expect(capabilities).toHaveLength(11);
+  const drawn = new Set<string>();
+  for (const c of capabilities) {
+    expect(c.querySelector(".about-capability-head strong")!.textContent).toBeTruthy();
+    expect(c.querySelector(".badge")!.textContent!.trim()).toBeTruthy();
+    expect(c.querySelector(".badge > svg.icon use")!.getAttribute("href")).toBe("#i-Check");
+    const art = c.querySelector(".about-capability-head > svg.about-art")!;
+    expect(art.getAttribute("data-art")).toStartWith("cap-");
+    expect(art.getAttribute("aria-hidden")).toBe("true");
+    drawn.add(art.innerHTML);
+    expect(texts(c, "dt")).toEqual(["LLM without FMR", "What FMR adds"]);
+    for (const dd of c.querySelectorAll("dd")) expect(dd.textContent!.trim()).toEndWith(".");
+  }
+  expect(drawn.size).toBe(11);
+  // Motivation: the two mirrored questions and the drawing of two paths to one point.
+  const motivation = page("motivation");
+  expect(texts(motivation, ".about-mirror .about-kicker")).toEqual([
+    "From me to it",
+    "From it to me",
+  ]);
+  // The three points are numbered like the capabilities.
+  expect(motivation.querySelectorAll("ol.about-ifs > li")).toHaveLength(3);
+  const paths = motivation.querySelector(".about-figure-wide")!;
+  expect(paths.querySelectorAll("svg .fig-path")).toHaveLength(2);
+  expect(paths.querySelector("figcaption")!.textContent).toContain("through reasoning alone");
+  // Every drawing has a name, and no placeholder of the source is left in the page.
+  for (const svg of doc.querySelectorAll(".about-figure svg"))
+    expect(svg.querySelector("title")!.textContent).toBeTruthy();
+  expect(doc.getElementById("about")!.innerHTML).not.toContain("<!--");
+});
+
 // The user asked for the possible real-world applications under the proven answer, one sentence each; the guides of
 // the later revisions, integrated as published, may add a second sentence on an application's assumptions.
 test("each card lists possible real-world applications under its proven answer, led by their field", () => {
@@ -339,8 +470,24 @@ test("each card lists possible real-world applications under its proven answer, 
 test("each card explains its title's terms under a Context heading, between the title and the problem", () => {
   for (const p of catalog) {
     const title = doc.querySelector("#paper-" + p.slug + " .card-title")!;
-    const link = title.nextElementSibling!;
-    const head = link.nextElementSibling!;
+    // The user asked for a large Read paper button beside each title, because readers overlooked the one in the footer.
+    const read = title.nextElementSibling!;
+    expect(read.matches(".card-heading > a.btn.read-paper")).toBe(true);
+    expect(read.textContent).toBe("Read paper");
+    expect(read.getAttribute("href")).toBe("papers/" + p.slug + "/" + p.html);
+    expect(read.getAttribute("target")).toBe("_blank");
+    expect(read.getAttribute("aria-label")).toBe(`Read paper: ${p.title}, opens in a new tab`);
+    const link = title.parentElement!.nextElementSibling!;
+    expect(link.matches("a.title-link")).toBe(true);
+    // The card opens its illustrated guide; a link under the title says so and names the number of steps.
+    const guide = link.nextElementSibling!;
+    expect(guide.matches("a.explain-open")).toBe(true);
+    expect(guide.getAttribute("data-dialog")).toBe("explain-" + p.slug);
+    expect(guide.getAttribute("href")).toBe("#explain-" + p.slug);
+    expect(guide.textContent).toBe(
+      `Explained in ${prospects.get(p.slug)!.steps.length} illustrated steps`,
+    );
+    const head = guide.nextElementSibling!;
     expect(head.matches("h3.context-head")).toBe(true);
     expect(head.textContent).toBe("Context:");
     expect(head.nextElementSibling!.matches("p.card-context")).toBe(true);
@@ -546,7 +693,7 @@ test("each paper's explanation shows the steps and drawings of its prospect on t
 });
 
 // The user asked for the About pages in the masthead after Papers, without Discoveries and Applications, which the
-// cards answer, and for the research metrics as the last section of Science.
+// cards answer.
 test("the masthead links to the papers and each About page, which follow in that order", () => {
   const about = doc.getElementById("about")!;
   expect(about.textContent).not.toContain("Cogitevo");
@@ -567,14 +714,12 @@ test("the masthead links to the papers and each About page, which follow in that
     expect(page.querySelector(".about-subtitle")!.textContent).not.toBe("");
     // The contents list exactly the page's own headings, in order, and each entry targets its heading on the page.
     const headings = Array.from(
-      page.querySelectorAll(
-        ".about-body > h3[id], .about-body > h4[id], .about-body > .research-session",
-      ),
+      page.querySelectorAll(".about-body > h3[id], .about-body > h4[id]"),
     );
     const entries = Array.from(page.querySelectorAll(".about-contents a"));
     expect(entries.map((a) => a.getAttribute("href"))).toEqual(headings.map((h) => "#" + h.id));
     expect(entries.map((a) => a.textContent!.replace(/^[\d.]+/, ""))).toEqual(
-      headings.map((h) => (h.matches("section") ? h.querySelector("h3")! : h).textContent),
+      headings.map((h) => h.textContent),
     );
     // Each page links to its neighbours.
     const prev = page.querySelector('.about-pager a[rel="prev"]')?.getAttribute("data-about");
@@ -585,12 +730,6 @@ test("the masthead links to the papers and each About page, which follow in that
   expect(
     about.querySelector("#about-discoveries, #about-applications, [id^='about-use-']"),
   ).toBeNull();
-  // The metrics close the Science page.
-  const science = doc.getElementById("about-page-science")!;
-  const blocks = Array.from(science.querySelector(".about-body")!.children).filter(
-    (el) => !el.matches(".about-pager"),
-  );
-  expect(blocks.at(-1)!.id).toBe("about-numbers");
   // Every About link names a page or a section that exists, and its address targets it without the script.
   for (const a of doc.querySelectorAll("a[data-about]")) {
     const name = a.getAttribute("data-about")!;

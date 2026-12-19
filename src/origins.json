@@ -12,6 +12,7 @@
       "originType": "Follow-up to a documented open case",
       "question": "A pattern marks 20 of the 1,180 positions on a circle. Can 25 rotated copies fit without sharing a mark, or is 24 the most?",
       "answer": "The Lean kernel verifies a maximum of 24 rotated copies of the 20-mark pattern on a circle with 1,180 positions.",
+      "verdict": "No.",
       "sourceQuestion": "Can 59 classical Singer blocks of order 59 cover all 3,540 nonzero positions exactly once?",
       "primaryProblemSource": "Krcadinac2024",
       "originNote": "Vedran Krčadinac's table lists 1,180 normalized Singer blocks for the group of 3,541 positions. The question mark concerns a complete tiling. By Tabak (2018), each block in such a tiling must be normalized, meaning that its labels sum to 0 modulo 3,541. Section 3 groups the nonzero positions into triples so that normalized classical blocks become rotations of one tile and overlaps are preserved in both directions. A tiling would need 59 disjoint copies. This paper asks how many actually fit.",
@@ -100,6 +101,7 @@
       "originType": "Explicit published question and graph application",
       "question": "In a Singer pattern, each nonzero clockwise distance between marks occurs exactly once. For any chosen number of these patterns, three or more, are there infinitely many circle sizes where they fit without sharing a mark?",
       "answer": "Theorem 2 answers Question 3 of Attwa et al. affirmatively. Theorem 1 establishes the matching degree bound Θᵣ(n¹ᐟ³) for every fixed number of colors r ≥ 2.",
+      "verdict": "Yes. For any fixed number of patterns, three or more, Theorem 2 constructs that many disjoint patterns at infinitely many orders. The network result builds on them.",
       "sourceQuestion": "Can we find three disjoint Singer patterns at infinitely many orders, and do the same for any fixed larger number of patterns?",
       "primaryProblemSource": "Attwa2026",
       "originNote": "Chen, Zhang and Zhang (2025, Problem 7.5) asked for k ≥ 3 disjoint Singer difference sets at some prime power. Attwa, Bishnoi, Fabian and Spiegel (2026, Question 3) asked for r ≥ 3 pairwise disjoint Singer difference sets at infinitely many prime powers. The paragraph preceding Question 3 explains how these sets could extend the two-color degree bound. Theorem 2 constructs the sets, settling both questions. Theorem 1 establishes the degree bound for each fixed number of colors from two upward.",
@@ -181,10 +183,11 @@
       "originType": "Generalization of a calibration problem",
       "question": "Which of two known situations is true, for example which way a pattern on a circle turns? Every yes-or-no test has a price, yes and no may be swapped without our knowing, and a few answers may be wrong. What is the cheapest way to reach a guaranteed correct decision?",
       "answer": "When every answer is right, the cheapest guarantee is a pair of tests affected by the same swap of yes and no. One has a known true answer and serves as a reference, and the other tells the two possibilities apart. If up to e answers can be wrong, a cheapest fixed list repeats this pair 2e + 1 times.",
+      "verdict": "For a list of tests fixed in advance: $2e + 1$ times the price of the cheapest pair of tests from one group, a reference whose answer both rules share and a test on which the rules differ. Choosing each test after seeing the replies can cost less.",
       "sourceQuestion": "What is the smallest budget that always lets us tell two known yes-or-no rules apart if each test costs a whole number of units (possibly zero), each group of tests can independently swap its labels for the entire run, and up to e individual replies across all groups may also be wrong?",
       "primaryProblemSource": null,
       "originNote": "The question grew out of a calibration problem. If a sensor reports the opposite of what you expect, did the wheel turn backward or is the sensor wired in reverse? The paper generalizes that setting to any two known binary response rules with priced tests, independent unknown polarities per group of tests, and a bounded number of faulty replies.",
-      "scope": "This holds for any number of test groups, each with its own possible swap. For a single group, §§4-5 also give the exact cost when each test can depend on earlier answers.",
+      "scope": "This holds for any number of test groups, each with its own possible swap. §§4-5 also give the exact cost when each test can depend on earlier answers, for a single group and any number of wrong answers. §6 gives it for any number of groups when at most one answer is wrong.",
       "references": [
         {
           "source": "Maharjan2022",
@@ -246,7 +249,7 @@
         "doi": null,
         "url": null
       },
-      "resultLocator": "§2 for a noiseless pair, §§3-4 for fixed lists and §§4-5 for an adaptive test in one block"
+      "resultLocator": "§2 for a noiseless pair, §§3-4 for fixed lists and §§4-5 for an adaptive test in one block and §6 for adaptive tests across blocks with one error"
     }
   ],
   "sources": {

@@ -48,12 +48,10 @@ export function createAbout() {
     }
   }
 
-  // The view for a name from the address: undefined is the directory, an unknown name the first page. The metrics
-  // view of the earlier About dialog is the section with the numbers.
+  // The view for a name from the address: undefined is the directory, an unknown name the first page.
   function prepare(name: string | undefined) {
-    const wanted = name === "metrics" ? "numbers" : name;
-    const page = wanted === undefined ? undefined : (pageOf.get(wanted) ?? first);
-    const section = wanted && pageOf.has(wanted) && wanted !== page ? wanted : "";
+    const page = name === undefined ? undefined : (pageOf.get(name) ?? first);
+    const section = name && pageOf.has(name) && name !== page ? name : "";
     return {
       commit() {
         const renamed = named !== name;

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
+import symbols from "../src/icons.json";
+import { figures } from "./diagrams.ts";
 import { esc, icon } from "./markup.ts";
-import { sessionSection } from "./session.ts";
 
 export interface AboutPage {
   id: string;
@@ -14,16 +15,23 @@ export interface AboutPage {
   headings: { id: string; title: string; level: 3 | 4 }[];
 }
 
-// A heading with an about- id, or the metrics section, whose id sits on the section around its heading.
-const headingPattern =
-  /<h([34]) id="about-([a-z0-9-]+)">([^<]*)<\/h\1>|<section class="research-session" id="about-([a-z0-9-]+)"[^>]*>[\s\S]*?<h3[^>]*>([^<]*)<\/h3>/g;
+// A heading with an about- id.
+const headingPattern = /<h([34]) id="about-([a-z0-9-]+)">([^<]*)<\/h\1>/g;
 
-// The text of src/about.html, split into pages at the markers <!-- page: <id> | <title> | <subtitle> -->, with the
-// research metrics where it marks them.
+// The text of src/about.html, split into pages at the markers <!-- page: <id> | <title> | <subtitle> -->.
 export function aboutPages(): AboutPage[] {
   const source = readFileSync("src/about.html", "utf8")
     .trim()
-    .replace("<!-- metrics -->", sessionSection());
+    // The text names its icons and figures; the build sets them, and an unknown name stops it.
+    .replace(/<!-- icon: (\w+) -->/g, (_, name: string) => {
+      if (!Object.hasOwn(symbols, name)) throw new Error("Unknown icon in src/about.html: " + name);
+      return icon(name as keyof typeof symbols);
+    })
+    .replace(/<!-- figure: ([\w-]+) -->/g, (_, name: string) => {
+      if (!Object.hasOwn(figures, name))
+        throw new Error("Unknown figure in src/about.html: " + name);
+      return figures[name]!();
+    });
   const parts = source.split(/<!-- page: ([a-z]+) \| ([^|>]+?) \| ([^>]+?) -->/);
   if (parts[0]!.trim()) throw new Error("Text before the first page marker in src/about.html");
   const pages: AboutPage[] = [];
@@ -31,11 +39,11 @@ export function aboutPages(): AboutPage[] {
     const html = parts[k + 3]!.trim();
     if (html.includes("<!--")) throw new Error("Unfilled placeholder in src/about.html");
     const sections = Array.from(html.matchAll(/ id="about-([a-z0-9-]+)"/g), (m) => m[1]!);
-    const headings = Array.from(html.matchAll(headingPattern), (m) =>
-      m[2]
-        ? { id: m[2], title: m[3]!.trim(), level: m[1] === "4" ? (4 as const) : (3 as const) }
-        : { id: m[4]!, title: m[5]!.trim(), level: 3 as const },
-    );
+    const headings = Array.from(html.matchAll(headingPattern), (m) => ({
+      id: m[2]!,
+      title: m[3]!.trim(),
+      level: m[1] === "4" ? (4 as const) : (3 as const),
+    }));
     const [id, title, subtitle] = [parts[k]!, parts[k + 1]!.trim(), parts[k + 2]!.trim()];
     pages.push({ id, title, subtitle, html, sections, headings });
   }

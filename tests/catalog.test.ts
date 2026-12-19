@@ -86,7 +86,7 @@ test("deep links name one dialog and round-trip through the address", () => {
   }
   // About is a view: a page or a section of one, with a dialog over it if the address also names one.
   expect(aboutUrl(start, "")).toEndWith("&about");
-  for (const name of ["", "involved", "champions", "metrics"]) {
+  for (const name of ["", "involved", "champions", "science"]) {
     const href = aboutUrl(start + "&claim=singer-c59#papers", name);
     expect(readAbout(new URL(href).search)).toBe(name);
     expect(readDialog(new URL(href).search)).toBeUndefined();

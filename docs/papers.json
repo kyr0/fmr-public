@@ -41,7 +41,6 @@
     "html": "papers/singer-c59/paper.html",
     "pdf": "papers/singer-c59/paper.pdf",
     "sha256": "11a9efb90c1ccc67b0836c44d7413f3a88b7a7437023715dc52d53c29741520b",
-    "sessionId": "2026-12-16",
     "citation": "papers/singer-c59/supplement/citation.bib",
     "moved": {
       "Singer-C59-Preprint-be0ac02976.html": "paper.html",
@@ -67,6 +66,7 @@
       }
     ],
     "summary": "Exactly 24 copies fit, occupying 480 of the 1,180 slots. The 700 empty slots would have to contain all 20 marks of another copy at the prescribed spacings. Even rearranging every copy cannot make room for a 25th. A full cover would require 59 copies.",
+    "verdict": "No.",
     "problemType": "Follow-up to a documented open case",
     "label": "Combinatorics",
     "zip": "papers/singer-c59.zip",
@@ -115,7 +115,6 @@
     "html": "papers/ramsey-c4/paper.html",
     "pdf": "papers/ramsey-c4/paper.pdf",
     "sha256": "cb773c6bbce960849e54666c44201dccd74128a7593c75b41484270361c02ee2",
-    "sessionId": "2026-12-16",
     "citation": "papers/ramsey-c4/citation.bib",
     "moved": {
       "Ramsey-C4-Preprint-eb3d3755d6.html": "paper.html",
@@ -141,6 +140,7 @@
       }
     ],
     "summary": "For every fixed number of colors r ≥ 2, the smallest possible neighbor count at the busiest point grows like the cube root of the number of points n. The constants in this comparison may depend on r. The paper's upper estimate grows linearly in r while its lower estimate grows like the cube root of r. Closing that gap remains open.",
+    "verdict": "Yes. For any fixed number of patterns, three or more, Theorem 2 constructs that many disjoint patterns at infinitely many orders. The network result builds on them.",
     "problemType": "Explicit published question and graph application",
     "label": "Graph theory",
     "zip": "papers/ramsey-c4.zip",
@@ -194,7 +194,6 @@
     "html": "papers/binary-probes/paper.html",
     "pdf": "papers/binary-probes/paper.pdf",
     "sha256": "79ec33041a76b7000effd91c7253433af3e647ab345b4a1e63de10d682461b17",
-    "sessionId": "2026-12-16",
     "citation": "papers/binary-probes/citation.bib",
     "moved": {
       "Binary-Probes-Preprint-20d6566ac1.html": "paper.html",
@@ -220,6 +219,7 @@
       }
     ],
     "summary": "In the wheel example, a fixed list chosen in advance needs 12 units of cost. Choosing each test after seeing earlier replies cuts the worst-case cost to 10 units. Both plans always identify the direction, even if one reply is wrong.",
+    "verdict": "For a list of tests fixed in advance: 2e + 1 times the price of the cheapest pair of tests from one group, a reference whose answer both rules share and a test on which the rules differ. Choosing each test after seeing the replies can cost less.",
     "problemType": "Generalization of a calibration problem",
     "label": "Information theory",
     "zip": "papers/binary-probes.zip",

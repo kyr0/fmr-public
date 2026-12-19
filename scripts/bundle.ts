@@ -17,6 +17,8 @@ const components = [
   "table",
   "typography",
   "steps",
+  "process-step",
+  "cta",
 ] as const;
 export function componentStyles() {
   return components

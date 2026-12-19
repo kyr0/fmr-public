@@ -41,7 +41,6 @@
     "html": "paper.html",
     "pdf": "paper.pdf",
     "sha256": "11a9efb90c1ccc67b0836c44d7413f3a88b7a7437023715dc52d53c29741520b",
-    "sessionId": "2026-12-16",
     "citation": "supplement/citation.bib",
     "moved": {
       "Singer-C59-Preprint-be0ac02976.html": "paper.html",
@@ -91,7 +90,6 @@
     "html": "paper.html",
     "pdf": "paper.pdf",
     "sha256": "cb773c6bbce960849e54666c44201dccd74128a7593c75b41484270361c02ee2",
-    "sessionId": "2026-12-16",
     "citation": "citation.bib",
     "moved": {
       "Ramsey-C4-Preprint-eb3d3755d6.html": "paper.html",
@@ -146,7 +144,6 @@
     "html": "paper.html",
     "pdf": "paper.pdf",
     "sha256": "79ec33041a76b7000effd91c7253433af3e647ab345b4a1e63de10d682461b17",
-    "sessionId": "2026-12-16",
     "citation": "citation.bib",
     "moved": {
       "Binary-Probes-Preprint-20d6566ac1.html": "paper.html",

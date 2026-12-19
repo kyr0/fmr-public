@@ -118,6 +118,31 @@ try {
       offsets.length > 0 && offsets.every((d) => d < 0.5),
       `rings off their dots: ${offsets}`,
     );
+    // The credit in the footer is small and sits in the middle of the page.
+    const [credit, foot] = await Promise.all([
+      page.locator("footer .made-with a").boundingBox(),
+      page.locator("footer").boundingBox(),
+    ]);
+    assert(
+      Math.abs(credit!.x + credit!.width / 2 - (foot!.x + foot!.width / 2)) <= 2,
+      "the footer credit is not centered",
+    );
+    // It stands in the same line as the footer's other entries.
+    const entry = (await page.locator("footer nav a").first().boundingBox())!;
+    assert(
+      Math.abs(credit!.y + credit!.height / 2 - (entry.y + entry.height / 2)) <= 4,
+      "the footer credit is on a line of its own",
+    );
+    // The block above the footer shows the portrait once it scrolls into view, and ends where the footer begins.
+    const portrait = page.locator(".consult img");
+    await portrait.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => {
+      const img = document.querySelector<HTMLImageElement>(".consult img")!;
+      return img.complete && img.naturalWidth === 400;
+    });
+    const block = (await page.locator(".consult").boundingBox())!;
+    const bar = (await page.locator("footer").boundingBox())!;
+    assert(block.y + block.height <= bar.y + 1 && bar.y - (block.y + block.height) < 80);
     await page.screenshot({ path: output + "/directory.png", fullPage: true });
   });
 
@@ -172,7 +197,7 @@ try {
     await page.click('[data-mode="grid"].btn');
   });
 
-  await step("About pages, metrics and source dialogs", async () => {
+  await step("About pages and source dialogs", async () => {
     // About is a view of the page that the router renders one page at a time, without loading a document.
     await page.evaluate(() => ((window as unknown as { kept: number }).kept = 1));
     const view = page.locator("#about");
@@ -185,6 +210,23 @@ try {
       await page.waitForURL((url) => url.searchParams.get("about") === name);
       await view.locator(`#about-page-${name}`).waitFor({ state: "visible" });
       assert.equal(await view.locator(".about-page").count(), 1, "one page at a time");
+      // The block above the footer stays on every page.
+      assert(await page.locator(".consult h2").isVisible(), "no consulting block on " + name);
+      // The page's drawings render at a size a reader can see, and nothing on it is wider than the window.
+      for (const drawing of await view.locator(".about-figure svg").all())
+        assert(
+          (await drawing.boundingBox())!.width > 200,
+          "a drawing on " + name + " is too small",
+        );
+      for (const drawing of await view.locator("svg.about-art").all())
+        assert(
+          (await drawing.boundingBox())!.width >= 64,
+          "a small drawing on " + name + " collapsed",
+        );
+      assert(
+        await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+        name + " scrolls sideways",
+      );
       assert.equal(await link.getAttribute("aria-current"), "page");
       // The hero stays without the search and shows the page's title and subtitle.
       assert(await page.locator("#papers").isHidden());
@@ -214,12 +256,7 @@ try {
     assert(await page.locator("#finder").isVisible());
     assert(await view.isHidden());
     for (const { slug } of papers) {
-      await page.click(`#paper-${slug} a.average`);
-      await page.waitForURL((url) => url.searchParams.get("about") === "numbers");
-      assert(await page.locator("#about .session-facts").isVisible());
-      await page.screenshot({ path: output + "/metrics.png" });
-      await page.goBack();
-      await page.locator("#papers").waitFor({ state: "visible" });
+      assert.equal(await page.locator(`#paper-${slug} .average`).count(), 0);
       const sources = page.locator("#sources-" + slug);
       await page.click(`#paper-${slug} button.sources-link`);
       await sources.waitFor();
@@ -390,6 +427,34 @@ try {
     await reader.waitForLoadState("load");
     assert.equal(reader.url(), base + papers[0]!.html);
     await reader.close();
+    // The button beside the title leads to the same manuscript and opens no dialog. It starts level with the title
+    // and takes the color of the paper's domain.
+    const [manuscript] = await Promise.all([
+      page.context().waitForEvent("page"),
+      card.locator("a.read-paper").click(),
+    ]);
+    await manuscript.waitForLoadState("load");
+    assert.equal(manuscript.url(), base + papers[0]!.html);
+    await manuscript.close();
+    assert.equal(await page.evaluate(() => !!document.querySelector("dialog[open]")), false);
+    const [heading, button] = await Promise.all([
+      card.locator(".card-title").boundingBox(),
+      card.locator("a.read-paper").boundingBox(),
+    ]);
+    assert(
+      button!.x > heading!.x + heading!.width && button!.height >= 44,
+      "Read paper beside the title",
+    );
+    assert(Math.abs(button!.y - heading!.y) <= 6, "Read paper starts level with the title");
+    // The pointer still rests on the button after the click, and its hover color is another.
+    await page.mouse.move(2, 2);
+    await card.evaluate(async (el) => {
+      const same = () =>
+        getComputedStyle(el.querySelector("a.read-paper")!).backgroundColor ===
+        getComputedStyle(el.querySelector(".subject")!).color;
+      for (let k = 0; k < 40 && !same(); k++) await new Promise((r) => setTimeout(r, 50));
+      if (!same()) throw new Error("Read paper does not take the color of the domain");
+    });
     assert.equal(page.url().split("?")[0], base, "the card stays on the directory");
 
     await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: base });
@@ -432,6 +497,20 @@ try {
     await page.waitForURL((url) => url.searchParams.get("step") === "4");
     await page.keyboard.press("Escape");
     await page.waitForURL((url) => !url.searchParams.has("paper"));
+    // The link under each title names the guide and opens it, and the direct answer stands before the guide's answer.
+    for (const paper of papers) {
+      const card = page.locator("#paper-" + paper.slug);
+      assert.match(
+        await card.locator(".explain-open").innerText(),
+        /^Explained in \d+ illustrated steps$/,
+      );
+      assert((await card.locator(".card-verdict").innerText()).length > 2);
+      await card.locator(".explain-open").click();
+      await page.waitForURL((url) => url.searchParams.get("paper") === paper.slug);
+      await page.locator("#explain-" + paper.slug).waitFor({ state: "visible" });
+      await page.goBack();
+      await page.locator("#explain-" + paper.slug).waitFor({ state: "hidden" });
+    }
     // Opening from the page adds an entry: Back closes the dialog and stays in the directory, Forward reopens it.
     await page.locator(`#paper-${first!.slug} .card-description`).click();
     await page.waitForURL((url) => url.searchParams.get("paper") === first!.slug);
@@ -478,10 +557,10 @@ try {
     await claim.waitFor({ state: "visible" });
     await page.keyboard.press("Escape");
     await page.waitForURL((url) => !url.searchParams.has("claim"));
-    // About pages, their sections, the metrics and the problem origins have addresses of their own; the earlier
-    // About dialog's addresses still lead to the same text.
+    // About pages, their sections and the problem origins have addresses of their own; an address of the removed
+    // metrics still opens About.
     await page.goto(base + "?about=metrics");
-    await page.locator("#about .session-facts").waitFor({ state: "visible" });
+    await page.locator("#about-page-vision").waitFor({ state: "visible" });
     await page.goto(base + "?about");
     await page.locator("#about-page-vision").waitFor({ state: "visible" });
     // A section in the middle of its page; the last one cannot rise further than the end of the page allows.
@@ -592,7 +671,7 @@ try {
     // Without the script every About page shows in turn, and the directory steps aside.
     await tab.locator('.site-nav a[data-about="vision"]').click();
     assert(await tab.locator("#about-page-vision").isVisible());
-    assert(await tab.locator("#about-numbers").isVisible());
+    assert(await tab.locator("#about-page-science .about-capabilities").isVisible());
     assert(await tab.locator("#about-page-vision .about-title").isVisible());
     assert(await tab.locator("#papers").isHidden());
     await tab.locator('.site-nav a[data-about="motivation"]').click();
@@ -638,6 +717,9 @@ try {
       1,
       "a subfield badge wraps on a phone: " + badges.join(", "),
     );
+    // On a phone the invitation cards keep their titles and email links; their text stands on the About page.
+    assert.equal(await tab.locator(".involve-card p").first().isVisible(), false);
+    assert.equal(await tab.locator(".involve-card .involve-mail").first().isVisible(), true);
     await tab.fill("#query", "ramsey");
     await cards(tab, 1);
     assert.equal(tab.url(), index);

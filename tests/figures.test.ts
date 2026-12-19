@@ -133,3 +133,40 @@ test("the cheapest probe pair of the binary example agrees on cell 0 and disagre
   expect([probeReply(0, 0, true), probeReply(0, 0, false)]).toEqual([true, true]);
   expect([probeReply(1, 1, true), probeReply(1, 1, false)]).toEqual([true, false]);
 });
+
+// The About sketch of a Pareto front must show what its caption says.
+test("the Pareto sketch keeps its other dots below the front and gives A and B the same quality", async () => {
+  const { dominated, frontier, optimal } = await import("../scripts/diagrams.ts");
+  for (const [cost, quality] of dominated) expect(quality).toBeLessThan(frontier(cost));
+  // More cost buys more quality along the front, with diminishing returns.
+  const front = optimal.map(frontier);
+  for (let k = 1; k < front.length; k++) expect(front[k]!).toBeGreaterThan(front[k - 1]!);
+  for (let k = 2; k < front.length; k++)
+    expect((front[k]! - front[k - 1]!) / (optimal[k]! - optimal[k - 1]!)).toBeLessThan(
+      (front[k - 1]! - front[k - 2]!) / (optimal[k - 1]! - optimal[k - 2]!),
+    );
+  // A is on the front; B has the same quality at a higher cost.
+  const a = optimal.find((c) => c === 0.36)!;
+  const b = dominated.find(([, q]) => Math.abs(q - frontier(a)) < 0.01)!;
+  expect(b[0]).toBeGreaterThan(a);
+});
+
+// The user asked for a drawing on each capability card and in front of each step of the loop.
+test("every figure the About text names is drawn, and each small drawing is a finite decorative SVG", async () => {
+  const { figures } = await import("../scripts/diagrams.ts");
+  const source = await Bun.file("src/about.html").text();
+  const named = Array.from(source.matchAll(/<!-- figure: ([\w-]+) -->/g), (m) => m[1]!);
+  expect(named.filter((name) => name.startsWith("cap-"))).toHaveLength(11);
+  expect(named.filter((name) => name.startsWith("step-"))).toHaveLength(4);
+  // No figure is named twice, and none is drawn without a place in the text.
+  expect(new Set(named).size).toBe(named.length);
+  expect(Object.keys(figures).sort()).toEqual([...named].sort());
+  for (const name of named.filter((n) => /^(cap|step)-/.test(n))) {
+    const svg = figures[name]!();
+    expect(svg).toStartWith(`<svg class="about-art" data-art="${name}" viewBox="0 0 `);
+    expect(svg).toContain('aria-hidden="true"');
+    // A computed coordinate that failed would print as NaN or Infinity.
+    expect(svg).not.toMatch(/NaN|Infinity|undefined/);
+    expect(svg).not.toContain("<text");
+  }
+});

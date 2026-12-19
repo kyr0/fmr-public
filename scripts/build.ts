@@ -13,7 +13,6 @@ import symbols from "../src/icons.json";
 import papers from "../src/papers.json";
 import { bundle, componentStyles, notices } from "./bundle.ts";
 import { heroMotion, illustrations } from "./art.ts";
-import { session, averageBadge, formatTime } from "./session.ts";
 import { aboutLinks, aboutPages, aboutView } from "./about.ts";
 import { explainDialog } from "./explainers.ts";
 import { citations, originFor, problemPanel, referenceKeywords, sourceDialog } from "./origins.ts";
@@ -65,6 +64,8 @@ const catalog = papers.map((p) => {
     applicationsLead: prospect.applicationsLead,
     applications: prospect.applications,
     summary: prospect.answer,
+    // The direct answer to the problem statement, which the guide's answer does not always open with.
+    verdict: originFor(p.slug).verdict,
     prospect,
     keywords: [
       p.keywords,
@@ -98,13 +99,6 @@ function fileSize(file: string) {
   const n = statSync("docs/" + file).size;
   return n >= 1e6 ? (n / 1e6).toFixed(1) + " MB" : Math.ceil(n / 1000) + " KB";
 }
-function paperStats(p: (typeof catalog)[number]) {
-  if (p.sessionId !== session.id) return "";
-  const label = `Average research time per paper, ${formatTime(session.meanSeconds)}`;
-  const value = `${icon("Clock")}${averageBadge(session.meanSeconds)} avg.`;
-  return `<a class="average" href="#about-numbers" data-about="numbers" title="${label}" aria-label="${label}. View metrics">${value}</a>`;
-}
-
 // The defuss-shadcn share popover. The link opens the card in the directory, whose page carries the preview tags that
 // the manuscripts lack. The browser opens the popover from popovertarget; the page script copies and offers the native
 // share sheet. Without JavaScript the link stays selectable in its field.
@@ -119,14 +113,14 @@ const networks = {
   telegram:
     '<path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>',
 };
+const logo = (path: string) =>
+  `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">${path}</svg>`;
 function sharePopover(p: (typeof catalog)[number], title: string, id: string) {
   // A deep link: the directory opens the paper's explanation, and its preview tags describe the site.
   const url = site + "?paper=" + p.slug;
   const e = encodeURIComponent;
   // LinkedIn's offsite share takes only a link; its post composer, Bluesky and WhatsApp take the whole text.
   const text = p.title + "\n" + url;
-  const logo = (path: string) =>
-    `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">${path}</svg>`;
   const intent = (href: string, label: string, body: string) =>
     `<li><a class="btn" data-variant="outline" data-size="icon-sm" href="${href}" target="_blank" rel="noopener" aria-label="${label}">${body}</a></li>`;
   const copy = `data-share="copy" data-url="${url}"`;
@@ -210,14 +204,19 @@ function card(p: (typeof catalog)[number]) {
     <div class="card-media texture"><img src="assets/${p.slug}.svg" width="400" height="160" alt=""><span class="version">FMR v${p.revisions[0]!.fmrVersion}</span>${wantedLinks(p)}</div>
     <div class="card-body">
       <div class="card-main">
-      <div class="meta"><span class="subject">${icon("Exclamation")}${esc(p.label)}</span><span class="edition"><span class="revision">Rev. ${p.revisions.length}</span><time datetime="${p.date}">${shortDate(p.date)}</time></span>${paperStats(p)}</div>
+      <div class="meta"><span class="subject">${icon("Exclamation")}${esc(p.label)}</span><span class="edition"><span class="revision">Rev. ${p.revisions.length}</span><time datetime="${p.date}">${shortDate(p.date)}</time></span></div>
       <span class="badge goal">${esc(p.subfield)}</span>
-      <h2 class="card-title" id="title-${p.slug}">${displayTitle}</h2>
+      <div class="card-heading">
+        <h2 class="card-title" id="title-${p.slug}">${displayTitle}</h2>
+        <a class="btn read-paper" href="${p.html}" target="_blank" rel="noopener" aria-label="Read paper: ${title}, opens in a new tab">${icon("BookOpen")}<span>Read paper</span></a>
+      </div>
       <a class="title-link" href="${p.html}" aria-labelledby="title-${p.slug}" data-dialog="explain-${p.slug}"></a>
+      <a class="explain-open" href="#explain-${p.slug}" data-dialog="explain-${p.slug}" aria-haspopup="dialog">${icon("List")}<span>Explained in ${p.prospect.steps.length} illustrated steps</span>${icon("ArrowRight")}</a>
       <h3 class="context-head">${icon("Info")}Context:</h3>
       <p class="card-context">${withMath(p.context)}</p>
       ${problemPanel(p.slug, p.problem)}
       <h3 class="solution">${icon("CircleCheck")}Proven answer:</h3>
+      <p class="card-verdict">${withMath(p.verdict).replace(/^(Yes|No)\./, "<strong>$1.</strong>")}</p>
       <p class="card-description">${withMath(p.summary)}</p>
       <h3 class="applications-head">${icon("Lightbulb")}Possible real-world applications:</h3>
       <p class="applications-lead">${withMath(p.applicationsLead)}</p>
@@ -239,19 +238,19 @@ const involvement = [
   {
     icon: "Flask",
     title: "Research with FMR",
-    text: "We work on a topic in your field using FMR. You will be the primary author, with me as second author.",
+    text: "<strong>Collaborate with me</strong> on your research project. We use FMR to find novel solutions, at my expense, and you become the <strong>primary author</strong>.",
     section: "research",
   },
   {
     icon: "Medal",
     title: "Champion a preprint",
-    text: "<strong>Become the second author.</strong> You can champion a preprint by verifying it and writing a professional review of two or more pages.",
+    text: "<strong>Become the second author.</strong> Verify a preprint, write a <strong>professional review</strong> of two or more pages and champion it publicly.",
     section: "champions",
   },
   {
     icon: "PenPage",
     title: "Review a preprint",
-    text: "I welcome feedback from the math community and, if you wish, publish your review here and leave a mark with your name.",
+    text: "Send me your <strong>feedback or questions</strong> on any preprint. If you wish, I <strong>publish your review here</strong> and you leave a mark with your name.",
     section: "feedback",
   },
 ] as const;
@@ -268,6 +267,23 @@ const involve = `<aside class="involve" aria-label="Get involved">
               .join("\n            ")}
           </ul>
         </aside>`;
+// The user asked for this block above the footer of every page: who does the research and how to commission it. It
+// follows the same block of the VAE site, in the defuss-shadcn CTA component, with the text for this site.
+const consult = `<section class="wrap mk-cta consult" data-variant="split" aria-labelledby="consult-title">
+    <div class="mk-cta-inner">
+      <div class="mk-cta-copy">
+        <div class="consult-head">
+          <img class="consult-portrait" src="assets/aron-homberg.jpg" width="400" height="400" alt="Portrait of Aron Homberg" loading="lazy">
+          <h2 class="mk-cta-title" id="consult-title">Open Research with FMR</h2>
+        </div>
+        <p class="mk-cta-desc">Aron is a freelance AI researcher with over 25 years of professional software engineering experience. His interest in machine learning and AI began long before ChatGPT. He is an O'Reilly author (2011), conference speaker, and longtime mentor to software engineering teams.</p>
+      </div>
+      <div class="mk-cta-actions consult-actions">
+        <a class="btn" data-size="lg" href="https://www.linkedin.com/in/aronhomberg/" target="_blank" rel="noopener" aria-label="Talk to Aron on LinkedIn, opens in a new tab">${logo(networks.linkedin)}Talk to Aron on LinkedIn</a>
+        <p class="mk-cta-note consult-note">I offer frontier research in STEM domains for novel discoveries using FMR.</p>
+      </div>
+    </div>
+  </section>`;
 const about = aboutPages();
 const host = "cognitevo.aron-homberg.de";
 const site = `https://${host}/`;
@@ -318,7 +334,7 @@ const jsonLD = JSON.stringify({
         datePublished: p.date,
         url: p.html,
         about: p.label,
-        description: plain(p.summary),
+        description: plain(p.verdict + " " + p.summary),
         creativeWorkStatus: "Preprint",
         version: p.revisions.length,
         license: paperLicense,
@@ -420,8 +436,10 @@ const html = `<!doctype html>
   ${catalog.map((p) => sourceDialog(p.slug, p.domain)).join("\n")}
   ${catalog.map(wantedDialogs).join("\n")}
   ${catalog.map((p) => explainDialog(p, actions(p, "share-explain-" + p.slug), figures)).join("\n")}
+  ${consult}
   <footer class="wrap bar">
     <span>© ${Math.max(...catalog.map((p) => Number(p.date.slice(0, 4))))} Aron Homberg · Papers licensed under <a href="${paperLicense}" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a></span>
+    <p class="made-with"><a href="https://vae.defuss.org" target="_blank" rel="noopener">Engineered with VAE</a></p>
     <nav aria-label="Footer"><a href="citations.bib" download>Export BibTeX</a><a href="#top">Back to top</a></nav>
   </footer>
 </body>
@@ -480,26 +498,11 @@ out(
       prospect: undefined,
       problem: plain(p.problem),
       context: plain(p.context),
+      verdict: plain(p.verdict),
       summary: plain(p.summary),
       applicationsLead: plain(p.applicationsLead),
       applications: p.applications.map((a) => ({ ...a, text: plain(a.text) })),
     })),
-    null,
-    2,
-  ) + "\n",
-);
-out(
-  "session.json",
-  JSON.stringify(
-    {
-      ...session,
-      timeUnit: "seconds",
-      activeDefinition:
-        "Combined request-to-reply seconds across the timed papers, including framework development. Concurrent work counts once.",
-      meanDefinition:
-        "Response time divided by the number of papers. Individual proof durations are unknown.",
-      paperSlugs: catalog.filter((p) => p.sessionId === session.id).map((p) => p.slug),
-    },
     null,
     2,
   ) + "\n",
@@ -511,11 +514,14 @@ out(
     catalog
       .map(
         (p) =>
-          `- [${p.title}](${p.html}): ${p.author}, ${p.date} (preprint, rev. ${p.revisions.length}). ${plain(p.problem)} ${plain(p.summary)} [PDF](${p.pdf}) · [ZIP](${p.zip}) · [BibTeX](${p.citation}) · [Markdown guide](${p.prospectPath})`,
+          `- [${p.title}](${p.html}): ${p.author}, ${p.date} (preprint, rev. ${p.revisions.length}). ${plain(p.problem)} ${plain(p.verdict)} ${plain(p.summary)} [PDF](${p.pdf}) · [ZIP](${p.zip}) · [BibTeX](${p.citation}) · [Markdown guide](${p.prospectPath})`,
       )
       .join("\n") +
-    `\n\n[Research metrics](session.json) · ${formatTime(session.meanSeconds)} average research time per paper. [Problem statements and references](problem-origins.json)\n\nThe papers are licensed under [CC BY 4.0](${paperLicense}).\n`,
+    `\n\n[Problem statements and references](problem-origins.json)\n\nThe papers are licensed under [CC BY 4.0](${paperLicense}).\n`,
 );
+// The user asked to let every crawler read the site. Without the file a crawler assumes the same, but some ask for it
+// first and log its absence as an error.
+cpSync("src/robots.txt", "docs/robots.txt");
 
 // The GitHub Pages tree stays canonical. The host serves a byte-identical copy.
 rmSync("dist", { recursive: true, force: true });

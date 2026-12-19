@@ -137,17 +137,11 @@ test("The TypeScript entry binds theme, view, dialog and keyboard controls", asy
   expect(view.querySelectorAll(".about-page")).toHaveLength(1);
   expect(document.activeElement?.textContent).toBe("Motivation");
   expect(marked()).toBe("Motivation");
-  // A section name opens the page that holds it, and the metrics badge the end of Science.
+  // A section name opens the page that holds it.
   click('a[data-about="champions"]');
   await settle(() => view.querySelector("#about-champions") !== null);
   expect(marked()).toBe("Get involved");
   expect(browser.location.search).toContain("about=champions");
-  click(".paper a.average");
-  await settle(() => view.querySelector("#session-title") !== null);
-  expect(view.querySelector("#session-title")?.textContent).toBe("Cognitevo in numbers");
-  expect(marked()).toBe("Science");
-  browser.history.back();
-  await settle(() => view.querySelector("#about-champions") !== null);
   browser.history.back();
   await settle(() => view.querySelector("#about-morality") !== null);
   click('.site-nav a[href="#papers"]');
