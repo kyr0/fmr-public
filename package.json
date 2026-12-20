@@ -26,11 +26,12 @@
   },
   "dependencies": {
     "defuss-dom-router": "0.1.1",
+    "defuss-lexicalsearch": "0.4.0",
     "defuss-morph": "0.3.1",
     "defuss-query": "0.2.1",
     "defuss-search": "0.5.0",
-    "defuss-lexicalsearch": "0.4.0",
-    "defuss-shadcn": "0.10.2"
+    "defuss-shadcn": "0.10.2",
+    "echarts": "6.1.0"
   },
   "devDependencies": {
     "@types/bun": "1.4.5",

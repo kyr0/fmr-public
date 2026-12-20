@@ -92,7 +92,11 @@ test("all rendered paths are portable and resolve, including inline icons", () =
   for (const match of css.matchAll(/url\(["']?([^)"']+)["']?\)/g)) {
     expect(existsSync("docs/" + match[1])).toBe(true);
   }
-  // Nothing loads from the component library's site; the one mention is the link to defuss-vae that the user asked for.
+  // The styles of the graph draw their icons from data in the file itself.
+  for (const match of readFileSync("docs/graph.css", "utf8").matchAll(/url\(["']?([^)"']+)/g))
+    expect(match[1]).toStartWith("data:image/svg+xml");
+  // Nothing loads from the component library's site; it is named only in the link to defuss-vae, which the user
+  // asked for. The user had the sentence that named the graph explorer removed.
   expect(html.replaceAll('href="https://vae.defuss.org"', "")).not.toContain("defuss.org");
   expect(readFileSync("docs/CNAME", "utf8")).toBe("cognitevo.aron-homberg.de\n");
   expect(existsSync("docs/.nojekyll")).toBe(true);
@@ -199,11 +203,19 @@ test("a consulting block with the author's portrait stands directly above the fo
   // It lies outside the directory and the About view, so it shows with either.
   expect(block.closest("main, #about, #papers")).toBeNull();
   const title = block.querySelector("h2")!;
-  expect(title.textContent).toBe("Open Research with FMR");
+  expect(title.textContent).toBe("FMR-enabled AI Cognition Research");
   expect(block.getAttribute("aria-labelledby")).toBe(title.id);
-  expect(block.querySelector(".mk-cta-desc")!.textContent).toStartWith(
-    "Aron is a freelance AI researcher with over 25 years of professional software engineering",
+  // The user asked for the title in quotation marks: the q element sets them, and the text stays plain.
+  expect(title.firstElementChild!.matches("q")).toBe(true);
+  expect(title.children).toHaveLength(1);
+  expect(block.querySelector("blockquote, figure")).toBeNull();
+  // The user set the first sentence and had the mentoring of teams removed from the last one.
+  const profile = block.querySelector(".mk-cta-desc")!.textContent!;
+  expect(profile).toStartWith(
+    "Aron is an independent, freelance AI researcher with over 25 years of professional software engineering experience.",
   );
+  expect(profile).toEndWith("He is an O'Reilly author (2011) and conference speaker.");
+  expect(profile).not.toContain("mentor");
   expect(block.querySelector(".mk-cta-note")!.textContent).toBe(
     "I offer frontier research in STEM domains for novel discoveries using FMR.",
   );
@@ -352,8 +364,20 @@ test("the About pages set their text in tiles, step lists, comparison cards and 
   const page = (id: string) => doc.getElementById("about-page-" + id)!;
   const texts = (root: Pick<ReturnType<typeof page>, "querySelectorAll">, selector: string) =>
     Array.from(root.querySelectorAll(selector), (e) => e.textContent!.replace(/\s+/g, " ").trim());
-  // Vision: the name in three tiles, the loop in four steps, what the project builds on, the questions FMR asks.
+  // Background, which the user renamed from Vision and which keeps its address: the name in three tiles, the loop in
+  // four steps, what the project builds on, the questions FMR asks.
   const vision = page("vision");
+  expect(vision.querySelector(".about-title")!.textContent).toBe("Background");
+  // The user asked for these words of the opening sentence in bold.
+  expect(vision.querySelector(".about-lead strong")!.textContent).toBe("personal research project");
+  // The user had the heading of the name, its opening sentence and its closing sentence removed: the three tiles
+  // follow the page's opening and say it themselves.
+  expect(vision.querySelector(".about-lead")!.nextElementSibling!.matches("ul.about-trio")).toBe(
+    true,
+  );
+  expect(vision.querySelector(".about-trio")!.nextElementSibling!.id).toBe("about-goal");
+  for (const gone of ["What the name means", "combines three ideas", "Together, they form"])
+    expect(vision.textContent).not.toContain(gone);
   expect(texts(vision, ".about-trio .about-syllable")).toEqual(["Cogn", "It", "Evo"]);
   expect(texts(vision, ".about-trio strong")).toEqual(["Cognition", "Iteration", "Evolution"]);
   expect(texts(vision, ".about-loop .mk-process-step-title")).toEqual([
@@ -362,21 +386,72 @@ test("the About pages set their text in tiles, step lists, comparison cards and 
     "Keep",
     "Improve",
   ]);
-  // A drawing stands in front of each step, as the user asked.
+  // A drawing stands in front of each step, as the user asked. The user had the numbers removed and asked for
+  // arrows between the drawings, which the stylesheet draws from each step to the next.
   expect(
-    Array.from(vision.querySelectorAll(".about-loop .mk-process-step-body"), (b) =>
-      b.firstElementChild!.getAttribute("data-art"),
+    Array.from(vision.querySelectorAll(".about-loop .mk-process-step"), (step) =>
+      step.firstElementChild!.getAttribute("data-art"),
     ),
   ).toEqual(["step-explore", "step-compare", "step-keep", "step-improve"]);
-  // The user found "My ultimate goal" too bold.
-  expect(doc.getElementById("about-goal")!.textContent).toBe("My long-term goal");
+  expect(vision.querySelectorAll(".about-loop .mk-process-step-number")).toHaveLength(0);
+  // The user found "My ultimate goal" too bold, and later named the section after what the project builds.
+  expect(doc.getElementById("about-goal")!.textContent).toBe(
+    "Building Causally Self-Efficacious AI",
+  );
   expect(vision.textContent).not.toContain("ultimate goal");
-  expect(vision.querySelectorAll(".about-cards > li")).toHaveLength(3);
+  // The user's headings for the page: the timeline stands under "Roots of Cognitevo", and the question of a good
+  // or the best solution under "Why Cognitevo?".
+  expect(texts(vision, "h3")).toEqual([
+    "Building Causally Self-Efficacious AI",
+    "Roots of Cognitevo",
+    "Why Cognitevo?",
+  ]);
+  const purpose = doc.getElementById("about-purpose")!;
+  expect(purpose.previousElementSibling!.matches("ol.about-timeline")).toBe(true);
+  expect(purpose.nextElementSibling!.textContent!.trim()).toStartWith(
+    "Today's AI models can solve",
+  );
+  // What the project builds on: the user asked for the horizontal, alternating timeline of defuss-shadcn, with the
+  // time as the label of each box and the Causal Self-Efficacy Hypothesis as a fourth entry. It runs from the
+  // earliest project to FMR, whose dot is the current one.
+  const built = vision.querySelector("ol.timeline.about-timeline")!;
+  expect(built.getAttribute("data-orientation")).toBe("horizontal");
+  expect(built.hasAttribute("data-alternate")).toBe(true);
+  expect(texts(built, ".timeline-item time.about-kicker")).toEqual([
+    "Early 2025",
+    "Spring 2026",
+    "Summer 2026",
+    "Fall 2026",
+  ]);
   expect(
-    Array.from(
-      vision.querySelectorAll(".about-cards a"),
-      (a) => new URL(a.getAttribute("href")!).hostname,
-    ),
+    Array.from(built.querySelectorAll("time"), (time) => time.getAttribute("datetime")),
+  ).toEqual(["2025", "2026", "2026", "2026"]);
+  expect(texts(built, ".timeline-title").map((title) => title.replace(/\s+/g, " "))).toEqual([
+    "Logos Zero (L0)",
+    "Causal Self-Efficacy Hypothesis (CSE)",
+    "Verified Agentic Engineering (VAE)",
+    "Formal Metaframework for Reasoning (FMR)",
+  ]);
+  expect(
+    Array.from(built.querySelectorAll(".timeline-dot"), (dot) => dot.getAttribute("data-variant")),
+  ).toEqual([null, null, null, "active"]);
+  const projects = texts(built, ".timeline-description").map((text) => text.replace(/\s+/g, " "));
+  expect(projects[1]).toBe(
+    "My hypothesis that free will emerges in any system that represents meaning, predicts outcomes and retains memory with sufficient efficiency; independently acquires, optimizes and applies cognitive functions; and sustains them by recursively regulating its own metacognitive graphs.",
+  );
+  // The user's own summary of VAE, in two sentences.
+  expect(projects[2]).toBe(
+    "My agentic engineering method, in which an AI agent must regularly verify its output against self-evolving algorithmic quality gates. It combines bounded memory with strategic forgetting, engineering principles, harness-independent agent swarming and an enforced semantic dialect.",
+  );
+  // The user's revision of the page's text: earlier milestones in place of prior art, which names the work of
+  // others, and the first project as a system that outperformed a model.
+  expect(projects[0]).toBe(
+    "An early reasoning system that outperformed the strongest reasoning model at the time, OpenAI o3-mini (high), by 8.3% on the GPQA Diamond benchmark.",
+  );
+  expect(vision.textContent).not.toMatch(/prior art|Self-Efficant|demonstrated beating/);
+  for (const text of projects) expect(text).toEndWith(".");
+  expect(
+    Array.from(built.querySelectorAll("a"), (a) => new URL(a.getAttribute("href")!).hostname),
   ).toEqual(["www.linkedin.com", "vae.defuss.org"]);
   expect(vision.querySelectorAll(".about-checks > li")).toHaveLength(7);
   // Get involved: one card per offer under its heading, with its steps, what the reader becomes and one email button.
@@ -395,16 +470,25 @@ test("the About pages set their text in tiles, step lists, comparison cards and 
     expect(mail[0]!.matches(".about-offer-side a.btn")).toBe(true);
     expect(mail[0]!.getAttribute("href")).toEndWith("?subject=Cognitevo%3A%20" + subject);
   }
-  // Science: a sketch beside the text that says it is no data, and the reading note before the capability cards.
+  // Science opens with its first section. The user had the opening on Pareto-optimal cognition with its sketch
+  // removed, and the note on how to read the comparison.
   const science = page("science");
-  const sketch = science.querySelector(".about-split .about-figure")!;
-  expect(sketch.querySelector("svg title")!.textContent).toContain("Pareto front");
-  expect(sketch.querySelector("figcaption")!.textContent).toContain("A sketch, not measured data.");
-  const note = science.querySelector(".about-callout")!;
-  expect(note.textContent!.replace(/\s+/g, " ")).toContain(
-    "subject to further experimental evaluation",
+  // In their place the page opens with what sets FMR apart, in the user's revised words: STEM domains share a
+  // semantic representation space, and FMR is not bound to one discipline.
+  const lead = science.querySelector(".about-title")!.nextElementSibling!;
+  expect(lead.matches("p.about-lead")).toBe(true);
+  expect(lead.textContent!.replace(/\s+/g, " ").trim()).toBe(
+    "FMR extends AI cognition beyond isolated Lean proofs to connect STEM domains through a shared semantic representation space. Most formal frameworks stay within a single discipline such as mathematics; FMR operates across them.",
   );
-  const list = note.nextElementSibling!;
+  expect(texts(lead, "strong")).toEqual(["STEM domains", "semantic representation space"]);
+  expect(lead.nextElementSibling!.id).toBe("about-cognition");
+  for (const gone of ["Pareto", "not seeking to develop", "How to read this comparison"])
+    expect(science.textContent).not.toContain(gone);
+  expect(science.querySelector(".about-split, .about-callout")).toBeNull();
+  // The user asked for the capabilities as a map of a brain, with a box per capability that opens its card. The map
+  // stands before the cards, which stay in the page.
+  const brain = science.querySelector("figure.about-brain")!;
+  const list = brain.nextElementSibling!;
   // The user asked for a number before each name, a check in each status and a drawing in each card's corner. The
   // list is ordered, and the styles count its entries.
   expect(list.matches("ol.about-capabilities")).toBe(true);
@@ -415,6 +499,10 @@ test("the About pages set their text in tiles, step lists, comparison cards and 
     expect(c.querySelector(".about-capability-head strong")!.textContent).toBeTruthy();
     expect(c.querySelector(".badge")!.textContent!.trim()).toBeTruthy();
     expect(c.querySelector(".badge > svg.icon use")!.getAttribute("href")).toBe("#i-Check");
+    // The user asked for a bold "Current status:" in front of each badge.
+    const label = c.querySelector(".about-capability-head > .about-status > b")!;
+    expect(label.textContent).toBe("Current status:");
+    expect(label.nextElementSibling!.matches(".badge")).toBe(true);
     const art = c.querySelector(".about-capability-head > svg.about-art")!;
     expect(art.getAttribute("data-art")).toStartWith("cap-");
     expect(art.getAttribute("aria-hidden")).toBe("true");
@@ -423,15 +511,175 @@ test("the About pages set their text in tiles, step lists, comparison cards and 
     for (const dd of c.querySelectorAll("dd")) expect(dd.textContent!.trim()).toEndWith(".");
   }
   expect(drawn.size).toBe(11);
+  // Every box of the map names one card and links to it, in the cards' order.
+  const boxes = Array.from(brain.querySelectorAll("a.about-module"));
+  expect(boxes.map((box) => box.querySelector(".about-module-name")!.textContent)).toEqual(
+    Array.from(capabilities, (c) =>
+      c.querySelector(".about-capability-head strong")!.textContent!.replace(/\s+/g, " ").trim(),
+    ),
+  );
+  expect(boxes.map((box) => box.getAttribute("href"))).toEqual(
+    Array.from(capabilities, (c) => "#" + c.id),
+  );
+  expect(boxes[0]!.textContent).toBe("1Meaning and ambiguity");
+  expect(boxes.at(-1)!.textContent).toBe("11Forecasting effort and success");
+  // One dialog shows the card that the reader selects.
+  expect(doc.querySelectorAll("dialog#capability-dialog .about-capability")).toHaveLength(1);
+  // The user's own heading and opening for the section, and the five checks before the map.
+  expect(doc.getElementById("about-cognition")!.textContent).toBe("How FMR works");
+  const can = brain.previousElementSibling!;
+  expect(can.matches("ol.about-checks")).toBe(true);
+  expect(can.querySelectorAll("li")).toHaveLength(5);
+  const opening = can.previousElementSibling!.textContent!.replace(/\s+/g, " ").trim();
+  expect(opening).toBe(
+    "Running inside any agent harness with hooks and skills, backed by a frontier LLM at maximum reasoning effort, FMR pushes reasoning beyond the base model's learned patterns. It can establish when:",
+  );
+  // The third section says what FMR consists of, in components of defuss-shadcn as the user asked: a tile per part
+  // and a chart with its tabs and view switch.
+  const parts = doc.getElementById("about-parts")!;
+  expect(parts.textContent).toBe("What FMR consists of");
+  expect(texts(science, "h3")).toEqual([
+    "How FMR works",
+    "What FMR consists of",
+    "Semantic Micro Universes",
+    "Growing proof repository",
+  ]);
+  expect(texts(science, ".about-parts .statistic-title")).toEqual([
+    "Operations",
+    "Lean",
+    "Z3",
+    "Tests",
+  ]);
+  // The user asked to add the quality metric and the graph of principles with only the most interesting counts:
+  // three tiles each.
+  expect(texts(science, "h4")).toEqual([
+    "Growth by release",
+    "Quality metric: checked knowledge on stable axioms",
+    "FMR's own graph of reasoning principles",
+  ]);
+  expect(texts(science, ".about-facts .statistic-title")).toEqual([
+    "Checked goals",
+    "Axiom-free goals",
+    "Axioms",
+    "Statements",
+    "Principles",
+    "Relationships",
+  ]);
+  const frame = science.querySelector("figure.chart-frame[data-growth]")!;
+  const chart = frame.querySelector(".chart")!;
+  expect(chart.getAttribute("role")).toBe("img");
+  expect(chart.getAttribute("aria-label")).toStartWith("Cognitive tasks, total per release.");
+  expect(JSON.parse(chart.getAttribute("data-chart")!).series[0].type).toBe("line");
+  expect(texts(frame, '.tabs .tab-list[role="tablist"] .tab-trigger')).toEqual([
+    "Cognitive tasks",
+    "Lean goals",
+    "Lean #LoC",
+    "Z3 sources",
+    "Z3 #LoC",
+    "Core tests",
+  ]);
+  expect(frame.querySelector("select")).toBeNull();
+  expect(texts(frame, ".toggle-group .toggle")).toEqual(["Totals", "Per release"]);
+  // The user had the table of the same metrics removed; the tiles hold the counts that need no script.
+  expect(science.querySelector("table")).toBeNull();
+  // The user gave the text that says what a Semantic Micro Universe is, and asked for the example of the FMR agent
+  // below it and for the graph of the Lean repository in a section of its own, each with a numbered caption.
+  const one = (element: { textContent: string | null }) =>
+    element.textContent!.replace(/\s+/g, " ").trim();
+  const smu = doc.getElementById("about-smu")!;
+  expect(one(smu.nextElementSibling!)).toBe(
+    "A Semantic Micro Universe (SMU) maps how conclusions depend on their underlying assumptions and evidence. Change an assumption, and the graph shows which conclusions need another look.",
+  );
+  expect(one(smu.nextElementSibling!.nextElementSibling!)).toBe(
+    "Start at the yellow node, where two bounds force equality; switch either bound off to see what still holds.",
+  );
+  const example = science.querySelector("figure.about-smu")!;
+  expect(example.compareDocumentPosition(smu) & 2).toBe(2);
+  expect(example.querySelector("iframe")!.getAttribute("src")).toBe("smu-rank.html");
+  expect(existsSync("docs/smu-rank.html")).toBe(true);
+  // FMR's own graph of principles follows the example, and the proof repository comes last.
+  const lean = doc.getElementById("about-proofs")!;
+  const graph = science.querySelector("figure.about-graph")!;
+  const order = [example, doc.getElementById("about-universe")!, lean, graph];
+  for (let i = 1; i < order.length; i++)
+    expect(order[i]!.compareDocumentPosition(order[i - 1]!) & 2).toBe(2);
+  const principles = doc.getElementById("about-universe")!.nextElementSibling!;
+  expect(one(principles)).toBe(
+    "FMR indexes its own Lean statements into an SMU and extracts reasoning principles: statements that can alter how later proof search proceeds.",
+  );
+  expect(texts(principles, "strong")).toEqual(["reasoning principles"]);
+  // The limits stay in the revised text: the metric counts volume only, and the transfer is untested.
+  expect(one(science.querySelector(".about-facts")!.nextElementSibling!)).toBe(
+    "Tracks formally verified volume only, not originality, utility or generality.",
+  );
+  expect(one(science)).toContain("Whether this improves proof search remains untested.");
+  // The revision removed the sentences that restated the tiles below them.
+  for (const id of ["about-growth", "about-quality"])
+    expect(doc.getElementById(id)!.nextElementSibling!.tagName).not.toBe("P");
+  // The user's statements on the repository: other proof methods beside Lean, and the drift between Lean and
+  // meaning.
+  const said: string[] = [];
+  for (let next = lean.nextElementSibling; next && next !== graph; next = next.nextElementSibling)
+    said.push(one(next));
+  expect(said).toEqual([
+    "Alongside Lean, FMR integrates additional proof methods and combined solver pipelines, several discovered and verified by FMR itself, while keeping semantic drift between Lean code and its underlying meaning near zero.",
+  ]);
+  expect(science.textContent).not.toContain("graph explorer of defuss-shadcn");
+  expect(graph.querySelector(".graph-explorer")!.id).toBe("lean-graph");
+  const captions = texts(science, "figcaption.about-caption");
+  expect(captions).toHaveLength(2);
+  expect(captions[0]).toStartWith("Figure 1: Illustration of a Semantic Micro Universe for ");
+  expect(captions[1]).toStartWith("Figure 2: Illustration of a growing proof repository: ");
+  expect(texts(science, "figcaption.about-caption > b")).toEqual(["Figure 1", "Figure 2"]);
+  // The scripts of the chart and the graph are large, so no page loads them up front, and nothing is loaded from
+  // another host.
+  for (const file of ["charts.js", "graph.js", "graph.css", "runtime.js"])
+    expect(existsSync("docs/" + file)).toBe(true);
+  expect(doc.querySelector('link[href="graph.css"]')).toBeNull();
+  expect(Array.from(doc.querySelectorAll("script[src]"), (e) => e.getAttribute("src"))).toEqual([
+    "directory.js",
+  ]);
   // Motivation: the two mirrored questions and the drawing of two paths to one point.
   const motivation = page("motivation");
+  expect(doc.getElementById("about-why")!.textContent!.replace(/\s+/g, " ").trim()).toBe(
+    "Does all sentient, intelligent life face the same fundamental question?",
+  );
   expect(texts(motivation, ".about-mirror .about-kicker")).toEqual([
     "From me to it",
     "From it to me",
   ]);
+  // The user's revision of the page's text: the welfare of all sentient beings in place of all species, a universal
+  // moral law that requires symmetry, and intelligences shaped by their histories.
+  expect(texts(motivation, ".about-chips > li")[0]).toBe(
+    "Promote the welfare of all sentient beings",
+  );
+  expect(doc.getElementById("about-humanity")!.textContent!.replace(/\s+/g, " ").trim()).toBe(
+    "Why should a future AGI or ASI care about humanity, and why should humanity care about AI?",
+  );
+  expect(
+    motivation.querySelector(".about-mirror-link")!.textContent!.replace(/\s+/g, " ").trim(),
+  ).toBe(
+    "I believe these two questions are inseparable: any universal moral law requires symmetry.",
+  );
+  expect(motivation.textContent).not.toMatch(/all species|AGI\/ASI|promote symmetry/);
   // The three points are numbered like the capabilities.
   expect(motivation.querySelectorAll("ol.about-ifs > li")).toHaveLength(3);
   const paths = motivation.querySelector(".about-figure-wide")!;
+  // The user found the drawing unclear, so a legend between the drawing and its sentence names its four signs.
+  const legend = paths.querySelector("ul.about-legend")!;
+  expect(legend.previousElementSibling!.tagName).toBe("svg");
+  expect(legend.nextElementSibling!.tagName).toBe("FIGCAPTION");
+  expect(
+    Array.from(legend.querySelectorAll("li"), (entry) => [
+      entry.querySelector(".about-key[aria-hidden=true]")!.getAttribute("data-key"),
+      entry.textContent!.replace(/\s+/g, " ").trim(),
+    ]),
+  ).toEqual([
+    ["a", "One intelligence"],
+    ["b", "Another intelligence, shaped by a different history, substrate and experience"],
+    ["path", "Each reasoning independently, step by step"],
+    ["goal", "Arriving at the same ethical principles"],
+  ]);
   expect(paths.querySelectorAll("svg .fig-path")).toHaveLength(2);
   expect(paths.querySelector("figcaption")!.textContent).toContain("through reasoning alone");
   // Every drawing has a name, and no placeholder of the source is left in the page.
@@ -700,11 +948,18 @@ test("the masthead links to the papers and each About page, which follow in that
   const links = Array.from(doc.querySelectorAll(".masthead .site-nav a"));
   expect(links.map((a) => a.textContent)).toEqual([
     "Papers",
-    "Vision",
+    "Background",
     "Get involved",
     "Science",
-    "Motivation",
+    "Vision",
   ]);
+  // The user renamed two pages and kept what they hold: the page at the address vision is Background, and the page
+  // at the address motivation is Vision. The addresses stay, so a link from before the change opens the same text.
+  expect(
+    ["vision", "motivation"].map(
+      (id) => doc.querySelector(`#about-page-${id} .about-title`)!.textContent,
+    ),
+  ).toEqual(["Background", "Vision"]);
   const pages = Array.from(about.querySelectorAll(".about-page"));
   expect(pages.map((p) => p.getAttribute("data-about-page"))).toEqual(
     links.slice(1).map((a) => a.getAttribute("data-about")),
@@ -718,9 +973,11 @@ test("the masthead links to the papers and each About page, which follow in that
     );
     const entries = Array.from(page.querySelectorAll(".about-contents a"));
     expect(entries.map((a) => a.getAttribute("href"))).toEqual(headings.map((h) => "#" + h.id));
+    // A long heading runs over several lines of the source; an entry shows its text as one line.
     expect(entries.map((a) => a.textContent!.replace(/^[\d.]+/, ""))).toEqual(
-      headings.map((h) => h.textContent),
+      headings.map((h) => h.textContent!.replace(/\s+/g, " ").trim()),
     );
+    for (const entry of entries) expect(entry.textContent).not.toMatch(/\s{2}|\n/);
     // Each page links to its neighbours.
     const prev = page.querySelector('.about-pager a[rel="prev"]')?.getAttribute("data-about");
     const next = page.querySelector('.about-pager a[rel="next"]')?.getAttribute("data-about");

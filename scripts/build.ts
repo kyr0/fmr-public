@@ -11,9 +11,11 @@ import { fileURLToPath } from "node:url";
 import { domains, isDomain, queryLimit, type Group } from "../src/catalog.ts";
 import symbols from "../src/icons.json";
 import papers from "../src/papers.json";
-import { bundle, componentStyles, notices } from "./bundle.ts";
+import { bundle, componentStyles, graphStyles, notices } from "./bundle.ts";
+import { output as smuFile, smuPage } from "./smu.ts";
 import { heroMotion, illustrations } from "./art.ts";
 import { aboutLinks, aboutPages, aboutView } from "./about.ts";
+import { capabilityDialog } from "./brain.ts";
 import { explainDialog } from "./explainers.ts";
 import { citations, originFor, problemPanel, referenceKeywords, sourceDialog } from "./origins.ts";
 import { plain, withMath } from "./math.ts";
@@ -268,15 +270,16 @@ const involve = `<aside class="involve" aria-label="Get involved">
           </ul>
         </aside>`;
 // The user asked for this block above the footer of every page: who does the research and how to commission it. It
-// follows the same block of the VAE site, in the defuss-shadcn CTA component, with the text for this site.
+// follows the same block of the VAE site, in the defuss-shadcn CTA component, with the text for this site. The user asked
+// for the title in quotation marks; the q element sets them, so the text itself keeps to plain punctuation.
 const consult = `<section class="wrap mk-cta consult" data-variant="split" aria-labelledby="consult-title">
     <div class="mk-cta-inner">
       <div class="mk-cta-copy">
         <div class="consult-head">
           <img class="consult-portrait" src="assets/aron-homberg.jpg" width="400" height="400" alt="Portrait of Aron Homberg" loading="lazy">
-          <h2 class="mk-cta-title" id="consult-title">Open Research with FMR</h2>
+          <h2 class="mk-cta-title" id="consult-title"><q>FMR-enabled AI Cognition Research</q></h2>
         </div>
-        <p class="mk-cta-desc">Aron is a freelance AI researcher with over 25 years of professional software engineering experience. His interest in machine learning and AI began long before ChatGPT. He is an O'Reilly author (2011), conference speaker, and longtime mentor to software engineering teams.</p>
+        <p class="mk-cta-desc">Aron is an independent, freelance AI researcher with over 25 years of professional software engineering experience. His interest in machine learning and AI began long before ChatGPT. He is an O'Reilly author (2011) and conference speaker.</p>
       </div>
       <div class="mk-cta-actions consult-actions">
         <a class="btn" data-size="lg" href="https://www.linkedin.com/in/aronhomberg/" target="_blank" rel="noopener" aria-label="Talk to Aron on LinkedIn, opens in a new tab">${logo(networks.linkedin)}Talk to Aron on LinkedIn</a>
@@ -436,6 +439,7 @@ const html = `<!doctype html>
   ${catalog.map((p) => sourceDialog(p.slug, p.domain)).join("\n")}
   ${catalog.map(wantedDialogs).join("\n")}
   ${catalog.map((p) => explainDialog(p, actions(p, "share-explain-" + p.slug), figures)).join("\n")}
+  ${capabilityDialog()}
   ${consult}
   <footer class="wrap bar">
     <span>© ${Math.max(...catalog.map((p) => Number(p.date.slice(0, 4))))} Aron Homberg · Papers licensed under <a href="${paperLicense}" target="_blank" rel="license noopener noreferrer">CC BY 4.0</a></span>
@@ -486,6 +490,12 @@ if (from) location.replace(location.pathname.slice(0, -from.length) + moved[from
 out("index.html", html);
 out("style.css", componentStyles() + "\n" + read("src/style.css"));
 out("directory.js", main + "\n");
+// The chart runtime is a file of its own, which the page loads only when a chart comes near the window.
+out("runtime.js", (await bundle("src/runtime.ts", true)) + "\n");
+out("charts.js", (await bundle("src/charts.ts", true)) + "\n");
+out("graph.js", (await bundle("src/graph.ts", true)) + "\n");
+out("graph.css", graphStyles());
+out(smuFile, smuPage());
 out("assets/defuss-LICENSES.txt", notices());
 out("problem-origins.json", JSON.stringify(origins, null, 2) + "\n");
 // The prospect itself stays in the archive; the catalog names its path.

@@ -67,8 +67,8 @@ log: ## tail stdout and stderr logs (N=50 lines)
 
 metrics: build ## Print the published file count and the size of the directory page
 	@echo "files $$(find docs -type f | wc -l | tr -d ' ')  papers $$(ls docs/papers/*.zip | wc -l | tr -d ' ')"
-	@for f in index.html style.css directory.js; do \
-	printf '%-13s %7d bytes %7d gzip\n' $$f $$(wc -c <docs/$$f) $$(gzip -c docs/$$f | wc -c); done
+	@for f in index.html style.css directory.js runtime.js charts.js graph.js graph.css assets/lean-tree.json smu-rank.html; do \
+	printf '%-21s %7d bytes %7d gzip\n' $$f $$(wc -c <docs/$$f) $$(gzip -c docs/$$f | wc -c); done
 
 preview: build ## Render assets/preview.jpg, the image that link previews show
 	$(BUN) scripts/preview.ts

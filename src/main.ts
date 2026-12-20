@@ -1,5 +1,6 @@
 import { df$ } from "defuss-query";
 import { createAbout } from "./about.ts";
+import { watchCapabilities } from "./capability.ts";
 import {
   aboutUrl,
   dialogUrl,
@@ -277,6 +278,7 @@ try {
 const { input, filters, prepare, updateClear } = createDirectory();
 // From disk there is no routing; About then shows through its anchors, as without the script.
 const about = location.protocol === "file:" ? undefined : createAbout();
+watchCapabilities();
 const navigation = createNavigation(async (state, signal, search) => {
   const view = await prepare(state, signal);
   const page = about?.prepare(readAbout(search));

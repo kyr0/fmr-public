@@ -48,6 +48,108 @@ export function createAbout() {
     }
   }
 
+  // A chart draws with ECharts and the graph with the Graph Explorer, scripts larger than the rest of the site
+  // together, so the page loads each only when its element on the page shown comes near the window. Both need the
+  // core runtime of defuss-shadcn, which must run once and first: scripts added without async run in their order.
+  const widgets = [
+    { selector: ".chart", script: "charts.js" },
+    { selector: ".graph-explorer", script: "graph.js", style: "graph.css" },
+  ];
+  const addScript = (src: string) => {
+    if (document.querySelector(`script[src="${src}"]`)) return;
+    document.head.append(Object.assign(document.createElement("script"), { src, async: false }));
+  };
+  // VERIFIED: (scripts/check-browser.ts) the user asked for the counts in the tiles to run up when they scroll into
+  // view. A tile waits at zero and runs to its count in a little over a second; the text ends as the build wrote it.
+  // A reader who asked for reduced motion, and a printed page, get the counts as they are.
+  const still =
+    typeof matchMedia === "function" ? matchMedia("(prefers-reduced-motion: reduce)") : undefined;
+  const counts = new Map<HTMLElement, { text: string; frame: number }>();
+  const number = /\d[\d,]*(?:\.(\d+))?/;
+  function draw(element: HTMLElement, text: string, share: number) {
+    element.textContent =
+      share >= 1
+        ? text
+        : text.replace(number, (found, decimals: string | undefined) =>
+            (Number(found.replaceAll(",", "")) * share).toLocaleString("en-US", {
+              minimumFractionDigits: decimals?.length ?? 0,
+              maximumFractionDigits: decimals?.length ?? 0,
+            }),
+          );
+  }
+  function settle() {
+    for (const [element, { text, frame }] of counts) {
+      cancelAnimationFrame(frame);
+      if (element.isConnected) draw(element, text, 1);
+    }
+    counts.clear();
+  }
+  addEventListener("beforeprint", settle);
+  let seen: IntersectionObserver | undefined;
+  function watchCounts() {
+    seen?.disconnect();
+    settle();
+    if (typeof IntersectionObserver === "undefined" || !still || still.matches) return;
+    seen = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const element = entry.target as HTMLElement;
+          const count = counts.get(element);
+          if (!entry.isIntersecting || !count) continue;
+          seen!.unobserve(element);
+          const start = performance.now();
+          const run = (now: number) => {
+            const share = Math.min(1, (now - start) / 1300);
+            // Fast at first and slow at the end, so the last digits are easy to follow.
+            draw(element, count.text, share < 1 ? 1 - (1 - share) ** 3 : 1);
+            if (share < 1) count.frame = requestAnimationFrame(run);
+            else counts.delete(element);
+          };
+          count.frame = requestAnimationFrame(run);
+        }
+      },
+      { threshold: 0.5 },
+    );
+    for (const element of view.querySelectorAll<HTMLElement>(".statistic-value")) {
+      const text = element.textContent ?? "";
+      if (!number.test(text)) continue;
+      counts.set(element, { text, frame: 0 });
+      draw(element, text, 0);
+      seen.observe(element);
+    }
+  }
+  let near: IntersectionObserver[] = [];
+  function watchWidgets() {
+    watchCounts();
+    for (const observer of near) observer.disconnect();
+    near = [];
+    // A script that is loaded already learns that the page was set anew.
+    document.dispatchEvent(new CustomEvent("about:page"));
+    if (typeof IntersectionObserver === "undefined") return;
+    for (const widget of widgets) {
+      const element = view.querySelector(widget.selector);
+      if (!element || document.querySelector(`script[src="${widget.script}"]`)) continue;
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          if (widget.style)
+            document.head.append(
+              Object.assign(document.createElement("link"), {
+                rel: "stylesheet",
+                href: widget.style,
+              }),
+            );
+          addScript("runtime.js");
+          addScript(widget.script);
+        },
+        { rootMargin: "800px" },
+      );
+      observer.observe(element);
+      near.push(observer);
+    }
+  }
+
   // The view for a name from the address: undefined is the directory, an unknown name the first page.
   function prepare(name: string | undefined) {
     const page = name === undefined ? undefined : (pageOf.get(name) ?? first);
@@ -79,6 +181,7 @@ export function createAbout() {
           // Only the pages read from this document pass through morph.
           const shown = pages.get(page)!;
           morph(view, shown.html);
+          watchWidgets();
           current = page;
           document.title = `${shown.title} | Cognitevo`;
           heroTitle.textContent = shown.title;

@@ -35,69 +35,14 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-18T08:44:16Z s=85d60d5e FINDING src/style.css|.card-footer.actions learn=none: narrow footers put Read paper on its own line, then drop the Share label and the button icons; measured scrollWidth equals clientWidth at 320 and 390 px for car
 2026-12-18T08:44:16Z s=85d60d5e FINDING README.md|paper links learn=none: links point to paper.html and paper.pdf; the prose check passes
 2026-12-18T09:18:21Z s=85d60d5e FINDING scripts/preview.ts|README header learn=none: the header capture removes the card and restores the single-column flex layout; the re-rendered header shows the subtitle under the title
-2026-12-18T09:19:13Z s=85d60d5e DONE fp=16a44e537c74 cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
-2026-12-18T09:21:20Z s=85d60d5e DONE fp=8e3b12181427 cov=84.2% paths=ARCH.md,README.md,docs/404.html,docs/directory.js(+91)
-2026-12-18T09:36:55Z s=85d60d5e FAIL prose
-2026-12-18T09:40:25Z s=85d60d5e DONE fp=c06458c26a29 cov=84.7% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+19)
-2026-12-18T09:40:25Z s=85d60d5e FINDING src/style.css|.paper .card-media learn=test: the illustration now has z-index 3 above the overlay and keeps the explanation click through the card script; check-browser clicks the call to action and assert
 2026-12-18T09:40:25Z s=85d60d5e FINDING src/style.css|a:not(.btn) learn=none: the rule now applies to links that are not buttons, like the button rule beside it; screenshots of the process dialog and the share popover in both themes show 
-2026-12-18T09:49:59Z s=85d60d5e FAIL coverage
-2026-12-18T09:50:00Z s=85d60d5e FAIL tests.unit
-2026-12-18T09:50:43Z s=85d60d5e DONE fp=adc1ca5e2bc1 cov=84.7% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+19)
-2026-12-18T09:56:44Z s=85d60d5e DONE fp=20f535970565 cov=84.7% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+19)
 2026-12-18T09:56:44Z s=85d60d5e FINDING scripts/papers.py|verify learn=none: the check ignores exactly .DS_Store by name at any depth; the build passed with the file still present. No test: papers.py works on the published tree, which a 
-2026-12-18T13:13:44Z s=85d60d5e FAIL prose
-2026-12-18T13:15:13Z s=85d60d5e DONE fp=cf26fd11d25b cov=83.0% paths=ARCH.md,docs/index.html,docs/papers.json,docs/papers/binary-probes/examples/verify_binary_probes.py(+20)
-2026-12-18T13:15:13Z s=85d60d5e FINDING scripts/check-browser.ts|contents scroll check learn=test: the check scrolls in 40px steps, below the closest heading gap; it passes and still marks every entry in order
 2026-12-18T13:15:13Z s=85d60d5e FINDING scripts/explainers.ts|question learn=none: only a paragraph that is a single question gets the serif; the rebuilt explanation shows step 3 in the body type
-2026-12-18T13:41:44Z s=85d60d5e DONE fp=5c3e4bd8e719 cov=83.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+27)
-2026-12-18T13:48:41Z s=85d60d5e DONE fp=c6a7f9ca650e cov=83.1% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+27)
 2026-12-18T13:48:41Z s=85d60d5e FINDING src/style.css|.process li::before learn=none: a registered custom property (@property --process-line) carries the text line height into the pseudo-element; pixel measurement puts circle, digit and capital c
 2026-12-18T13:48:41Z s=85d60d5e FINDING src/style.css|.wanted:hover learn=none: the hover keeps a near-white background and a visible border; screenshots of rest and hover compared
-2026-12-18T13:49:13Z s=85d60d5e DONE fp=c6a7f9ca650e cov=83.1% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+27)
-2026-12-18T13:54:36Z s=85d60d5e DONE fp=4a69a6f1b735 cov=82.8% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+27)
-2026-12-18T13:54:36Z s=85d60d5e FINDING scripts/prospect.ts|stepFigures learn=test: each drawing is written to a temporary file and renamed over the old one, stale ones are removed afterwards; 6,000 requests during three rebuilds all returned 2
-2026-12-18T13:56:59Z s=85d60d5e DONE fp=a3917f5b4571 cov=82.8% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+27)
-2026-12-18T14:00:11Z s=85d60d5e DONE fp=5a50974b2f8c cov=83.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+27)
-2026-12-18T14:05:45Z s=85d60d5e FAIL tests.e2e.1
-2026-12-18T14:09:59Z s=85d60d5e DONE fp=c268c5258a3c cov=85.9% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+30)
-2026-12-18T14:09:59Z s=85d60d5e FINDING scripts/math.ts|mathml learn=test: math is set as HTML in a math font with italic variables, superscripts and a radical; copying the card list gives the sentences as written and all browser check
-2026-12-18T14:09:59Z s=85d60d5e FINDING scripts/math.ts|atom learn=test: atom() stops at the end of the expression; tests/math.test.ts expects x^ to throw
-2026-12-18T14:36:58Z s=85d60d5e DONE fp=1258688c2a0d cov=87.1% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+38)
-2026-12-18T14:36:58Z s=85d60d5e FINDING scripts/check-browser.ts|About round trip learn=test: the check waits until the closed explanation is hidden before the next step; all 14 browser checks pass
 2026-12-18T14:36:58Z s=85d60d5e FINDING src/about.ts|scrollY learn=none: the commit reads window.scrollY and calls window.scrollTo; the directory test walks the About pages
-2026-12-18T14:51:55Z s=85d60d5e DONE fp=8c8a0682a2e3 cov=87.1% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+38)
 2026-12-18T14:51:55Z s=85d60d5e FINDING src/style.css|.wanted color learn=none: the selector .card-media .wanted outranks it; screenshots of all six calls to action in both themes show readable labels and axe reports no violations
-2026-12-18T15:07:22Z s=85d60d5e FAIL tests.e2e.1
-2026-12-18T15:09:01Z s=85d60d5e DONE fp=b86a91117a23 cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
 2026-12-18T15:09:01Z s=85d60d5e FINDING src/style.css|--bleed learn=none: --bleed is computed from the viewport beside each page width; at 390, 760, 820 and 1280px the cards and links start at the column edge and the page does not scr
-2026-12-18T15:09:44Z s=85d60d5e DONE fp=eca45de481b5 cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
-2026-12-18T15:09:44Z s=85d60d5e FINDING src/style.css|.revisions learn=test: check-browser.ts opens every history and asserts that its heading stays and the page grows; it fails on the old rule
-2026-12-18T15:11:24Z s=85d60d5e DONE fp=db2542b7a56a cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
-2026-12-18T15:24:36Z s=85d60d5e DONE fp=f82b2d5bf274 cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
-2026-12-18T15:24:36Z s=85d60d5e FINDING src/style.css|subgrid cards learn=test: check-browser.ts asserts the first two history headings are level; it fails without the subgrid
-2026-12-18T15:30:48Z s=85d60d5e DONE fp=0ee8b022d9dd cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
-2026-12-18T15:30:48Z s=85d60d5e FINDING scripts/figures.ts|goldenSquares pole learn=test: tests/figures.test.ts checks the spiral against every arc junction to nine decimal places
-2026-12-18T15:34:55Z s=85d60d5e DONE fp=7d9a8c244bbf cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
-2026-12-18T15:34:55Z s=85d60d5e FINDING src/style.css|title-link overlay learn=test: check-browser.ts selects description text by dragging and fails without the layering
-2026-12-18T15:36:13Z s=85d60d5e DONE fp=b7d644db7dd2 cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
-2026-12-18T15:36:13Z s=85d60d5e FINDING scripts/build.ts|card title learn=test: check-browser.ts drags across the title, asserts a selection without navigation, then opens the paper with a click on the title
-2026-12-18T15:40:41Z s=85d60d5e DONE fp=f5eb0bd22378 cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
-2026-12-18T15:41:55Z s=85d60d5e DONE fp=bcfea52f0622 cov=87.0% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+37)
-2026-12-18T15:43:40Z s=85d60d5e DONE fp=139562c24473 cov=87.0% paths=docs/index.html,src/about.html
-2026-12-18T15:44:33Z s=85d60d5e DONE fp=f4f9920f4ebc cov=87.0% paths=docs/index.html,src/about.html
-2026-12-18T15:45:22Z s=85d60d5e DONE fp=ff81336ffee9 cov=87.0% paths=docs/index.html,src/about.html
-2026-12-18T15:46:02Z s=85d60d5e DONE fp=f90aafda43e9 cov=87.0% paths=docs/index.html,src/about.html
-2026-12-18T15:46:02Z s=85d60d5e FINDING src/main.ts|dialog close handler learn=test: the close now waits for the opening navigation; tests/directory.test.ts opens and closes About and then searches, and check-browser.ts walks deep links, Back an
-2026-12-18T15:56:12Z s=85d60d5e DONE fp=b67432a99f97 cov=87.0% paths=README.md,docs/index.html,docs/style.css,scripts/build.ts(+4)
-2026-12-18T18:06:00Z s=85d60d5e DONE fp=53508f8a4495 cov=87.0% paths=ARCH.md,docs/index.html,scripts/build.ts,src/about.html(+1)
-2026-12-19T03:01:59Z s=85d60d5e DONE fp=cf99b2fc1d17 cov=87.0% paths=docs/index.html,docs/papers.json,docs/papers/binary-probes/prospect.md,docs/problem-origins.json(+2)
-2026-12-19T06:16:11Z s=85d60d5e FAIL prose,lint
-2026-12-19T06:17:03Z s=85d60d5e DONE fp=d6092d475988 cov=87.3% paths=ARCH.md,docs/index.html,docs/papers.json,docs/papers/binary-probes/START.md(+86)
-2026-12-19T06:36:27Z s=85d60d5e FAIL lint
-2026-12-19T06:37:09Z s=85d60d5e DONE fp=05187ffa85e9 cov=87.0% paths=ARCH.md,docs/index.html,docs/papers.json,docs/papers/binary-probes/START.md(+86)
-2026-12-19T07:09:35Z s=85d60d5e DONE fp=dcb5855010e3 cov=87.0% paths=ARCH.md,docs/index.html,docs/papers.json,docs/papers/binary-probes/START.md(+86)
-2026-12-19T08:04:50Z s=85d60d5e DONE fp=056fae086d79 cov=82.2% paths=ARCH.md,docs/index.html,docs/papers.json,docs/problem-origins.json(+14)
 2026-12-19T14:15:13Z s=85d60d5e DONE fp=422d4a484562 cov=85.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+24)
 2026-12-19T14:15:13Z s=85d60d5e FINDING src/main.ts|About contents marking learn=test: the current section is measured on scrolled frames with a line that slides to the bottom near the end, and a clicked entry stays marked until the reader scrolls
 2026-12-19T14:16:07Z s=85d60d5e DONE fp=00b60c6492fc cov=85.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+24)
@@ -106,3 +51,58 @@ Wrap: EVERY lead becomes a test | .vae/VERIFY.py rule | one MEMORY line with BC,
 2026-12-19T14:21:40Z s=85d60d5e DONE fp=214fba9760a3 cov=85.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+24)
 2026-12-19T14:23:12Z s=85d60d5e DONE fp=32008be2fbab cov=85.2% paths=ARCH.md,docs/directory.js,docs/index.html,docs/papers.json(+24)
 2026-12-19T14:23:12Z s=85d60d5e FINDING src/style.css|footer .made-with learn=none: a single size in one rule; the footer's other entries already use the inherited size, and no rule kind can tell a label from secondary text
+2026-12-20T06:31:44Z s=85d60d5e DONE fp=19a6b2bad831 cov=85.2% paths=ARCH.md,docs/index.html,src/about.html,tests/static.test.ts
+2026-12-20T07:43:07Z s=85d60d5e DONE fp=f552e7073743 cov=85.2% paths=ARCH.md,docs/index.html,docs/style.css,src/about.html(+2)
+2026-12-20T08:15:10Z s=85d60d5e FAIL env.example
+2026-12-20T08:16:24Z s=85d60d5e FAIL coverage
+2026-12-20T08:20:51Z s=85d60d5e DONE fp=4dd9c8ad1e29 cov=86.8% paths=ARCH.md,Makefile,bun.lock,docs/charts.js(+18)
+2026-12-20T08:20:51Z s=85d60d5e FINDING src/echarts.ts|AriaComponent learn=test: scripts/check-browser.ts compares the chart's aria-label with the label the page computes, for the first chart, another tab and the change per release
+2026-12-20T08:20:51Z s=85d60d5e FINDING src/style.css|button reset learn=test: scripts/check-browser.ts requires the tabs to stand in a column at the left of the chart, which the reset would break
+2026-12-20T08:27:02Z s=85d60d5e FAIL coverage
+2026-12-20T08:27:03Z s=85d60d5e DONE fp=78d3399ff68e cov=86.8% paths=ARCH.md,Makefile,bun.lock,docs/charts.js(+18)
+2026-12-20T08:27:03Z s=85d60d5e FINDING src/style.css|.paper .card-media learn=test: the illustration now has z-index 3 above the overlay and keeps the explanation click through the card script; check-browser clicks the call to action and assert
+2026-12-20T08:28:01Z s=85d60d5e FAIL tests.unit,coverage
+2026-12-20T08:29:38Z s=85d60d5e DONE fp=005b860c769e cov=86.8% paths=ARCH.md,Makefile,bun.lock,docs/charts.js(+18)
+2026-12-20T08:29:38Z s=85d60d5e FINDING scripts/about.ts|heading title learn=test: tests/static.test.ts compares each contents entry with its heading as one line of text and rejects a line break or a double space in an entry
+2026-12-20T09:52:06Z s=85d60d5e DONE fp=5276f451978d cov=86.8% paths=ARCH.md,Makefile,bun.lock,docs/charts.js(+18)
+2026-12-20T09:52:06Z s=85d60d5e FINDING scripts/check-browser.ts|contents scroll check learn=test: the check scrolls in 40px steps, below the closest heading gap; it passes and still marks every entry in order
+2026-12-20T12:39:29Z s=85d60d5e DONE fp=2831382a4cd4 cov=85.4% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+27)
+2026-12-20T12:39:29Z s=85d60d5e FINDING src/style.css|.about-tiles learn=test: scripts/check-browser.ts compares the left edge of every row of tiles on Science with the edge of the section heading
+2026-12-20T13:56:20Z s=85d60d5e DONE fp=e53e437a391e cov=84.1% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+35)
+2026-12-20T13:56:20Z s=85d60d5e FINDING scripts/prospect.ts|stepFigures learn=test: each drawing is written to a temporary file and renamed over the old one, stale ones are removed afterwards; 6,000 requests during three rebuilds all returned 2
+2026-12-20T13:56:20Z s=85d60d5e FINDING src/smu/style.css|.outline learn=test: scripts/check-browser.ts requires the frame to be as tall as its page and the nodes to lie inside the graph at the column's width and on a phone
+2026-12-20T13:56:20Z s=85d60d5e FINDING src/smu/style.css|box-sizing learn=test: scripts/check-browser.ts fails when the example's page is wider than its frame
+2026-12-20T13:56:20Z s=85d60d5e FINDING src/smu/page.html|aside learn=none: one occurrence in delivered markup; axe scans the page, and the two parts are named groups now
+2026-12-20T13:56:20Z s=85d60d5e FINDING scripts/growth.ts|aria-label learn=test: tests/lean-graph.test.ts requires the name in data-label and no aria-label in the markup, and scripts/check-browser.ts requires role and label once the explorer
+2026-12-20T14:30:18Z s=85d60d5e DONE fp=96493e73198d cov=83.8% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+35)
+2026-12-20T14:30:18Z s=85d60d5e FINDING scripts/math.ts|mathml learn=test: math is set as HTML in a math font with italic variables, superscripts and a radical; copying the card list gives the sentences as written and all browser check
+2026-12-20T14:30:18Z s=85d60d5e FINDING scripts/math.ts|atom learn=test: atom() stops at the end of the expression; tests/math.test.ts expects x^ to throw
+2026-12-20T14:30:18Z s=85d60d5e FINDING scripts/growth.ts|caption learn=test: tests/lean-graph.test.ts requires the bold sentence, its link to openai/math and a bar without the path; tests/static.test.ts requires the user's three paragrap
+2026-12-20T14:47:10Z s=85d60d5e DONE fp=ff2e0ee441c5 cov=82.9% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+40)
+2026-12-20T14:47:10Z s=85d60d5e FINDING scripts/check-browser.ts|About round trip learn=test: the check waits until the closed explanation is hidden before the next step; all 14 browser checks pass
+2026-12-20T14:47:10Z s=85d60d5e FINDING src/style.css|.about-brain-map svg learn=test: scripts/check-browser.ts requires the narrow drawing hidden at 1280px and the wide one hidden at 390px
+2026-12-20T14:47:10Z s=85d60d5e FINDING scripts/brain.ts|places learn=test: tests/brain.test.ts fails when any two lines of the layout cross or two dots touch
+2026-12-20T14:47:10Z s=85d60d5e FINDING scripts/check-browser.ts|svg.about-art learn=none: one occurrence in a check; the step of the map now measures the drawing in the dialog
+2026-12-20T15:15:20Z s=85d60d5e DONE fp=eb90fb62b65c cov=82.9% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+40)
+2026-12-20T15:15:20Z s=85d60d5e FINDING src/style.css|.revisions learn=test: check-browser.ts opens every history and asserts that its heading stays and the page grows; it fails on the old rule
+2026-12-20T15:15:20Z s=85d60d5e FINDING src/style.css|.about-timeline ::before learn=test: scripts/check-browser.ts requires a line of more than 100px after each dot but the last on a phone
+2026-12-20T15:15:20Z s=85d60d5e FINDING src/style.css|.about-timeline padding learn=none: one occurrence, visible only; the rule now states its own margins with the reason in a comment
+2026-12-20T15:19:36Z s=85d60d5e DONE fp=842090308f4d cov=82.9% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+40)
+2026-12-20T15:19:36Z s=85d60d5e FINDING src/style.css|subgrid cards learn=test: check-browser.ts asserts the first two history headings are level; it fails without the subgrid
+2026-12-20T15:19:36Z s=85d60d5e FINDING scripts/figures.ts|goldenSquares pole learn=test: tests/figures.test.ts checks the spiral against every arc junction to nine decimal places
+2026-12-20T15:21:14Z s=85d60d5e DONE fp=13b1aa6b6c25 cov=82.9% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+40)
+2026-12-20T15:21:14Z s=85d60d5e FINDING src/style.css|title-link overlay learn=test: check-browser.ts selects description text by dragging and fails without the layering
+2026-12-20T15:21:14Z s=85d60d5e FINDING scripts/build.ts|card title learn=test: check-browser.ts drags across the title, asserts a selection without navigation, then opens the paper with a click on the title
+2026-12-20T15:22:25Z s=85d60d5e DONE fp=86636270b257 cov=82.9% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+40)
+2026-12-20T15:32:11Z s=85d60d5e DONE fp=18759c60ee5a cov=83.3% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+42)
+2026-12-20T15:32:11Z s=85d60d5e FINDING scripts/diagrams.ts|paretoFigure learn=test: tests/figures.test.ts requires that the figures drawn are exactly the figures the text names, so a drawing without a place fails
+2026-12-20T15:32:11Z s=85d60d5e FINDING src/style.css|.about-contrast::after learn=test: scripts/check-browser.ts requires at least 12px between the mark and each box, side by side and stacked, for both pairs
+2026-12-20T15:34:30Z s=85d60d5e DONE fp=73a1ebd4c41e cov=83.3% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+42)
+2026-12-20T15:34:30Z s=85d60d5e FINDING src/main.ts|dialog close handler learn=test: the close now waits for the opening navigation; tests/directory.test.ts opens and closes About and then searches, and check-browser.ts walks deep links, Back an
+2026-12-20T15:36:55Z s=85d60d5e DONE fp=499b5109dfcd cov=83.3% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+42)
+2026-12-20T15:38:05Z s=85d60d5e DONE fp=71ffb7dc1c38 cov=83.3% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+42)
+2026-12-20T15:47:31Z s=85d60d5e DONE fp=85befd64df35 cov=83.3% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+42)
+2026-12-20T15:49:47Z s=85d60d5e FAIL tests.e2e.1
+2026-12-20T15:51:05Z s=85d60d5e DONE fp=0fbb985e8d12 cov=83.3% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+42)
+2026-12-20T15:51:05Z s=85d60d5e FINDING src/style.css|.about-loop .mk-process-step learn=test: scripts/check-browser.ts requires an arrow of more than 20px below each drawing but the last on a phone
+2026-12-20T15:54:51Z s=85d60d5e DONE fp=81431c21f573 cov=83.3% paths=ARCH.md,Makefile,bun.lock,docs/assets/lean-tree.json(+42)

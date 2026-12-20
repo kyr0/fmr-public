@@ -1,0 +1,624 @@
+{
+  "title": "The rank argument",
+  "repository": "https://github.com/kyr0/math",
+  "revision": "25d68c071b4859f800ddbe07a3d51f37830104d2",
+  "nodes": [
+    {
+      "id": "points",
+      "short": "Points",
+      "label": "Rational points",
+      "formula": "E(ℚ)",
+      "summary": "Points on the curve form a group.",
+      "detail": "Take the points with rational coordinates and include the point at infinity. The group operation gives the set enough structure to define its rank.",
+      "file": "OAI/NumberTheory/EllipticRank/Statement.lean#L16-L20",
+      "symbol": "E.toAffine.Point",
+      "kind": "Definition",
+      "group": 0
+    },
+    {
+      "id": "curve",
+      "short": "Curve",
+      "label": "Elliptic curve",
+      "formula": "E over ℚ",
+      "summary": "Fix the curve before comparing ranks.",
+      "detail": "Both bounds refer to the same elliptic curve over the rational numbers. The formal statement takes a Weierstrass curve and explicitly requires it to be elliptic.",
+      "file": "OAI/NumberTheory/BSD/Statement.lean#L17-L20",
+      "symbol": "MainStatement",
+      "kind": "Definition",
+      "group": 0
+    },
+    {
+      "id": "poly",
+      "short": "Polynomial",
+      "label": "Local polynomial",
+      "formula": "Pₚ(X)",
+      "summary": "Each prime contributes local data.",
+      "detail": "The definition changes the base field to the p-adic numbers and reads the local polynomial. Its coefficients depend on how the curve reduces at that prime.",
+      "file": "OAI/NumberTheory/EllipticRank/Statement.lean#L22-L32",
+      "symbol": "localPolynomial",
+      "kind": "Definition",
+      "group": 0
+    },
+    {
+      "id": "rank",
+      "short": "Rank",
+      "label": "Point rank",
+      "formula": "r = rank E(ℚ)",
+      "summary": "Rank measures independent directions of infinite order.",
+      "detail": "Lean treats the group of rational points as a module over the integers and takes its rank. The source first expresses this as a cardinal.",
+      "file": "OAI/NumberTheory/EllipticRank/Statement.lean#L18-L20",
+      "symbol": "pointRank",
+      "kind": "Definition",
+      "group": 0
+    },
+    {
+      "id": "product",
+      "short": "Product",
+      "label": "Euler product",
+      "formula": "∏ₚ Pₚ(p⁻ˢ)⁻¹",
+      "summary": "The local factors specify a function on part of the complex plane.",
+      "detail": "The defining product must give L(s) whenever the real part of s exceeds 3/2. Its value at 1 cannot be read off from that condition alone.",
+      "file": "OAI/NumberTheory/EllipticRank/Statement.lean#L34-L38",
+      "symbol": "IsLFunction",
+      "kind": "Definition",
+      "group": 0
+    },
+    {
+      "id": "factor",
+      "short": "Local factor",
+      "label": "Euler factor",
+      "formula": "1 / Pₚ(p⁻ˢ)",
+      "summary": "A polynomial becomes a factor in a product.",
+      "detail": "Substitute the complex number p raised to the power −s into the local polynomial. Then take the reciprocal.",
+      "file": "OAI/NumberTheory/EllipticRank/Statement.lean#L29-L32",
+      "symbol": "localFactor",
+      "kind": "Definition",
+      "group": 0
+    },
+    {
+      "id": "coeff",
+      "short": "Coefficients",
+      "label": "Matching coefficients",
+      "formula": "cₙ = Aₙ",
+      "summary": "Matching local polynomials fixes the coefficients here.",
+      "detail": "The auxiliary lemma recovers two parameters from the coefficients of each polynomial and uses a recurrence to identify the L-series coefficients.",
+      "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L30-L48",
+      "symbol": "atlas_coeff",
+      "kind": "Lemma",
+      "group": 1
+    },
+    {
+      "id": "series",
+      "short": "L-series",
+      "label": "L-series",
+      "formula": "∑ cₙ n⁻ˢ",
+      "summary": "A series encodes the same curve using coefficients.",
+      "detail": "The public challenge describes the function through a series. The submitted argument connects that series with a product over primes.",
+      "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L50-L58",
+      "symbol": "E.LSeries",
+      "kind": "Definition",
+      "group": 1
+    },
+    {
+      "id": "function",
+      "short": "L-function",
+      "label": "Entire L-function",
+      "formula": "L ∶ ℂ → ℂ",
+      "summary": "The function must extend across the complex plane.",
+      "detail": "The rank statement asks for a complex differentiable function everywhere that agrees with the Euler product in the specified half-plane.",
+      "file": "OAI/NumberTheory/EllipticRank/Statement.lean#L34-L38",
+      "symbol": "IsLFunction",
+      "kind": "Definition",
+      "group": 1
+    },
+    {
+      "id": "continuation",
+      "short": "Extension",
+      "label": "Meromorphic continuation",
+      "formula": "L on ℂ",
+      "summary": "This formulation allows poles.",
+      "detail": "The weak BSD target asks for a meromorphic function on the complex plane which agrees with the series on its initial domain. An entire function also meets the regularity condition.",
+      "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L68-L72",
+      "symbol": "HasMeromorphicContinuation",
+      "kind": "Definition",
+      "group": 1
+    },
+    {
+      "id": "agree",
+      "short": "Agreement",
+      "label": "Series agreement",
+      "formula": "Re(s) > 3/2",
+      "summary": "Two descriptions give the same value in their common domain.",
+      "detail": "The submitted lemma uses modularity, matching coefficients and uniqueness of the product to connect L with the L-series in this half-plane.",
+      "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L50-L58",
+      "symbol": "lSeries_eq",
+      "kind": "Lemma",
+      "group": 1
+    },
+    {
+      "id": "order",
+      "short": "Order at 1",
+      "label": "Order of vanishing",
+      "formula": "ord₁ L",
+      "summary": "The order measures how L vanishes at 1.",
+      "detail": "A nonzero value gives order zero. A simple zero gives order one. The rank statement explicitly requires a finite natural number to represent the order.",
+      "file": "OAI/NumberTheory/BSD/Statement.lean#L16-L22",
+      "symbol": "analyticOrderAt",
+      "kind": "Definition",
+      "group": 1
+    },
+    {
+      "id": "unique",
+      "short": "Unique L",
+      "label": "Existence and uniqueness",
+      "formula": "∃! L",
+      "summary": "Exactly one function must satisfy the definition.",
+      "detail": "The upper hypothesis provides existence and uniqueness. The conditional proof carries this part into the final statement separately from the numerical comparison.",
+      "file": "OAI/NumberTheory/BSD/Assembly.lean#L8-L12",
+      "symbol": "of_bounds",
+      "kind": "Hypothesis",
+      "group": 2
+    },
+    {
+      "id": "finite",
+      "short": "Finite order",
+      "label": "Finite order witness",
+      "formula": "a ∈ ℕ",
+      "summary": "One finite number is used in both bounds.",
+      "detail": "The upper hypothesis supplies a natural number a equal to the analytic order. This makes a valid input for the lower hypothesis and avoids silently converting an infinite order.",
+      "file": "OAI/NumberTheory/EllipticRank/Statement.lean#L41-L46",
+      "symbol": "Upper",
+      "kind": "Witness",
+      "group": 2
+    },
+    {
+      "id": "rule",
+      "short": "Lower rule",
+      "label": "General lower bound",
+      "formula": "m ≤ ord₁ L ⇒ m ≤ r",
+      "summary": "The lower hypothesis covers every eligible natural number.",
+      "detail": "It can be applied to any natural number m no larger than the order. The proof chooses the order itself once it has a finite witness.",
+      "file": "OAI/NumberTheory/BSD/Statement.lean#L24-L29",
+      "symbol": "Lower",
+      "kind": "Hypothesis",
+      "group": 2
+    },
+    {
+      "id": "upper",
+      "label": "Upper bound",
+      "kind": "Premise",
+      "formula": "r ≤ a",
+      "summary": "The rank cannot exceed the order.",
+      "detail": "For a fixed elliptic curve over the rationals, r is the rank of its rational points. The upper hypothesis supplies a unique L-function and a finite order a at 1. It also bounds r by a.",
+      "symbol": "EllipticRank.Upper",
+      "file": "OAI/NumberTheory/EllipticRank/Statement.lean#L41-L46",
+      "short": "r ≤ a",
+      "group": 2
+    },
+    {
+      "id": "join",
+      "label": "Combine bounds",
+      "kind": "Rule",
+      "formula": "r ≤ a ≤ r",
+      "summary": "Both bounds must concern the same quantities.",
+      "detail": "If each number is at most the other, they are equal. The Lean argument uses the order from the first bound in the second. Changing the curve between steps would break that inference.",
+      "symbol": "BSD.of_bounds",
+      "file": "OAI/NumberTheory/BSD/Assembly.lean#L8-L14",
+      "short": "Combine",
+      "group": 2
+    },
+    {
+      "id": "lower",
+      "label": "Lower bound",
+      "kind": "Premise",
+      "formula": "a ≤ r",
+      "summary": "The rank must reach the order.",
+      "detail": "The lower hypothesis puts every natural number up to the order below or at the rank. Use the same curve and L-function, then take that number to be the finite order a supplied by the upper hypothesis.",
+      "symbol": "BSD.Lower",
+      "file": "OAI/NumberTheory/BSD/Statement.lean#L25-L29",
+      "short": "a ≤ r",
+      "group": 2
+    },
+    {
+      "id": "statement",
+      "short": "Rank claim",
+      "label": "Full rank statement",
+      "formula": "∃! L  and  r = a",
+      "summary": "The statement asks for more than equality.",
+      "detail": "For every eligible curve it asks for a unique L-function and a finite number matching both the order and point rank. The two-bound lemma proves this conditionally.",
+      "file": "OAI/NumberTheory/BSD/Statement.lean#L16-L22",
+      "symbol": "MainStatement",
+      "kind": "Conclusion",
+      "group": 3
+    },
+    {
+      "id": "identity",
+      "label": "Rank equality",
+      "kind": "Conclusion",
+      "formula": "r = a",
+      "summary": "Both bounds together force equality.",
+      "detail": "Under both hypotheses, the rank of the rational points equals the order of vanishing of the L-function at 1. The source also requires existence and uniqueness of that function. This example isolates the equality step.",
+      "symbol": "BSD.MainStatement",
+      "file": "OAI/NumberTheory/BSD/Statement.lean#L17-L22",
+      "short": "r = a",
+      "group": 3
+    },
+    {
+      "id": "merorder",
+      "short": "Order type",
+      "label": "Comparing order definitions",
+      "formula": "ord₁ L",
+      "summary": "The weak target uses meromorphic order.",
+      "detail": "At 1 the supplied L-function is analytic. The submitted proof rewrites its meromorphic order in terms of its analytic order, then uses the finite witness.",
+      "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L98-L104",
+      "symbol": "meromorphicOrderAt_eq",
+      "kind": "Conversion",
+      "group": 3
+    },
+    {
+      "id": "input",
+      "short": "Input result",
+      "label": "Imported rank result",
+      "formula": "RADCOM.main",
+      "summary": "The submission calls a separate result.",
+      "detail": "This call supplies an L-function and a rank relation for the curve. The four-node comparison above illustrates the shape of the argument. This map makes no claim that the submission calls of_bounds directly.",
+      "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L96-L99",
+      "symbol": "RADCOM.main",
+      "kind": "Reference",
+      "group": 3
+    },
+    {
+      "id": "finrank",
+      "short": "Finite rank",
+      "label": "Finite rank conversion",
+      "formula": "finrank = a",
+      "summary": "A finite witness lets the proof change rank representations.",
+      "detail": "The submitted proof uses the equality between the cardinal rank and a natural number to identify the finite rank used by the target.",
+      "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L99-L103",
+      "symbol": "finrank_eq_of_rank_eq",
+      "kind": "Conversion",
+      "group": 3
+    },
+    {
+      "id": "weak",
+      "short": "Weak BSD",
+      "label": "Weak BSD target",
+      "formula": "ord₁ L = finrank",
+      "summary": "The target puts the two measurements in one equation.",
+      "detail": "It asks for a meromorphic continuation of the L-series whose order at 1 equals the rank of the point group. The catalogue entry specializes this to elliptic curves over the rationals.",
+      "file": "ComparatorChallenges/BSD.lean#L40-L56",
+      "symbol": "NumberField.WeakBSD",
+      "kind": "Target",
+      "group": 3
+    },
+    {
+      "id": "module",
+      "short": "Module",
+      "label": "Solution module",
+      "formula": "WeakBSD.lean",
+      "summary": "The public module contains the submitted argument.",
+      "detail": "Its imports include the rank result and supporting material. A link to this source is not a record of successful proof checking.",
+      "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L18-L26",
+      "symbol": "WeakBSD.lean",
+      "kind": "Source",
+      "group": 4
+    },
+    {
+      "id": "submission",
+      "short": "Submission",
+      "label": "Submitted declaration",
+      "formula": "Rat.weakBSD",
+      "summary": "This is where the public argument is written.",
+      "detail": "The proof obtains a function, establishes series agreement and converts the order and rank to the target types. This explorer links the declaration without executing Lean.",
+      "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L91-L104",
+      "symbol": "Rat.weakBSD",
+      "kind": "Source",
+      "group": 4
+    },
+    {
+      "id": "challenge",
+      "short": "Challenge",
+      "label": "Comparison challenge",
+      "formula": "Rat.weakBSD",
+      "summary": "The challenge fixes the statement to be checked.",
+      "detail": "The placeholder in the challenge marks the proof to be supplied. The actual submitted argument lives in the separate solution module.",
+      "file": "ComparatorChallenges/BSD.lean#L51-L57",
+      "symbol": "Challenge file",
+      "kind": "Source",
+      "group": 4
+    },
+    {
+      "id": "catalogue",
+      "short": "Catalogue",
+      "label": "Catalogue entry",
+      "formula": "weakBSD",
+      "summary": "One entry identifies the named result.",
+      "detail": "The catalogue associates the declaration with its source file and comparison configuration. Finding an entry establishes where to look.",
+      "file": "formalization.yaml#L1200-L1202",
+      "symbol": "formalization.yaml",
+      "kind": "Index",
+      "group": 4
+    },
+    {
+      "id": "config",
+      "short": "Config",
+      "label": "Comparison configuration",
+      "formula": "BSD.json",
+      "summary": "The configuration pairs the challenge with a solution.",
+      "detail": "It identifies the modules, the exact declaration name and the permitted axioms. These are instructions for a checker, not a check result.",
+      "file": "ComparatorChallenges/BSD.json#L1-L8",
+      "symbol": "BSD.json",
+      "kind": "Configuration",
+      "group": 4
+    },
+    {
+      "id": "axioms",
+      "short": "Axioms",
+      "label": "Permitted axioms",
+      "formula": "3 permitted",
+      "summary": "The comparison has an explicit axiom policy.",
+      "detail": "The configuration lists propositional extensionality, classical choice and quotient soundness. A permission does not establish that the submitted proof uses any particular axiom.",
+      "file": "ComparatorChallenges/BSD.json#L6",
+      "symbol": "permitted_axioms",
+      "kind": "Policy",
+      "group": 4
+    }
+  ],
+  "edges": [
+    {
+      "from": "upper",
+      "to": "join",
+      "relation": "joint input",
+      "detail": "The upper bound rules out r > a. It still allows r < a until the lower bound is supplied."
+    },
+    {
+      "from": "lower",
+      "to": "join",
+      "relation": "joint input",
+      "detail": "The lower bound rules out r < a. It still allows r > a until the upper bound is supplied."
+    },
+    {
+      "from": "join",
+      "to": "identity",
+      "relation": "implies",
+      "detail": "Antisymmetry turns two opposite inequalities into equality. This step is conditional on both inputs."
+    },
+    {
+      "from": "curve",
+      "to": "points",
+      "relation": "defines",
+      "detail": "The curve determines which points belong to its group over the rationals."
+    },
+    {
+      "from": "points",
+      "to": "rank",
+      "relation": "defines",
+      "detail": "The rank is taken on this group with its integer module structure."
+    },
+    {
+      "from": "curve",
+      "to": "poly",
+      "relation": "defines",
+      "detail": "The polynomial at each prime depends on the chosen curve."
+    },
+    {
+      "from": "poly",
+      "to": "factor",
+      "relation": "defines",
+      "detail": "Evaluate the polynomial at p raised to −s and invert the value."
+    },
+    {
+      "from": "factor",
+      "to": "product",
+      "relation": "contributes",
+      "detail": "There is one local factor for each prime in the Euler product."
+    },
+    {
+      "from": "product",
+      "to": "function",
+      "relation": "constrains",
+      "detail": "The entire function must agree with this product when Re(s) exceeds 3/2."
+    },
+    {
+      "from": "coeff",
+      "to": "series",
+      "relation": "defines",
+      "detail": "The coefficients supply the terms of the series."
+    },
+    {
+      "from": "series",
+      "to": "agree",
+      "relation": "compares",
+      "detail": "The series is one side of the agreement statement."
+    },
+    {
+      "from": "coeff",
+      "to": "agree",
+      "relation": "used by",
+      "detail": "The matching-coefficient lemma lets the proof rewrite terms in the series."
+    },
+    {
+      "from": "function",
+      "to": "agree",
+      "relation": "compares",
+      "detail": "The L-function supplies the other side of the agreement statement."
+    },
+    {
+      "from": "agree",
+      "to": "continuation",
+      "relation": "contributes",
+      "detail": "Agreement on the initial half-plane is one requirement for continuation. Meromorphicity is also required."
+    },
+    {
+      "from": "function",
+      "to": "order",
+      "relation": "defines",
+      "detail": "The analytic order is measured for this function at the point 1."
+    },
+    {
+      "from": "order",
+      "to": "finite",
+      "relation": "represented by",
+      "detail": "The hypothesis supplies a finite natural number equal to this order."
+    },
+    {
+      "from": "order",
+      "to": "rule",
+      "relation": "constrains",
+      "detail": "The order sets the largest admissible input for the lower bound when it is finite."
+    },
+    {
+      "from": "finite",
+      "to": "upper",
+      "relation": "supplies",
+      "detail": "The upper inequality compares the rank with this finite number."
+    },
+    {
+      "from": "finite",
+      "to": "lower",
+      "relation": "specializes",
+      "detail": "Substituting the same finite order for m gives the matching lower comparison."
+    },
+    {
+      "from": "rule",
+      "to": "lower",
+      "relation": "specializes",
+      "detail": "Take m equal to the finite witness in the general lower rule."
+    },
+    {
+      "from": "unique",
+      "to": "statement",
+      "relation": "joint input",
+      "detail": "Existence and uniqueness are preserved alongside the rank equality."
+    },
+    {
+      "from": "identity",
+      "to": "statement",
+      "relation": "joint input",
+      "detail": "The equality supplies the numerical part of the full statement."
+    },
+    {
+      "from": "statement",
+      "to": "input",
+      "relation": "related formulation",
+      "detail": "Compare the rank statement with the data extracted from the imported result. This connection describes their roles, not a direct call to the two-bound lemma."
+    },
+    {
+      "from": "identity",
+      "to": "finrank",
+      "relation": "related formulation",
+      "detail": "The same form of finite rank equality appears in the submission. Its evidence comes from the imported result."
+    },
+    {
+      "from": "input",
+      "to": "finrank",
+      "relation": "used by",
+      "detail": "The imported rank equality provides the finite witness for this conversion."
+    },
+    {
+      "from": "finrank",
+      "to": "weak",
+      "relation": "matches",
+      "detail": "The target asks for finite rank, so the converted value has the required meaning."
+    },
+    {
+      "from": "merorder",
+      "to": "weak",
+      "relation": "matches",
+      "detail": "The target uses meromorphic order at 1, the quantity rewritten in the submission."
+    },
+    {
+      "from": "module",
+      "to": "input",
+      "relation": "imports",
+      "detail": "The solution imports the module containing the rank result it calls."
+    },
+    {
+      "from": "module",
+      "to": "submission",
+      "relation": "contains",
+      "detail": "The named declaration occurs in the solution module."
+    },
+    {
+      "from": "submission",
+      "to": "weak",
+      "relation": "addresses",
+      "detail": "The submitted declaration states the weak BSD target for the rationals."
+    },
+    {
+      "from": "challenge",
+      "to": "weak",
+      "relation": "specifies",
+      "detail": "The challenge fixes the precise proposition against which a submission is compared."
+    },
+    {
+      "from": "catalogue",
+      "to": "module",
+      "relation": "locates",
+      "detail": "The catalogue identifies the file containing the solution."
+    },
+    {
+      "from": "catalogue",
+      "to": "config",
+      "relation": "locates",
+      "detail": "The entry names the configuration used to describe this comparison."
+    },
+    {
+      "from": "config",
+      "to": "submission",
+      "relation": "names",
+      "detail": "The configuration gives the fully qualified theorem name to check."
+    },
+    {
+      "from": "config",
+      "to": "challenge",
+      "relation": "names",
+      "detail": "The challenge module supplies the comparison target."
+    },
+    {
+      "from": "config",
+      "to": "axioms",
+      "relation": "lists",
+      "detail": "The permitted axioms are recorded in the comparison configuration."
+    },
+    {
+      "from": "rank",
+      "to": "upper",
+      "relation": "compares",
+      "detail": "The left side of the upper inequality is the rank of the rational points."
+    },
+    {
+      "from": "order",
+      "to": "merorder",
+      "relation": "related formulation",
+      "detail": "The submission translates the analytic order into the form used by the meromorphic target."
+    },
+    {
+      "from": "continuation",
+      "to": "weak",
+      "relation": "required by",
+      "detail": "The weak BSD target also asks for a continuation of the series."
+    },
+    {
+      "from": "agree",
+      "to": "submission",
+      "relation": "used by",
+      "detail": "The submitted declaration directly invokes the series agreement lemma."
+    },
+    {
+      "from": "function",
+      "to": "unique",
+      "relation": "scope",
+      "detail": "Uniqueness refers to functions satisfying the entire Euler product specification."
+    }
+  ],
+  "related": {
+    "title": "Weak BSD over the rationals",
+    "declaration": "WeierstrassCurve.Affine.Rat.weakBSD",
+    "catalogue": "formalization.yaml#L1200-L1202",
+    "file": "OAI/NumberTheory/BSD/WeakBSD.lean#L91-L104",
+    "challenge": "ComparatorChallenges/BSD.lean#L53-L57",
+    "configuration": "ComparatorChallenges/BSD.json"
+  },
+  "groups": ["Curve & primes", "L-function", "Bounds", "Rank statements", "Source records"]
+}

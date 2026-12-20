@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import symbols from "../src/icons.json";
+import { brainBlock } from "./brain.ts";
 import { figures } from "./diagrams.ts";
+import { blocks } from "./growth.ts";
 import { esc, icon } from "./markup.ts";
 
 export interface AboutPage {
@@ -20,8 +22,11 @@ const headingPattern = /<h([34]) id="about-([a-z0-9-]+)">([^<]*)<\/h\1>/g;
 
 // The text of src/about.html, split into pages at the markers <!-- page: <id> | <title> | <subtitle> -->.
 export function aboutPages(): AboutPage[] {
-  const source = readFileSync("src/about.html", "utf8")
-    .trim()
+  const text = readFileSync("src/about.html", "utf8").trim();
+  // A block is markup the build makes from data, such as the counts of FMR by release. The map of the capabilities
+  // is made from the capability cards of the text itself.
+  const made: Record<string, () => string> = { ...blocks, "brain-map": () => brainBlock(text) };
+  const source = text
     // The text names its icons and figures; the build sets them, and an unknown name stops it.
     .replace(/<!-- icon: (\w+) -->/g, (_, name: string) => {
       if (!Object.hasOwn(symbols, name)) throw new Error("Unknown icon in src/about.html: " + name);
@@ -31,6 +36,10 @@ export function aboutPages(): AboutPage[] {
       if (!Object.hasOwn(figures, name))
         throw new Error("Unknown figure in src/about.html: " + name);
       return figures[name]!();
+    })
+    .replace(/<!-- block: ([\w-]+) -->/g, (_, name: string) => {
+      if (!Object.hasOwn(made, name)) throw new Error("Unknown block in src/about.html: " + name);
+      return made[name]!();
     });
   const parts = source.split(/<!-- page: ([a-z]+) \| ([^|>]+?) \| ([^>]+?) -->/);
   if (parts[0]!.trim()) throw new Error("Text before the first page marker in src/about.html");
@@ -41,7 +50,8 @@ export function aboutPages(): AboutPage[] {
     const sections = Array.from(html.matchAll(/ id="about-([a-z0-9-]+)"/g), (m) => m[1]!);
     const headings = Array.from(html.matchAll(headingPattern), (m) => ({
       id: m[2]!,
-      title: m[3]!.trim(),
+      // A long heading runs over several lines of the source; the contents show it as one line of text.
+      title: m[3]!.replace(/\s+/g, " ").trim(),
       level: m[1] === "4" ? (4 as const) : (3 as const),
     }));
     const [id, title, subtitle] = [parts[k]!, parts[k + 1]!.trim(), parts[k + 2]!.trim()];

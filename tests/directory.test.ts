@@ -129,14 +129,14 @@ test("The TypeScript entry binds theme, view, dialog and keyboard controls", asy
   expect(finder.hasAttribute("hidden")).toBe(true);
   expect(document.querySelector(".stage")!.hasAttribute("hidden")).toBe(false);
   expect(view.querySelectorAll(".about-page")).toHaveLength(1);
-  expect(marked()).toBe("Vision");
-  expect(document.title).toBe("Vision | Cognitevo");
+  expect(marked()).toBe("Background");
+  expect(document.title).toBe("Background | Cognitevo");
   expect(document.querySelector("a.skip")?.getAttribute("href")).toBe("#about");
   click('.site-nav a[data-about="motivation"]');
   await settle(() => view.querySelector("#about-morality") !== null);
   expect(view.querySelectorAll(".about-page")).toHaveLength(1);
-  expect(document.activeElement?.textContent).toBe("Motivation");
-  expect(marked()).toBe("Motivation");
+  expect(document.activeElement?.textContent).toBe("Vision");
+  expect(marked()).toBe("Vision");
   // A section name opens the page that holds it.
   click('a[data-about="champions"]');
   await settle(() => view.querySelector("#about-champions") !== null);

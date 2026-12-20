@@ -1,0 +1,255 @@
+{
+  "editions": ["0.5.60", "0.5.61", "0.5.62", "0.5.63", "0.5.64", "0.5.65", "0.5.66", "0.5.67"],
+  "rows": [
+    {
+      "key": "commands",
+      "label": "CLI commands",
+      "category": "Operations",
+      "meaning": "Distinct operations in the dispatcher.",
+      "values": [245, 246, 246, 247, 248, 249, 250, 251],
+      "changes": [null, 1, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "project_targets",
+      "label": "Project Make targets",
+      "category": "Operations",
+      "meaning": "Targets in the project template. Package maintenance targets are separate.",
+      "values": [235, 237, 237, 241, 243, 245, 247, 250],
+      "changes": [null, 2, 0, 4, 2, 2, 2, 3]
+    },
+    {
+      "key": "groups",
+      "label": "Operation groups",
+      "category": "Operations",
+      "meaning": "All groups in the release register.",
+      "values": [75, 76, 76, 77, 78, 79, 80, 81],
+      "changes": [null, 1, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "linked.commands",
+      "label": "Lean-linked CLI",
+      "category": "Operations",
+      "meaning": "Commands in groups with a pinned contract or historical Lean evidence. This includes checkers and replay tools.",
+      "values": [146, 146, 146, 147, 148, 149, 150, 151],
+      "changes": [null, 0, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "linked.groups",
+      "label": "Lean-linked groups",
+      "category": "Operations",
+      "meaning": "Groups with either type of evidence, counted once.",
+      "values": [37, 37, 37, 38, 39, 40, 41, 42],
+      "changes": [null, 0, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "linked.targets",
+      "label": "Lean-linked targets",
+      "category": "Operations",
+      "meaning": "Project Make targets in those groups. Multiple targets can reach one command.",
+      "values": [95, 95, 95, 99, 101, 103, 105, 108],
+      "changes": [null, 0, 0, 4, 2, 2, 2, 3]
+    },
+    {
+      "key": "linked.routed_commands",
+      "label": "Linked CLI via Make",
+      "category": "Operations",
+      "meaning": "Distinct linked CLI commands reached through project Make targets.",
+      "values": [95, 95, 95, 96, 97, 98, 99, 100],
+      "changes": [null, 0, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "pinned.commands",
+      "label": "CLI in pinned groups",
+      "category": "Operations",
+      "meaning": "CLI commands in groups with a registered Lean contract.",
+      "values": [93, 93, 93, 94, 95, 96, 97, 98],
+      "changes": [null, 0, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "heritage_only.commands",
+      "label": "Historical links only",
+      "category": "Operations",
+      "meaning": "Commands in groups with historical Lean evidence alone.",
+      "values": [53, 53, 53, 53, 53, 53, 53, 53],
+      "changes": [null, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "gates",
+      "label": "Analysis gates",
+      "category": "Operations",
+      "meaning": "Registered analysis gates.",
+      "values": [28, 28, 28, 28, 28, 28, 28, 28],
+      "changes": [null, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "goals",
+      "label": "Checked Lean goals",
+      "category": "Lean",
+      "meaning": "Pinned goal records. A goal can occur in more than one contract.",
+      "values": [1072, 1072, 1072, 1097, 1140, 1183, 1219, 1237],
+      "changes": [null, 0, 0, 25, 43, 43, 36, 18]
+    },
+    {
+      "key": "distinct_goals",
+      "label": "Distinct named goals",
+      "category": "Lean",
+      "meaning": "Distinct pairs of qualified name and expected type.",
+      "values": [1070, 1070, 1070, 1095, 1138, 1181, 1217, 1235],
+      "changes": [null, 0, 0, 25, 43, 43, 36, 18]
+    },
+    {
+      "key": "contracts",
+      "label": "Lean contracts",
+      "category": "Lean",
+      "meaning": "Pinned formal contracts in the release.",
+      "values": [46, 46, 46, 47, 48, 49, 50, 51],
+      "changes": [null, 0, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "modules",
+      "label": "Registered modules",
+      "category": "Lean",
+      "meaning": "Module paths registered by the contracts.",
+      "values": [100, 100, 100, 101, 102, 103, 104, 105],
+      "changes": [null, 0, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "historical_modules",
+      "label": "Historical modules",
+      "category": "Lean",
+      "meaning": "Modules in the separate historical manifest.",
+      "values": [84, 84, 84, 84, 84, 84, 84, 84],
+      "changes": [null, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "historical_queries",
+      "label": "Historical queries",
+      "category": "Lean",
+      "meaning": "Recorded axiom queries for historical modules, including repeated queries.",
+      "values": [1231, 1231, 1231, 1231, 1231, 1231, 1231, 1231],
+      "changes": [null, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "axiom_count",
+      "label": "Distinct axioms",
+      "category": "Lean",
+      "meaning": "Distinct axiom dependencies named by the pinned proof receipts.",
+      "values": [3, 3, 3, 3, 3, 3, 3, 3],
+      "changes": [null, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "axiom_free",
+      "label": "Axiom-free goals",
+      "category": "Lean",
+      "meaning": "Pinned goal records without reported axiom dependencies.",
+      "values": [112, 112, 112, 121, 124, 136, 137, 139],
+      "changes": [null, 0, 0, 9, 3, 12, 1, 2]
+    },
+    {
+      "key": "lean.files",
+      "label": "Lean files",
+      "category": "Lean",
+      "meaning": "Active source paths, including standalone study proofs. Preserved archive copies are excluded.",
+      "values": [1113, 1115, 1115, 1116, 1118, 1120, 1122, 1126],
+      "changes": [null, 2, 0, 1, 2, 2, 2, 4]
+    },
+    {
+      "key": "lean.distinct",
+      "label": "Distinct Lean sources",
+      "category": "Lean",
+      "meaning": "Different source contents by SHA-256.",
+      "values": [1084, 1086, 1086, 1087, 1089, 1091, 1093, 1097],
+      "changes": [null, 2, 0, 1, 2, 2, 2, 4]
+    },
+    {
+      "key": "lean.lines",
+      "label": "Lean source lines",
+      "category": "Lean",
+      "meaning": "Physical lines including comments and blanks.",
+      "values": [161789, 162605, 162605, 163129, 164207, 165089, 166019, 167307],
+      "changes": [null, 816, 0, 524, 1078, 882, 930, 1288]
+    },
+    {
+      "key": "z3py.files",
+      "label": "Z3 Python files",
+      "category": "Z3",
+      "meaning": "Python files with a direct Z3 import, including local imports.",
+      "values": [32, 34, 34, 35, 36, 37, 38, 39],
+      "changes": [null, 2, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "z3py.distinct",
+      "label": "Distinct Z3 sources",
+      "category": "Z3",
+      "meaning": "Different Python source contents with direct Z3 imports.",
+      "values": [30, 32, 32, 33, 34, 35, 36, 37],
+      "changes": [null, 2, 0, 1, 1, 1, 1, 1]
+    },
+    {
+      "key": "z3py.lines",
+      "label": "Z3 Python lines",
+      "category": "Z3",
+      "meaning": "All lines in Python files that import Z3 directly.",
+      "values": [6090, 6393, 6393, 6467, 6627, 6890, 7121, 7466],
+      "changes": [null, 303, 0, 74, 160, 263, 231, 345]
+    },
+    {
+      "key": "smt.files",
+      "label": "Standalone SMT files",
+      "category": "Z3",
+      "meaning": "Files ending in .smt, .smt2 or .z3.",
+      "values": [0, 0, 0, 0, 0, 0, 0, 0],
+      "changes": [null, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "z3-support.files",
+      "label": "Z3 support scripts",
+      "category": "Z3",
+      "meaning": "Additional Python scripts kept under z3/ without a direct import.",
+      "values": [0, 0, 0, 0, 0, 0, 0, 0],
+      "changes": [null, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "key": "test_files",
+      "label": "Registered test files",
+      "category": "Tests",
+      "meaning": "Test files in the lineage register.",
+      "values": [121, 122, 123, 125, 127, 129, 131, 133],
+      "changes": [null, 1, 1, 2, 2, 2, 2, 2]
+    },
+    {
+      "key": "declared_tests",
+      "label": "Declared core tests",
+      "category": "Tests",
+      "meaning": "Test methods declared in the core replay list. This measures suite size independently of which tests ran.",
+      "values": [902, 917, 927, 944, 960, 980, 1000, 1017],
+      "changes": [null, 15, 10, 17, 16, 20, 20, 17]
+    },
+    {
+      "key": "reported",
+      "label": "Reported core or subset",
+      "category": "Tests",
+      "meaning": "Reported passes from release evidence. No line or change crosses a switch in scope. An empty cell means no matching receipt.",
+      "values": [197, 292, 302, 933, 949, 969, 1000, 1017],
+      "changes": [null, 95, 10, null, 16, 20, null, 17]
+    },
+    {
+      "key": "archive_extra",
+      "label": "Archive tests",
+      "category": "Tests",
+      "meaning": "Additional tests in the proof archive build. Blank if no separate run was recorded.",
+      "values": [null, null, null, null, null, null, null, 6],
+      "changes": [null, null, null, null, null, null, null, null]
+    }
+  ],
+  "scopes": [
+    "targeted",
+    "targeted",
+    "targeted",
+    "scoped",
+    "scoped",
+    "scoped",
+    "offline core",
+    "offline core"
+  ]
+}

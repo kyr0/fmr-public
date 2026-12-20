@@ -1,5 +1,5 @@
-// VERIFIED: (tests/figures.test.ts checks the data of the Pareto sketch; tests/static.test.ts that each drawing is
-// named and captioned; scripts/check-browser.ts that each renders at a visible size.)
+// VERIFIED: (tests/figures.test.ts checks that every drawing the text names is drawn; tests/static.test.ts that the
+// figure is named and captioned; scripts/check-browser.ts that each renders at a visible size.)
 // Schematic figures for the About pages, drawn at build time as inline SVG. They carry almost no text, so they stay
 // legible at phone width; the caption in src/about.html says what each one shows. Their colors come from the page's own
 // variables, so they follow the theme, which image files drawn by hand could not.
@@ -7,53 +7,6 @@
 const n = (v: number) => Number(v.toFixed(1));
 const gradient = (id: string) =>
   `<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2972ff"/><stop offset=".45" stop-color="#7c37ee"/><stop offset=".8" stop-color="#ed409d"/><stop offset="1" stop-color="#ff7b32"/></linearGradient>`;
-
-// The frontier of the sketch: more cost buys more quality, with diminishing returns.
-export const frontier = (cost: number) => 1 - Math.exp(-3 * cost);
-// Ways of working that lie below the frontier: another way is at least as good in both respects.
-export const dominated: [number, number][] = [
-  [0.3, 0.28],
-  [0.46, 0.44],
-  [0.52, 0.18],
-  [0.66, 0.66],
-  [0.74, 0.5],
-  [0.86, 0.32],
-  [0.9, 0.78],
-];
-export const optimal = [0.07, 0.19, 0.36, 0.58, 0.86];
-
-// A Pareto front in two objectives. A and B reach the same quality, and A costs less.
-export function paretoFigure() {
-  const [left, right, top, bottom] = [46, 344, 18, 226];
-  const x = (cost: number) => n(left + cost * (right - left));
-  const y = (quality: number) => n(bottom - quality * (bottom - top));
-  const curve = Array.from({ length: 47 }, (_, k) => 0.03 + k * 0.02)
-    .map((c, k) => `${k ? "L" : "M"}${x(c)} ${y(frontier(c))}`)
-    .join("");
-  const a = [0.36, frontier(0.36)] as const;
-  const b = dominated.find(([, q]) => Math.abs(q - 0.66) < 0.01)!;
-  const dots = optimal
-    .map((c) => `<circle class="fig-dot" cx="${x(c)}" cy="${y(frontier(c))}" r="5.5"/>`)
-    .join("");
-  const rest = dominated
-    .map(([c, q]) => `<circle class="fig-dim" cx="${x(c)}" cy="${y(q)}" r="5"/>`)
-    .join("");
-  return `<svg viewBox="0 0 360 272" role="img" aria-labelledby="fig-pareto-title">
-      <title id="fig-pareto-title">Sketch of a Pareto front: quality of the result against its cost</title>
-      <defs>${gradient("fig-pareto-line")}</defs>
-      <path class="fig-axis" d="M${left} ${top - 6}V${bottom}H${right + 8}"/>
-      <path class="fig-arrow" d="M${left - 4} ${top}l4 -7l4 7M${right + 2} ${bottom - 4}l7 4l-7 4"/>
-      <path class="fig-area" d="${curve}L${x(0.95)} ${bottom}L${x(0.03)} ${bottom}Z"/>
-      <path class="fig-front" d="${curve}" stroke="url(#fig-pareto-line)"/>
-      ${rest}
-      <path class="fig-move" d="M${x(b[0]) - 9} ${y(b[1])}H${x(a[0]) + 12}m6 -5l-7 5l7 5"/>
-      ${dots}
-      <text class="fig-mark" x="${x(a[0]) - 6}" y="${y(a[1]) - 12}" text-anchor="end">A</text>
-      <text class="fig-mark" x="${x(b[0]) + 10}" y="${y(b[1]) - 9}">B</text>
-      <text class="fig-label" x="${(left + right) / 2}" y="${bottom + 30}" text-anchor="middle">Cost: time, energy, computation</text>
-      <text class="fig-label" transform="translate(18 ${(top + bottom) / 2}) rotate(-90)" text-anchor="middle">Quality and reliability</text>
-    </svg>`;
-}
 
 // Two intelligences that start apart and reason in different ways towards the same point.
 export function convergeFigure() {
@@ -277,7 +230,6 @@ const art = (group: string, name: string, box: string, body: string) =>
 
 // Every figure the About text can name, by the name in its <!-- figure: … --> comment.
 export const figures: Record<string, () => string> = {
-  pareto: paretoFigure,
   converge: convergeFigure,
   ...Object.fromEntries(
     Object.entries(capability).map(([name, draw]) => [

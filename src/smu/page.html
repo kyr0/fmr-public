@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; font-src 'self'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Explore the rank argument · Cognitevo</title>
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="intro">
+        <div class="eyebrow"><span class="spectrum"></span>Cognitevo &nbsp; / &nbsp; Science</div>
+        <h1>What holds a mathematical claim together?</h1>
+        <p>
+          A Semantic Micro Universe (SMU) connects a claim to the evidence it needs. Explore 30
+          connected ideas from the rank form of the Birch and Swinnerton-Dyer conjecture. Start at
+          the yellow node and switch off one bound to see why the equality needs both.
+        </p>
+      </header>
+      <section class="box" aria-label="Interactive rank argument">
+        <div class="bar">
+          <div class="path">
+            <button id="home">SMU</button><span>›</span>
+            <div data-graph-explorer-for="map" data-graph-explorer-outlet="breadcrumb"></div>
+            <span class="trail"></span>
+          </div>
+          <div class="tools">
+            <div data-graph-explorer-for="map" data-graph-explorer-outlet="search"></div>
+            <button
+              type="button"
+              class="btn tool"
+              data-variant="outline"
+              data-size="sm"
+              data-graph-explorer-for="map"
+              data-graph-explorer-action="fit"
+              title="Fit graph to view"
+            >
+              Fit
+            </button>
+            <button type="button" class="btn tool" data-variant="outline" data-size="sm" id="reset">
+              Reset
+            </button>
+          </div>
+        </div>
+        <div class="topics">
+          <nav id="topics" aria-label="Jump to a topic"></nav>
+          <span id="counts"></span>
+        </div>
+        <div class="workspace">
+          <div class="outline" role="group" aria-label="Outline">
+            <div class="tag">Outline</div>
+            <div data-graph-explorer-for="map" data-graph-explorer-outlet="outline"></div>
+          </div>
+          <div class="canvas">
+            <div
+              id="map"
+              class="graph-explorer"
+              data-source="external"
+              aria-label="Rank equality. Select a bound, the rule or the conclusion."
+            ></div>
+          </div>
+          <div class="inspector" role="group" aria-label="Details">
+            <div class="tag">Details</div>
+            <div data-graph-explorer-for="map" data-graph-explorer-outlet="details"></div>
+          </div>
+        </div>
+        <div class="experiment">
+          <fieldset>
+            <legend class="tag">Test the equality step</legend>
+            <label><input type="checkbox" checked id="upper" />Upper <b>r ≤ a</b></label>
+            <label><input type="checkbox" checked id="lower" />Lower <b>a ≤ r</b></label>
+          </fieldset>
+          <div class="result" aria-live="polite">
+            <strong id="verdict"></strong>
+            <p id="why"></p>
+          </div>
+        </div>
+      </section>
+      <div class="notes">
+        <p>
+          <b>Reading the graph</b> &nbsp; <i>r</i> is the rank of the rational points on an elliptic
+          curve. <i>a</i> is the order of vanishing of its L-function at 1. The switches affect only
+          the two-bound argument. Other links describe definitions and source references.
+        </p>
+        <p id="references"></p>
+      </div>
+      <noscript
+        >Enable JavaScript to explore the graph. If r ≤ a and a ≤ r, then r = a. Neither bound alone
+        gives equality.</noscript
+      >
+    </main>
+    <script type="application/json" id="data">DATA_JSON</script>
+    <script>
+      /*CORE*/
+    </script>
+    <script type="module">
+      /*EXPLORER*/
+    </script>
+    <script type="module">
+      /*APP*/
+    </script>
+  </body>
+</html>
